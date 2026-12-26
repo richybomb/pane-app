@@ -95,6 +95,83 @@
     .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
     .meta-note { font-size: 12.5px; color: var(--muted); }
 
+    /* Interactive Hero Showcase */
+    .showcase-wrap {
+      margin: 42px auto 0; max-width: 880px;
+      border-radius: 26px; padding: 18px;
+      background:
+        radial-gradient(28rem 20rem at 85% 20%, rgba(164, 214, 67, 0.16), transparent 65%),
+        radial-gradient(26rem 18rem at 15% 85%, rgba(56, 189, 248, 0.16), transparent 65%),
+        radial-gradient(24rem 18rem at 55% 60%, rgba(139, 116, 232, 0.14), transparent 65%),
+        #090c13;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+      text-align: left;
+    }
+    .mac-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 10px 14px; font-size: 12px; color: var(--muted);
+    }
+    .mac-dots { display: flex; gap: 7px; }
+    .mac-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.16); }
+    .mac-dots span:nth-child(1) { background: #ff5f57; }
+    .mac-dots span:nth-child(2) { background: #febc2e; }
+    .mac-dots span:nth-child(3) { background: #28c840; }
+    .demo-stage {
+      position: relative; height: 320px; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(135deg, rgba(16,22,36,0.9), rgba(10,13,22,0.95));
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: flex-end; padding: 16px;
+    }
+    .demo-bg-hint {
+      position: absolute; left: 24px; top: 24px; max-width: 390px;
+    }
+    .demo-bg-hint h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .demo-bg-hint p { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+    .demo-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .demo-tab {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted); cursor: pointer; transition: all 0.18s ease;
+    }
+    .demo-tab.active, .demo-tab:hover { background: rgba(164,214,67,0.18); border-color: rgba(164,214,67,0.5); color: var(--text); }
+    .pane-mock {
+      position: relative; z-index: 2; height: 100%; width: 320px;
+      border-radius: 22px; padding: 14px;
+      background: rgba(14, 18, 28, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.55);
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+    }
+    .pane-mock.collapsed { width: 58px; align-items: center; padding: 12px 8px; }
+    .pane-toggle-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: none; cursor: pointer;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
+      background: #e5e7eb; color: #0c0e14; box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      transition: transform 0.2s ease, background 0.2s ease; flex-shrink: 0;
+    }
+    .pane-toggle-btn:hover { transform: scale(1.08); }
+    .pane-mock-head { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .pane-mock.collapsed .pane-mock-body, .pane-mock.collapsed .pane-mock-title { display: none; }
+    .pane-mock-body { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; flex: 1; }
+    .pane-chip {
+      padding: 10px 12px; border-radius: 13px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: #e6edf7; line-height: 1.45;
+    }
+    .pane-chip strong { color: var(--accent); }
+    .rail-dots { display: none; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .pane-mock.collapsed .rail-dots { display: flex; }
+    .rail-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center; font-size: 13px; }
+    @media (max-width: 760px) {
+      .demo-stage { flex-direction: column; height: auto; gap: 16px; align-items: stretch; }
+      .demo-bg-hint { position: static; max-width: none; }
+      .pane-mock { width: 100%; height: 240px; }
+    }
+
     /* Feature Grid */
     section { padding: 64px 0; }
     .section-head { text-align: center; max-width: 640px; margin: 0 auto 42px; }
@@ -182,22 +259,61 @@
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ & Refund Policy</a>
       </div>
-      <a class="btn btn-primary btn-sm" href="https://github.com/richybomb/pane-app/releases/latest">Download Free</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/richybomb/Pane/releases/latest">Download Free</a>
     </nav>
 
     <header class="hero">
-      <div class="pill">Native SwiftUI for macOS 14+ · v3.2 Available Now</div>
+      <div class="pill">Native SwiftUI for macOS 14+ · v3.3 Available Now</div>
       <h1>Your Mac's Liquid Glass AI Sidebar &amp; Command Center.</h1>
       <p>
         Replace four separate Mac utilities with one native frosted-glass sidebar.
-        Local &amp; cloud AI, Dropzone File Shelf + AirDrop, Command Bar calculator,
-        Pre-Call Mirror, Clipboard History, and Agenda—always one glance away.
+        Local &amp; cloud AI, Headless AI Hotkeys, Dropzone File Shelf + AirDrop, Command Bar calculator,
+        Pre-Call Mirror, iCloud Multi-Mac Sync, and Agenda—always one glance away.
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/richybomb/pane-app/releases/latest">Download Free (14-Day Pro Trial)</a>
+        <a class="btn btn-primary" href="https://github.com/richybomb/Pane/releases/latest">Download Free (14-Day Pro Trial)</a>
         <a class="btn btn-glass" href="https://buy.polar.sh/polar_cl_aZR3LrvBtohvVsie5UH97pgNBt0Yz7oHFyIBg1fE4Np">Buy Pane Pro — $19 One-Time</a>
       </div>
-      <div class="meta-note">macOS 14 Sonoma &amp; newer · Apple Silicon &amp; Intel · Zero subscription · Bring Your Own API Key or 100% Local AI</div>
+      <div class="meta-note">macOS 14 Sonoma &amp; newer · Apple Silicon &amp; Intel · 1-Click Auto-Updates · Zero subscription</div>
+
+      <div class="showcase-wrap">
+        <div class="mac-bar">
+          <div class="mac-dots"><span></span><span></span><span></span></div>
+          <span>Interactive Liquid Glass Preview · Click the edge button to glide</span>
+          <span>⇧⌘K · ⇧⌘H</span>
+        </div>
+        <div class="demo-stage">
+          <div class="demo-bg-hint">
+            <h3>Glides out smoothly from any screen edge</h3>
+            <p>Try switching live modes or clicking the circular toggle button on the sidebar to see Pane collapse into your Mac Dock rail.</p>
+            <div class="demo-tabs">
+              <button class="demo-tab active" data-mode="ai">Ask AI + @window</button>
+              <button class="demo-tab" data-mode="calc">⇧⌘K Math &amp; TZ</button>
+              <button class="demo-tab" data-mode="headless">Headless ⇧⌘H</button>
+              <button class="demo-tab" data-mode="shelf">Dropzone Shelf</button>
+            </div>
+          </div>
+          <div class="pane-mock" id="paneMock">
+            <div class="pane-mock-head">
+              <button class="pane-toggle-btn" id="paneToggleBtn" title="Expand / Collapse Pane">›</button>
+              <span class="pane-mock-title" style="font-size:12px;font-weight:700;color:#f4f6fa;">Pane v3.3</span>
+              <span class="pane-mock-title" style="font-size:10px;color:var(--accent);font-weight:700;">LIVE</span>
+            </div>
+            <div class="pane-mock-body" id="paneMockBody">
+              <div class="pane-chip"><strong>@window</strong> · Xcode — <code>FloatingPanelController.swift</code></div>
+              <div class="pane-chip"><strong>Gemini 2.5</strong>: Snapped transparent NSWindow before SwiftUI spring — 0px shift, 120Hz smooth.</div>
+              <div class="pane-chip" style="border-color:rgba(164,214,67,0.4);">✦ 1-Tap Action: <strong>Add Reminder</strong> · <strong>Copy Diff</strong></div>
+            </div>
+            <div class="rail-dots">
+              <div class="rail-dot">💬</div>
+              <div class="rail-dot">🧠</div>
+              <div class="rail-dot">📥</div>
+              <div class="rail-dot">📅</div>
+              <div class="rail-dot">✨</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </header>
 
     <section id="features">
@@ -232,9 +348,9 @@
           <p>Automatically ignores password managers and concealed secrets. Extract text from copied screenshots via on-device Vision OCR, pretty-print JSON, and generate instant QR codes to scan to iPhone.</p>
         </div>
         <div class="card">
-          <div class="card-tag">Native Mac Controls</div>
-          <h3>Audio Switcher, Mic Mute &amp; Git Pulse</h3>
-          <p>Switch CoreAudio output devices, mute your mic globally, control Spotify/Apple Music, keep your Mac awake, and monitor dirty Git repos right from the glass rail.</p>
+          <div class="card-tag">Native Mac Controls &amp; Sync</div>
+          <h3>Audio Switcher, Headless AI &amp; iCloud Sync</h3>
+          <p>Run Headless AI actions (<code>⇧⌘H</code>) on selected text in any app without opening Pane, sync Notes, Snippets, Personas &amp; Memories across Macs via iCloud Drive, switch CoreAudio outputs, and update in 1 click.</p>
         </div>
       </div>
     </section>
@@ -259,7 +375,7 @@
             <li>Command Bar (⇧⌘K) with Instant Math, Units &amp; Timezones</li>
             <li>Ask AI with Apple AI, Ollama, LM Studio, or BYOK</li>
           </ul>
-          <a class="btn btn-glass" href="https://github.com/richybomb/pane-app/releases/latest">Download Free</a>
+          <a class="btn btn-glass" href="https://github.com/richybomb/Pane/releases/latest">Download Free</a>
         </div>
 
         <div class="price-card pro">
@@ -304,7 +420,7 @@
         </div>
         <div class="faq-item">
           <h4>How do I get support?</h4>
-          <p>Open an issue or discussion anytime at <a href="https://github.com/richybomb/pane-app/issues" style="color:var(--accent);text-decoration:underline;">github.com/richybomb/pane-app/issues</a>.</p>
+          <p>Open an issue or discussion anytime at <a href="https://github.com/richybomb/Pane/issues" style="color:var(--accent);text-decoration:underline;">github.com/richybomb/Pane/issues</a>.</p>
         </div>
       </div>
     </section>
@@ -313,13 +429,47 @@
       <div class="footer-inner">
         <div>© 2026 Pane for macOS. Crafted natively in SwiftUI.</div>
         <div class="footer-links">
-          <a href="https://github.com/richybomb/pane-app">GitHub</a>
-          <a href="https://github.com/richybomb/pane-app/releases">Releases</a>
+          <a href="https://github.com/richybomb/Pane">GitHub</a>
+          <a href="https://github.com/richybomb/Pane/releases">Releases</a>
           <a href="#faq">Privacy &amp; Refunds</a>
-          <a href="https://github.com/richybomb/pane-app/issues">Support</a>
+          <a href="https://github.com/richybomb/Pane/issues">Support</a>
         </div>
       </div>
     </footer>
   </div>
+  <script>
+    const mock = document.getElementById('paneMock');
+    const toggleBtn = document.getElementById('paneToggleBtn');
+    const body = document.getElementById('paneMockBody');
+    const modes = {
+      ai: `<div class="pane-chip"><strong>@window</strong> · Xcode — <code>FloatingPanelController.swift</code></div>
+           <div class="pane-chip"><strong>Gemini 2.5</strong>: Transparent NSWindow snaps before SwiftUI spring — 0px shift, 120Hz smooth.</div>
+           <div class="pane-chip" style="border-color:rgba(164,214,67,0.4);">✦ 1-Tap Action: <strong>Add Reminder</strong> · <strong>Copy Diff</strong></div>`,
+      calc: `<div class="pane-chip"><strong>⇧⌘K</strong> · <code>3pm EST to PST</code> → <strong>12:00 PM PST</strong></div>
+             <div class="pane-chip"><code>185 lb to kg</code> → <strong>83.91 kg</strong> · <code>32 px to rem</code> → <strong>2 rem</strong></div>
+             <div class="pane-chip" style="border-color:rgba(56,189,248,0.4);">⚡ Zero-latency local engine · Press Return to copy</div>`,
+      headless: `<div class="pane-chip"><strong>⇧⌘H Headless AI</strong> · Selected text in Mail / Slack / Xcode</div>
+                 <div class="pane-chip">Runs <strong>Rewrite / Active Persona</strong> in the background without opening Pane.</div>
+                 <div class="pane-chip" style="border-color:rgba(164,214,67,0.4);">✓ <strong>Pane AI · Rewrite pasted</strong></div>`,
+      shelf: `<div class="pane-chip"><strong>Dropzone Mode</strong> · Drag files to screen edge to auto-peek</div>
+              <div class="pane-chip"><strong>2 files staged</strong> · <code>Pane_3.3.dmg</code>, <code>demo.mov</code></div>
+              <div class="pane-chip" style="border-color:rgba(139,116,232,0.4);">↗ 1-Tap <strong>AirDrop</strong> · <strong>Merge PDF</strong> · <strong>QR Share</strong></div>`
+    };
+    toggleBtn.addEventListener('click', () => {
+      const collapsed = mock.classList.toggle('collapsed');
+      toggleBtn.textContent = collapsed ? '‹' : '›';
+    });
+    document.querySelectorAll('.demo-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.demo-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (mock.classList.contains('collapsed')) {
+          mock.classList.remove('collapsed');
+          toggleBtn.textContent = '›';
+        }
+        body.innerHTML = modes[btn.dataset.mode];
+      });
+    });
+  </script>
 </body>
 </html>
