@@ -188,7 +188,7 @@
       --pbg: linear-gradient(135deg, rgba(10,13,20,var(--glass)), rgba(5,8,13,var(--glass)), rgba(8,10,18,var(--glass)));
       --glass: .80; --blur: 30px;
       position: absolute; z-index: 10; top: 40px; right: 16px; width: 372px; height: 634px;
-      color: var(--t); font-size: 12.5px; line-height: 1.35; transition: width .36s cubic-bezier(.3,.9,.3,1), left .3s ease, right .3s ease;
+      color: var(--t); font-size: 12.5px; line-height: 1.35; transition: width .36s cubic-bezier(.3,.9,.3,1), height .36s cubic-bezier(.3,.9,.3,1), top .36s cubic-bezier(.3,.9,.3,1), left .3s ease, right .3s ease;
     }
     .pane.day {
       --t: rgb(15,20,31); --t2: rgba(36,43,61,.84); --t3: rgba(61,71,92,.78);
@@ -202,15 +202,18 @@
       border: 1px solid var(--hovb); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 24px 60px rgba(0,0,0,.45);
     }
     .pane.drop .p-shell { border-color: var(--ac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 45%, transparent), 0 24px 60px rgba(0,0,0,.45); }
-    .p-edge { position: absolute !important; z-index: 3; left: -14px; top: 52px; width: 28px; height: 28px; border-radius: 50%; display: grid !important; place-items: center; font-size: 14px !important; background: var(--edge, #fff) !important; color: var(--edgef, #111) !important; box-shadow: 0 3px 10px rgba(0,0,0,.35); transition: transform .18s ease; }
+    .p-edge { position: absolute !important; z-index: 3; left: -14px; top: 52px; width: 28px; height: 28px; border-radius: 50%; display: grid !important; place-items: center; font-size: 14px !important; background: var(--edge, #fff) !important; color: var(--edgef, #111) !important; box-shadow: 0 3px 10px rgba(0,0,0,.35); transition: transform .18s ease, top .36s cubic-bezier(.3,.9,.3,1), left .36s cubic-bezier(.3,.9,.3,1), right .36s cubic-bezier(.3,.9,.3,1); }
     .p-edge:hover { transform: scale(1.12); }
     #demo.left .p-edge { left: auto; right: -14px; }
     #demo.left .p-edge svg { transform: scaleX(-1); }
+    .pane.closed .p-edge { top: 13px; left: 16px; } #demo.left .pane.closed .p-edge { left: auto; right: 16px; }
     .p-full { width: 370px; height: 100%; display: flex; flex-direction: column; flex: none; transition: opacity .2s ease; }
-    .pane.closed { width: 60px; } .pane.closed .p-full { opacity: 0; visibility: hidden; }
-    .p-rail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; opacity: 0; visibility: hidden; transition: opacity .2s ease .1s; }
+    .pane.closed { top: 105px; width: 60px; height: 504px; } .pane.closed .p-full { opacity: 0; visibility: hidden; }
+    .p-rail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 10px; gap: 8px; opacity: 0; visibility: hidden; transition: opacity .2s ease .1s; }
+    .p-rail::before, .p-rail button:last-child::before { content: ''; width: 18px; height: 1px; background: var(--sb); } .p-rail::before { flex: none; margin: 42px 0 2px; }
     .pane.closed .p-rail { opacity: 1; visibility: visible; }
     .p-rail button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 15px !important; color: var(--t2) !important; background: var(--cf) !important; border: 1px solid var(--sb) !important; transition: transform .16s ease; }
+    .p-rail button:last-child { position: relative; width: 32px; height: 32px; margin-top: 13px; } .p-rail button:last-child::before { position: absolute; top: -12px; left: 6px; }
     .p-rail button:hover, .p-rail button.on { color: var(--t) !important; background: var(--hov) !important; transform: scale(1.08); }
     .p-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; }
     .p-head .tt { flex: 1; min-width: 0; } .p-head .tt b { display: block; font-size: 19px; font-weight: 650; letter-spacing: -.015em; line-height: 1.2; } .p-head .tt span { font-size: 12px; color: var(--t2); }
@@ -291,8 +294,8 @@
       .demo-stops { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 0 10px 12px; } .demo-stops button { flex: none; min-height: 44px; }
       #demo { height: auto; display: flex; flex-direction: column; align-items: center; padding: 42px 12px 22px; gap: 14px; }
       #demo .d-win { position: relative; inset: auto; top: 0; left: 0; width: 100%; height: auto; } .d-copy { padding: 8px 18px 8px; } .d-copy h3 { font-size: 21px; } .d-foot { padding: 10px 14px 12px 18px; } .d-foot button { min-height: 44px; }
-      #demo .pane, #demo.left .pane { position: relative; inset: auto; top: 0; left: 0; right: 0; width: min(372px, 100%); height: 640px; } #demo .pane.closed { width: 60px; } .p-full { width: 100%; } .pane.closed .p-full { width: 340px; }
-      .p-edge, #demo.left .p-edge { left: 50%; right: auto; top: -14px; margin: 0 0 0 -14px; } .p-edge svg { transform: rotate(90deg); } #demo.left .p-edge svg { transform: rotate(90deg); }
+      #demo .pane, #demo.left .pane { position: relative; inset: auto; top: 0; left: 0; right: 0; width: min(372px, 100%); height: 640px; } #demo .pane.closed { width: 60px; height: 504px; margin-bottom: 136px; } .p-full { width: 100%; } .pane.closed .p-full { width: 340px; }
+      .p-edge, #demo.left .p-edge { left: 50%; right: auto; top: -14px; margin: 0 0 0 -14px; } .pane.closed .p-edge, #demo.left .pane.closed .p-edge { left: 50%; right: auto; top: 13px; } .p-edge svg { transform: rotate(90deg); } #demo.left .p-edge svg { transform: rotate(90deg); }
       #demo .d-files, #demo.left .d-files { position: relative; left: 0; bottom: 0; width: 100%; justify-content: center; } .d-dragtip { display: none; }
       .d-cmd { top: var(--cmdtop, 92px); } .d-ban, #demo.left .d-ban { right: auto; left: calc(50% - 150px); top: var(--cmdtop, 40px); }
       .demo-cta { flex-direction: column; align-items: flex-start; } .demo-head { flex-direction: column; gap: 2px; }
