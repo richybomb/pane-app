@@ -97,177 +97,210 @@
 
     /* Interactive Hero Showcase */
     .showcase-wrap {
-      margin: 42px auto 0; max-width: 880px;
-      border-radius: 26px; padding: 18px;
+      max-width: 1040px; margin: 54px auto 0; padding: 14px; text-align: left;
+      border-radius: 28px; background: rgba(255,255,255,0.045); border: 1px solid var(--border);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .demo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 4px 8px 12px; }
+    .demo-head strong { font-size: 15px; letter-spacing: -0.01em; }
+    .demo-head span { font-size: 12.5px; color: var(--muted); }
+    .demo-stops { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 4px 14px; }
+    .demo-stops button {
+      font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+      padding: 6px 12px; border-radius: 999px; background: transparent; border: 1px solid transparent;
+      transition: background .2s ease, color .2s ease;
+    }
+    .demo-stops button:hover { color: var(--text); background: var(--surface-strong); }
+    .demo-stops button.on { color: #06121a; background: var(--accent); }
+
+    #demo {
+      --ac: #38bdf8; --acf: rgba(0,0,0,.86);
+      position: relative; height: 690px; overflow: hidden; border-radius: 18px; isolation: isolate;
       background:
-        radial-gradient(28rem 20rem at 85% 20%, rgba(56, 189, 248, 0.16), transparent 65%),
-        radial-gradient(26rem 18rem at 15% 85%, rgba(56, 189, 248, 0.16), transparent 65%),
-        radial-gradient(24rem 18rem at 55% 60%, rgba(139, 116, 232, 0.14), transparent 65%),
-        #090c13;
-      border: 1px solid rgba(255,255,255,0.14);
-      box-shadow: 0 30px 70px rgba(0,0,0,0.55);
-      text-align: left;
+        radial-gradient(60% 70% at 18% 20%, rgba(56,189,248,.50), transparent 70%),
+        radial-gradient(55% 65% at 82% 82%, rgba(139,116,232,.60), transparent 70%),
+        radial-gradient(50% 50% at 62% 30%, rgba(30,92,150,.65), transparent 75%),
+        #0a1730;
     }
-    .mac-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 4px 10px 14px; font-size: 12px; color: var(--muted);
+    #demo button, #demo input, #demo textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+    #demo button { position: relative; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; -webkit-tap-highlight-color: transparent; }
+    #demo button:focus-visible, #demo input:focus-visible, #demo textarea:focus-visible, .demo-stops button:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+    #demo svg.i { width: 1em; height: 1em; display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #demo svg.i.f { fill: currentColor; }
+    .d-menu {
+      position: absolute; inset: 0 0 auto; height: 28px; z-index: 1; display: flex; align-items: center; gap: 16px; padding: 0 14px;
+      font-size: 12px; color: rgba(255,255,255,.88); background: rgba(6,12,24,.34);
     }
-    .mac-dots { display: flex; gap: 7px; }
-    .mac-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.16); }
-    .mac-dots span:nth-child(1) { background: #ff5f57; }
-    .mac-dots span:nth-child(2) { background: #febc2e; }
-    .mac-dots span:nth-child(3) { background: #28c840; }
-    .demo-stage {
-      position: relative; height: 430px; border-radius: 18px; overflow: hidden;
-      background: linear-gradient(135deg, rgba(16,22,36,0.9), rgba(10,13,22,0.95));
-      border: 1px solid rgba(255,255,255,0.08);
-      display: flex; align-items: center; justify-content: flex-end; padding: 16px;
-    }
-    .demo-bg-hint {
-      position: absolute; left: 24px; top: 24px; max-width: 390px;
-    }
-    .demo-bg-hint h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-    .demo-bg-hint p { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
-    .demo-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
-    .demo-tab {
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-      color: var(--muted); cursor: pointer; transition: all 0.18s ease;
-    }
-    .demo-tab.active, .demo-tab:hover { background: rgba(56, 189, 248,0.18); border-color: rgba(56, 189, 248,0.5); color: var(--text); }
-    .pane-mock {
-      position: relative; z-index: 2; height: 100%; width: 320px;
-      border-radius: 22px; padding: 14px;
-      background: rgba(14, 18, 28, 0.78);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: 0 18px 42px rgba(0,0,0,0.55);
-      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex; flex-direction: column; gap: 10px; overflow: hidden;
-    }
-    .pane-mock.collapsed { width: 58px; align-items: center; padding: 12px 8px; }
-    .pane-toggle-btn {
-      width: 28px; height: 28px; border-radius: 50%; border: none; cursor: pointer;
-      display: grid; place-items: center; font-weight: 800; font-size: 13px;
-      background: #e5e7eb; color: #0c0e14; box-shadow: 0 4px 12px rgba(0,0,0,0.35);
-      transition: transform 0.2s ease, background 0.2s ease; flex-shrink: 0;
-    }
-    .pane-toggle-btn:hover { transform: scale(1.08); }
-    .pane-mock-head { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-    .pane-mock.collapsed .pane-mock-body, .pane-mock.collapsed .pane-mock-title { display: none; }
-    .pane-mock-body { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; flex: 1; }
-    .pane-chip {
-      padding: 10px 12px; border-radius: 13px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      color: #e6edf7; line-height: 1.45;
-    }
-    .pane-chip strong { color: var(--accent); }
-    .rail-dots { display: none; flex-direction: column; gap: 10px; margin-top: 8px; }
-    .pane-mock.collapsed .rail-dots { display: flex; }
-    .rail-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center; }
-    .rail-dot svg, .dock-btn svg, .tile svg, .tour-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .d-menu b { font-weight: 700; } .d-menu .sp { flex: 1; }
 
-    /* Animated page tour */
-    .tour-copy { min-height: 104px; }
-    .tour-play { margin-top: 14px; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text); background: var(--surface-strong); border: 1px solid var(--border); cursor: pointer; }
-    .demo-tab:focus-visible, .tour-play:focus-visible, .dock-btn:focus-visible, .pane-toggle-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .pane-mock-body { min-height: 0; overflow: hidden; }
-    .pane-mock-body.fwd { animation: pageFwd 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
-    .pane-mock-body.back { animation: pageBack 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
-    .dock { display: flex; justify-content: space-between; padding: 5px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
-    .pane-mock.collapsed .dock { display: none; }
-    .dock-btn { width: 29px; height: 29px; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--muted); cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
-    .dock-btn:hover { color: var(--text); }
-    .dock-btn.active { background: var(--accent); color: #0b0f06; }
-    .in { animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--d, 0) * 1s); }
-    .type { display: inline-block; max-width: 100%; white-space: nowrap; animation: typeIn 1.1s steps(28) both; animation-delay: calc(var(--d, 0) * 1s); }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .dim { color: var(--muted); }
-    .hi { border-color: rgba(56, 189, 248, 0.4); }
-    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .tile { padding: 11px; border-radius: 13px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: grid; gap: 3px; color: var(--accent); }
-    .tile b { color: var(--text); font-size: 12.5px; }
-    .tile small { color: var(--muted); font-size: 11px; }
-    .me { align-self: flex-end; background: rgba(56, 189, 248, 0.2); }
-    .bar { height: 6px; margin-top: 8px; border-radius: 9px; background: rgba(255,255,255,0.1); overflow: hidden; }
-    .bar i { display: block; height: 100%; width: var(--w); border-radius: 9px; background: var(--accent); transform-origin: left; animation: fill 1.5s ease-out both; animation-delay: calc(var(--d, 0) * 1s); }
-    .ring { width: 132px; height: 132px; margin: 4px auto; display: block; }
-    .ring circle { fill: none; stroke-width: 8; stroke: rgba(255,255,255,0.1); }
-    .ring .arc { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 28; transform: rotate(-90deg); transform-origin: center; animation: arc 2.4s ease-out both; }
-    .ring text { fill: var(--text); font-size: 22px; font-weight: 700; text-anchor: middle; }
-    .wave { display: flex; align-items: center; gap: 3px; height: 18px; }
-    .wave i { width: 3px; height: 100%; border-radius: 3px; background: var(--accent); animation: wave 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -1s); }
-    .gone { animation: fadeDup 0.5s ease both; animation-delay: calc(var(--d, 0) * 1s); }
-    /* Tour pointer and hands-on pages */
-    .tour-pointer { position: absolute; left: 0; top: 0; z-index: 3; width: 24px; height: 24px; opacity: 0; pointer-events: none; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
-    .tour-pointer svg { display: block; width: 24px; height: 24px; fill: var(--text); stroke: #0b0f06; stroke-width: 1.5; stroke-linejoin: round; transition: transform 0.15s ease; transform-origin: 5px 3px; }
-    .tour-pointer.press svg { transform: scale(0.78); }
-    .tour-pointer::before { content: ''; position: absolute; left: -11px; top: -13px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
-    .tour-pointer.press::before { animation: tapRing 0.45s ease-out; }
-    .tour-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .tour-actions .tour-play { margin-top: 0; }
-    .tour-play[hidden] { display: none; }
-    .tour-play.main { background: var(--accent); border-color: var(--accent); color: #0b0f06; }
-    .tour-cta { position: absolute; left: 24px; bottom: 22px; max-width: 390px; font-size: 13px; color: var(--muted); }
-    .tour-cta div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .tour-cta .btn { min-height: 44px; }
-    button.rail-dot { padding: 0; color: var(--text); cursor: pointer; }
-    button.tile { font: inherit; text-align: left; cursor: pointer; }
-    button.tile:hover, .try-btn:hover { background: rgba(56, 189, 248, 0.18); }
-    .try-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .try-btn { flex: 1 1 auto; min-height: 36px; padding: 6px 11px; border-radius: 11px; font: inherit; font-size: 12px; font-weight: 600; color: var(--text); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); cursor: pointer; }
-    .try-btn.wide { text-align: left; }
-    .try-btn.on { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.5); }
-    .try-btn:disabled { opacity: 0.5; cursor: default; }
-    .try-input { width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 11px; font: inherit; color: var(--text); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); }
-    .try-input::placeholder { color: var(--muted); }
-    .try-range { width: 100%; height: 28px; accent-color: var(--accent); }
-    .try-out { overflow-wrap: anywhere; }
-    .pane-mock-body.trying { overflow-y: auto; }
-    .pane-mock-body.trying > * { flex: none; }
-    .try-row.even { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
-    .try-row.even .try-btn { padding: 6px 4px; }
-    .pane-mock-body.trying .ring { width: 112px; height: 112px; flex-shrink: 0; }
-    .pane-mock-body.trying .ring .arc { animation: none; }
-    .try-snap { position: relative; height: 50px; border-radius: 9px; margin: 8px 0; background: rgba(255,255,255,0.06); }
-    .try-snap i { position: absolute; top: 5px; bottom: 5px; left: 5px; right: 5px; border-radius: 6px; background: rgba(56, 189, 248, 0.45); transition: left 0.35s ease, right 0.35s ease; }
-    .try-btn:focus-visible, .try-input:focus-visible, .rail-dot:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-    @keyframes tapRing { from { opacity: 0.9; transform: scale(0.4); } to { opacity: 0; transform: scale(1.3); } }
-    .snap { position: relative; height: 62px; border-radius: 9px; margin-top: 8px; background: rgba(255,255,255,0.06); overflow: hidden; }
-    .snap i { position: absolute; inset: 5px; border-radius: 6px; background: rgba(56, 189, 248, 0.45); animation: snapLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.9s both; }
-    .pane-mock.paused .pane-mock-body, .pane-mock.paused .pane-mock-body * { animation-play-state: paused; }
-    @keyframes pageFwd { from { opacity: 0; transform: translateX(26px); } }
-    @keyframes pageBack { from { opacity: 0; transform: translateX(-26px); } }
-    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-    @keyframes typeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-    @keyframes fill { from { transform: scaleX(0); } }
-    @keyframes arc { from { stroke-dashoffset: 100; } }
-    @keyframes wave { from { transform: scaleY(0.25); } }
-    @keyframes fadeDup { to { opacity: 0.35; text-decoration: line-through; } }
-    @keyframes snapLeft { to { right: 50%; } }
+    /* Desktop window that carries the tour */
+    .d-win {
+      position: absolute; z-index: 3; top: 48px; left: 22px; width: calc(100% - 434px); height: 500px;
+      display: flex; flex-direction: column; overflow: hidden; border-radius: 14px;
+      background: rgba(13,18,28,.90); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 22px 50px rgba(0,0,0,.42);
+      transition: top .42s cubic-bezier(.3,.9,.3,1), left .42s cubic-bezier(.3,.9,.3,1), width .42s cubic-bezier(.3,.9,.3,1), height .42s cubic-bezier(.3,.9,.3,1);
+    }
+    .d-win[data-snap="Left Half"] { top: 28px; left: 0; width: 50%; height: calc(100% - 28px); }
+    .d-win[data-snap="Right Half"] { top: 28px; left: 50%; width: 50%; height: calc(100% - 28px); }
+    .d-win[data-snap="Center 70%"] { top: 96px; left: 15%; width: 70%; height: 520px; }
+    .d-win[data-snap="Maximize"] { top: 28px; left: 0; width: 100%; height: calc(100% - 28px); }
+    #demo.left .d-win[data-snap="Clear of Pane"] { left: 412px; }
+    .d-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.56); }
+    .d-bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.22); }
+    .d-bar span { margin: 0 auto; transform: translateX(-24px); }
+    .d-copy { flex: 1; overflow: auto; padding: 14px 26px 10px; scrollbar-width: none; }
+    .d-copy h3 { font-size: 25px; line-height: 1.16; letter-spacing: -.025em; font-weight: 750; margin: 0 0 9px; color: #fff; }
+    .hero .d-copy p { font-size: 14.5px; line-height: 1.55; color: rgba(255,255,255,.72); margin: 0 0 16px; max-width: 48ch; }
+    .d-copy .lead { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.56); margin-bottom: 6px; }
+    .d-try { display: flex !important; align-items: center; gap: 11px; width: 100%; min-height: 44px; padding: 8px 10px !important; margin-left: -10px; border-radius: 10px; font-size: 14px !important; font-weight: 600 !important; color: #fff; transition: background .18s ease; }
+    .d-try:hover { background: rgba(255,255,255,.09) !important; }
+    .d-try .tk { width: 21px; height: 21px; border-radius: 50%; border: 1.6px solid rgba(255,255,255,.36); display: grid; place-items: center; font-size: 12px; color: transparent; flex: none; transition: background .2s ease, border-color .2s ease; }
+    .d-try.done .tk { background: var(--ac); border-color: var(--ac); color: var(--acf); }
+    .d-try .show { margin-left: auto; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.5); }
+    .d-try:hover .show { color: var(--ac); }
+    .d-scene { margin: 4px 0 14px; }
+    .d-qs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .d-qs button, .d-key { padding: 8px 13px !important; border-radius: 999px; font-size: 12.5px !important; font-weight: 600 !important; background: rgba(255,255,255,.09) !important; color: #fff; }
+    .d-qs button:hover { background: rgba(255,255,255,.16) !important; }
+    .d-qs button.on, .d-key { background: var(--ac) !important; color: var(--acf) !important; }
+    .d-mail { border-radius: 12px; background: #f5f7fb; color: #1b2230; padding: 13px 16px; font-size: 14px; line-height: 1.55; margin-bottom: 12px; min-height: 96px; }
+    .d-mail small { display: block; color: #5c6678; font-size: 12px; margin-bottom: 5px; }
+    .d-mail mark { background: color-mix(in srgb, var(--ac) 32%, transparent); color: inherit; border-radius: 3px; padding: 1px 0; }
+    .d-foot { display: flex; align-items: center; gap: 8px; padding: 12px 18px 14px 26px; border-top: 1px solid rgba(255,255,255,.10); }
+    .d-foot .seen { margin-left: auto; font-size: 12.5px; color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
+    .d-foot button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 15px !important; border-radius: 999px; font-size: 13px !important; font-weight: 650 !important; background: rgba(255,255,255,.11) !important; color: #fff; }
+    .d-foot button:hover { background: rgba(255,255,255,.19) !important; }
+
+    /* Desktop files you can drag into Pane */
+    .d-files { position: absolute; z-index: 2; left: 22px; bottom: 16px; display: flex; gap: 8px; transition: opacity .25s ease; }
+    #demo.left .d-files { left: 412px; }
+    .d-files.hid { opacity: 0; pointer-events: none; }
+    .d-file { width: 96px; display: grid !important; justify-items: center; gap: 6px; padding: 8px 4px !important; border-radius: 10px; font-size: 11.5px !important; font-weight: 600 !important; text-align: center !important; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); touch-action: none; cursor: grab !important; user-select: none; }
+    .d-file:hover { background: rgba(255,255,255,.12) !important; }
+    .d-file.drag { z-index: 30; cursor: grabbing !important; opacity: .92; }
+    .d-file .th { background: rgba(255,255,255,.16); width: 46px; height: 46px; }
+    .d-dragtip { align-self: center; font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,.78); max-width: 150px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+
+    /* Pane itself: colors and radii follow the app's night and day glass */
+    .pane {
+      --t: rgba(255,255,255,.92); --t2: rgba(255,255,255,.60); --t3: rgba(255,255,255,.42);
+      --hov: rgba(255,255,255,.115); --hovb: rgba(255,255,255,.16); --cf: rgba(255,255,255,.08); --sb: rgba(255,255,255,.14);
+      --pbg: linear-gradient(135deg, rgba(10,13,20,var(--glass)), rgba(5,8,13,var(--glass)), rgba(8,10,18,var(--glass)));
+      --glass: .80; --blur: 30px;
+      position: absolute; z-index: 10; top: 40px; right: 16px; width: 372px; height: 634px;
+      color: var(--t); font-size: 12.5px; line-height: 1.35; transition: width .36s cubic-bezier(.3,.9,.3,1), left .3s ease, right .3s ease;
+    }
+    .pane.day {
+      --t: rgb(15,20,31); --t2: rgba(36,43,61,.84); --t3: rgba(61,71,92,.78);
+      --hov: rgba(255,255,255,.96); --hovb: rgba(20,31,56,.20); --cf: rgba(255,255,255,.74); --sb: rgba(20,31,56,.12);
+      --pbg: linear-gradient(135deg, rgba(255,255,255,var(--glass)), rgba(240,245,252,var(--glass)), rgba(232,240,250,var(--glass)));
+    }
+    #demo.left .pane { right: auto; left: 16px; }
+    .p-shell {
+      position: absolute; inset: 0; overflow: hidden; border-radius: 24px; display: flex; flex-direction: column;
+      background: var(--pbg); -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5); backdrop-filter: blur(var(--blur)) saturate(1.5);
+      border: 1px solid var(--hovb); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 24px 60px rgba(0,0,0,.45);
+    }
+    .pane.drop .p-shell { border-color: var(--ac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 45%, transparent), 0 24px 60px rgba(0,0,0,.45); }
+    .p-edge { position: absolute !important; z-index: 3; left: -14px; top: 50%; margin-top: -14px; width: 28px; height: 28px; border-radius: 50%; display: grid !important; place-items: center; font-size: 14px !important; background: var(--edge, #fff) !important; color: var(--edgef, #111) !important; box-shadow: 0 3px 10px rgba(0,0,0,.35); transition: transform .18s ease; }
+    .p-edge:hover { transform: scale(1.12); }
+    #demo.left .p-edge { left: auto; right: -14px; }
+    #demo.left .p-edge svg { transform: scaleX(-1); }
+    .p-full { width: 370px; height: 100%; display: flex; flex-direction: column; flex: none; transition: opacity .2s ease; }
+    .pane.closed { width: 60px; } .pane.closed .p-full { opacity: 0; visibility: hidden; }
+    .p-rail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; opacity: 0; visibility: hidden; transition: opacity .2s ease .1s; }
+    .pane.closed .p-rail { opacity: 1; visibility: visible; }
+    .p-rail button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 15px !important; color: var(--t2) !important; background: var(--cf) !important; border: 1px solid var(--sb) !important; transition: transform .16s ease; }
+    .p-rail button:hover, .p-rail button.on { color: var(--t) !important; background: var(--hov) !important; transform: scale(1.08); }
+    .p-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; }
+    .p-head .tt { flex: 1; min-width: 0; } .p-head .tt b { display: block; font-size: 19px; font-weight: 650; letter-spacing: -.015em; line-height: 1.2; } .p-head .tt span { font-size: 12px; color: var(--t2); }
+    .p-circ { width: 32px; height: 32px; border-radius: 50%; display: grid !important; place-items: center; font-size: 14px !important; color: var(--t) !important; background: var(--cf) !important; border: 1px solid var(--sb) !important; flex: none; }
+    .p-circ:hover { background: var(--hov) !important; } .p-circ.sm { width: 27px; height: 27px; font-size: 12px !important; } .p-circ.on { background: var(--ac) !important; color: var(--acf) !important; }
+    .p-body { flex: 1; min-height: 0; overflow: auto; padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; overscroll-behavior: contain; }
+    .p-body::-webkit-scrollbar, .p-dock div::-webkit-scrollbar, .d-copy::-webkit-scrollbar { display: none; }
+    .p-body > * { flex: none; }
+    .p-body.enter > * { animation: pgIn .32s cubic-bezier(.3,.9,.3,1) both; }
+    .p-body.enter > *:nth-child(2) { animation-delay: .04s; } .p-body.enter > *:nth-child(3) { animation-delay: .08s; } .p-body.enter > *:nth-child(n+4) { animation-delay: .12s; }
+    @keyframes pgIn { from { opacity: 0; transform: translateX(18px); } }
+    .p-dock { display: flex; align-items: center; margin: 0 12px 12px; padding: 5px; border-radius: 18px; background: var(--cf); border: 1px solid var(--sb); }
+    .p-dock div { display: flex; overflow-x: auto; scrollbar-width: none; flex: 1; }
+    .p-dock hr { width: 1px; height: 20px; border: 0; background: var(--sb); margin: 0 4px; flex: none; }
+    .p-dock button { width: 36px; height: 32px; border-radius: 999px; display: grid; place-items: center; font-size: 15px !important; color: var(--t3) !important; flex: none; transition: color .15s ease; }
+    .p-dock button:hover { color: var(--t) !important; } .p-dock button.on { color: var(--t) !important; background: var(--hov) !important; box-shadow: inset 0 0 0 1px var(--hovb); }
+    .dot::before { content: ''; position: absolute; top: 4px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--ac); }
+    .p-toast { position: absolute; left: 50%; bottom: 72px; transform: translate(-50%, 14px); opacity: 0; max-width: 320px; width: max-content; padding: 9px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; text-align: center; background: var(--ac); color: var(--acf); transition: opacity .2s ease, transform .2s ease; pointer-events: none; z-index: 4; }
+    .p-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+    .c { border-radius: 16px; background: var(--cf); border: 1px solid var(--sb); padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+    .h { display: flex; align-items: center; gap: 7px; min-height: 22px; } .h > b { font-size: 12.5px; font-weight: 650; } .h .r { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+    .s { color: var(--t2); font-size: 11.5px; } .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; } .ac { color: var(--ac); } .day .ac, .day .p-link { color: color-mix(in srgb, var(--ac) 52%, #0b1524) !important; }
+    .k { display: inline-flex !important; align-items: center; justify-content: center; gap: 5px; min-height: 27px; padding: 3px 11px !important; border-radius: 999px; font-size: 11.5px !important; font-weight: 600 !important; background: var(--hov) !important; color: var(--t) !important; white-space: nowrap; transition: filter .15s ease; }
+    .k:hover { filter: brightness(1.25); } .day .k { box-shadow: inset 0 0 0 1px var(--sb); } .day .k:hover { filter: brightness(.96); }
+    .k.on, .k.pri { background: var(--ac) !important; color: var(--acf) !important; } .k.full { width: 100%; min-height: 34px; } .k[disabled] { opacity: .45; cursor: default; }
+    .w { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; } .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .rw { display: flex !important; align-items: center; gap: 10px; width: 100%; padding: 8px !important; border-radius: 11px; transition: background .15s ease; } button.rw:hover, .rw.on { background: var(--hov) !important; }
+    .rw .m { flex: 1; min-width: 0; } .rw .m b { display: block; font-size: 13px; font-weight: 620; } .rw .m span { display: block; font-size: 11.5px; color: var(--t2); }
+    .ico { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; color: var(--c, var(--t)); background: color-mix(in srgb, var(--c, #888) 20%, transparent); flex: none; } .day .ico { color: color-mix(in srgb, var(--c, #888) 62%, #0b1524); }
+    .ico.app { border-radius: 7px; color: #fff; font-weight: 750; font-size: 13px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 78%, #fff), var(--c)); } .day .ico.app { color: #fff; }
+    .bd { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--c, var(--ac)) 20%, transparent); color: var(--c, var(--ac)); white-space: nowrap; } .day .bd { color: color-mix(in srgb, var(--c, var(--ac)) 50%, #0b1524); }
+    .tile { padding: 11px !important; border-radius: 16px; background: var(--cf) !important; border: 1px solid var(--sb) !important; display: flex; flex-direction: column; gap: 8px; transition: background .15s ease, transform .15s ease; } .tile:hover { background: var(--hov) !important; transform: translateY(-1px); }
+    .tile .h { width: 100%; } .tile .bd { margin-left: auto; } .tile b { display: block; font-size: 13px; font-weight: 650; } .tile span.s { display: block; font-size: 11px; line-height: 1.35; }
+    .sg { display: flex; padding: 3px; border-radius: 999px; background: var(--cf); border: 1px solid var(--sb); } .sg button { flex: 1; min-height: 27px; border-radius: 999px; font-size: 11.5px !important; font-weight: 620 !important; text-align: center !important; color: var(--t2) !important; white-space: nowrap; transition: background .2s ease; } .sg button.on { background: var(--ac) !important; color: var(--acf) !important; }
+    .tg { width: 36px; height: 21px; border-radius: 999px; background: var(--hov) !important; box-shadow: inset 0 0 0 1px var(--hovb); flex: none; transition: background .2s ease; } .tg i { position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: transform .2s ease; } .tg.on { background: var(--ac) !important; } .tg.on i { transform: translateX(15px); }
+    .in { width: 100%; min-height: 34px; padding: 7px 12px !important; border-radius: 10px; border: 1px solid var(--sb) !important; background: var(--hov) !important; font-size: 12.5px !important; color: var(--t) !important; } .in::placeholder { color: var(--t3); opacity: 1; } textarea.in { resize: none; line-height: 1.5 !important; }
+    #demo input[type=range] { width: 100%; height: 22px; accent-color: var(--ac); cursor: pointer; }
+    .st { padding: 8px 4px; border-radius: 10px; background: var(--hov); text-align: center; } .st b { display: block; font-size: 14px; font-weight: 680; font-variant-numeric: tabular-nums; } .st span { font-size: 10.5px; color: var(--t2); }
+    .bars { display: flex; align-items: flex-end; gap: 7px; height: 66px; } .bars div { flex: 1; text-align: center; font-size: 10px; color: var(--t2); } .bars i { display: block; border-radius: 4px; background: color-mix(in srgb, var(--ac) 42%, transparent); margin-bottom: 4px; transition: height .4s ease; } .bars div:last-child i { background: var(--ac); } .enter .bars i { animation: grow .6s cubic-bezier(.3,.9,.3,1) .15s both; transform-origin: bottom; } @keyframes grow { from { transform: scaleY(0); } }
+    .glow { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: gl 1.8s ease-in-out infinite; flex: none; } @keyframes gl { 50% { opacity: .45; } }
+    .step { width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 750; background: var(--ac); color: var(--acf); flex: none; }
+    .drop { border: 1.5px dashed var(--hovb) !important; border-radius: 14px; padding: 14px 10px !important; text-align: center !important; width: 100%; display: grid !important; justify-items: center; gap: 4px; } .drop svg { font-size: 20px; color: var(--ac); } .drop:hover { background: var(--hov) !important; border-color: var(--ac) !important; }
+    .th { width: 42px; height: 42px; border-radius: 9px; overflow: hidden; display: grid; place-items: center; font-size: 19px; color: #fff; background: var(--hov); flex: none; } .day .th { color: #1a1d26; background: rgba(20,24,40,.1); } .th svg:not(.i) { width: 100%; height: 100%; display: block; } .th.cut { background: repeating-conic-gradient(#c9ced8 0 25%, #fff 0 50%) 0 0/12px 12px; } .th.beau { background: linear-gradient(135deg, #38bdf8, #8b74e8); padding: 6px; } .th.beau svg { border-radius: 4px; }
+    .pg { height: 6px; border-radius: 3px; background: var(--hov); overflow: hidden; } .pg i { display: block; height: 100%; width: 0; background: var(--ac); border-radius: 3px; transition: width 1.1s ease; }
+    .bub { max-width: 90%; padding: 9px 12px; border-radius: 14px; background: var(--hov); font-size: 12.5px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; } .bub.me { align-self: flex-end; background: var(--ac); color: var(--acf); } .msg { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; } .msg .k { min-height: 24px; padding: 2px 9px !important; font-size: 11px !important; }
+    .who { font-size: 11px; font-weight: 650; color: var(--t2); } .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; } .duel .bub { max-width: none; font-size: 11.5px; } .duel .win { box-shadow: 0 0 0 2px var(--ac); } .duel > div { display: flex; flex-direction: column; gap: 6px; }
+    .p-body.ask { padding-bottom: 8px; } .p-body.ask > .chat { flex: 1; min-height: 120px; overflow: auto; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+    .empty { margin: auto; text-align: center; color: var(--t2); display: grid; justify-items: center; gap: 6px; padding: 12px; } .empty svg { font-size: 26px; color: var(--ac); } .empty b { color: var(--t); font-size: 14px; }
+    .comp { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 16px; background: var(--hov); border: 1px solid var(--hovb); } .comp input { flex: 1; min-width: 0; border: 0; background: none; font-size: 12.5px !important; padding: 6px 2px; outline: none !important; } .comp input::placeholder { color: var(--t3); opacity: 1; } .comp button { width: 27px; height: 27px; display: grid; place-items: center; font-size: 15px !important; color: var(--t2) !important; border-radius: 50%; } .comp .go { background: var(--ac) !important; color: var(--acf) !important; }
+    .slash { border-radius: 12px; background: var(--hov); border: 1px solid var(--hovb); padding: 4px; max-height: 190px; overflow: auto; } .slash .rw { padding: 6px 8px !important; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11.5px; row-gap: 2px; } .cal span { height: 25px; display: grid; place-items: center; color: var(--t2); } .cal span.d { color: var(--t); } .cal span.now { width: 25px; margin: 0 auto; border-radius: 50%; background: var(--ac); color: var(--acf); font-weight: 700; }
+    .mir { height: 150px; border-radius: 12px; overflow: hidden; position: relative; } .mir > svg { width: 100%; height: 100%; display: block; transform: scaleX(-1); } .mir .bd { position: absolute; top: 9px; left: 9px; background: #f43f5e; color: #fff; }
+    .ring { position: relative; width: 164px; height: 164px; margin: 4px auto 2px; } .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); } .ring circle { fill: none; stroke: var(--cf); stroke-width: 10; } .ring circle + circle { stroke: var(--ac); stroke-linecap: round; stroke-dasharray: 452.4; transition: stroke-dashoffset .5s linear; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--ac) 55%, transparent)); } .ring div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .ring b { font-size: 34px; font-weight: 620; font-variant-numeric: tabular-nums; line-height: 1.15; } .ring span { font-size: 11.5px; font-weight: 620; color: var(--t2); }
+    .gauge { text-align: center; } .gauge svg { width: 62px; height: 62px; transform: rotate(-90deg); display: block; margin: 0 auto -43px; } .gauge circle { fill: none; stroke: var(--hov); stroke-width: 5; } .gauge circle + circle { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 157; transition: stroke-dashoffset .6s ease; } .gauge b { display: block; height: 24px; margin-bottom: 23px; font-size: 13px; font-variant-numeric: tabular-nums; } .gauge span { font-size: 11px; color: var(--t2); }
+    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; } .eq i { width: 3px; height: 4px; border-radius: 2px; background: var(--ac); } .eq.on i { animation: eq .8s ease-in-out infinite alternate; } .eq i:nth-child(2) { animation-delay: -.35s !important; } .eq i:nth-child(3) { animation-delay: -.6s !important; } .eq i:nth-child(4) { animation-delay: -.15s !important; } @keyframes eq { to { height: 14px; } }
+    .tab-x { max-height: 60px; } .sw { width: 30px; height: 30px; border-radius: 50%; background: var(--c) !important; } .sw.on { box-shadow: 0 0 0 2px var(--pane-gap, rgba(10,13,20,.9)), 0 0 0 4px var(--c); } .md h4 { font-size: 15px; margin: 0 0 4px; } .md ul { margin: 0; padding-left: 18px; } .md { font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+    .kbd { font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 6px; background: var(--hov); color: var(--t); }
+
+    /* Command Bar, banner, HUD, pointer */
+    .d-cmd { position: absolute; z-index: 20; top: 92px; left: 50%; width: min(560px, calc(100% - 28px)); transform: translate(-50%, -10px) scale(.98); opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s; border-radius: 18px; overflow: hidden; color: rgba(255,255,255,.94); background: rgba(12,16,26,.94); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 30px 80px rgba(0,0,0,.6); font-size: 13.5px; --hov: rgba(255,255,255,.1); --t2: rgba(255,255,255,.6); --t: #fff; }
+    .d-cmd.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    .d-cmd .top { display: flex; align-items: center; gap: 11px; padding: 14px 16px; font-size: 17px; border-bottom: 1px solid rgba(255,255,255,.1); } .d-cmd input { flex: 1; min-width: 0; background: none; border: 0; outline: none !important; font-size: 16px !important; color: #fff; } .d-cmd input::placeholder { color: rgba(255,255,255,.5); opacity: 1; }
+    .d-cmd .list { padding: 6px; max-height: 330px; overflow: auto; scrollbar-width: none; } .d-cmd .res { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; margin-bottom: 4px; border-radius: 12px; background: color-mix(in srgb, var(--ac) 18%, transparent); } .d-cmd .res b { font-size: 24px; letter-spacing: -.02em; }
+    .d-ban { position: absolute; z-index: 22; top: 40px; right: 404px; width: 300px; display: flex; align-items: center; gap: 11px; padding: 12px 14px; border-radius: 16px; color: #141a26; background: rgba(246,248,252,.96); box-shadow: 0 16px 40px rgba(0,0,0,.4); font-size: 13px; line-height: 1.35; transform: translateY(-120px); opacity: 0; visibility: hidden; transition: transform .38s cubic-bezier(.3,.9,.3,1), opacity .3s ease, visibility .38s; } .d-ban.on { transform: none; opacity: 1; visibility: visible; } .d-ban b { display: block; } .d-ban img { width: 34px; height: 34px; border-radius: 8px; } #demo.left .d-ban { right: 16px; }
+    .d-hud { position: absolute; z-index: 21; left: 50%; bottom: 34px; transform: translate(-50%, 16px); opacity: 0; padding: 11px 19px; border-radius: 999px; font-size: 13.5px; font-weight: 600; white-space: nowrap; color: #fff; background: rgba(12,16,26,.94); border: 1px solid rgba(255,255,255,.2); transition: opacity .2s ease, transform .2s ease; pointer-events: none; } .d-hud.on { opacity: 1; transform: translate(-50%, 0); }
+    .d-fx { position: absolute; inset: 0; z-index: 25; pointer-events: none; opacity: 0; } .d-fx.flash { background: #fff; animation: fl .45s ease-out; } .d-fx.sleep { background: #000; opacity: 1; transition: opacity .5s ease; } @keyframes fl { from { opacity: .85; } to { opacity: 0; } }
+    .d-ptr { position: absolute; z-index: 40; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; opacity: 0; transition: transform .55s cubic-bezier(.4,0,.2,1), opacity .25s ease; } .d-ptr.on { opacity: 1; } .d-ptr svg { width: 26px; height: 26px; fill: #fff; stroke: #111; stroke-width: 1.4; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); transition: transform .12s ease; transform-origin: 20% 15%; } .d-ptr.dn svg { transform: scale(.78); }
+    .demo-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 8px 4px; } .demo-cta strong { display: block; font-size: 16px; } .demo-cta span { font-size: 13px; color: var(--muted); } .demo-cta div:last-child { display: flex; gap: 10px; flex-wrap: wrap; }
+
     @media (prefers-reduced-motion: reduce) {
-      .pane-mock, .pane-mock-body, .pane-mock-body * { animation: none !important; transition: none !important; }
-      .snap i { right: 50%; }
-      .tour-pointer { display: none; }
-      .try-snap i { transition: none; }
-      .gone { opacity: 0.35; text-decoration: line-through; }
+      #demo *, #demo *::before { animation: none !important; transition-duration: .01ms !important; }
     }
-    @media (max-width: 900px) {
-      .demo-stage { flex-direction: column; height: auto; gap: 16px; align-items: stretch; }
-      .demo-bg-hint { position: static; max-width: none; }
-      .pane-mock { width: 100%; height: 404px; flex-shrink: 0; }
-      .demo-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px; scrollbar-width: none; }
-      .demo-tab { flex-shrink: 0; min-height: 44px; }
-      .pane-mock.collapsed { align-self: flex-end; }
-      .tour-copy { min-height: 112px; }
-      .demo-bg-hint p { margin-bottom: 0; }
-      .dock-btn { width: 26px; height: 26px; }
-      .tour-cta { position: static; max-width: none; }
-      .try-btn { min-height: 44px; }
-      .try-input { min-height: 44px; font-size: 16px; }
+    @media (max-width: 960px) {
+      .showcase-wrap { padding: 10px; border-radius: 22px; }
+      .demo-stops { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 0 10px 12px; } .demo-stops button { flex: none; min-height: 44px; }
+      #demo { height: auto; display: flex; flex-direction: column; align-items: center; padding: 42px 12px 22px; gap: 14px; }
+      #demo .d-win { position: relative; inset: auto; top: 0; left: 0; width: 100%; height: auto; } .d-copy { padding: 8px 18px 8px; } .d-copy h3 { font-size: 21px; } .d-foot { padding: 10px 14px 12px 18px; } .d-foot button { min-height: 44px; }
+      #demo .pane, #demo.left .pane { position: relative; inset: auto; top: 0; left: 0; right: 0; width: min(372px, 100%); height: 640px; } #demo .pane.closed { width: 60px; } .p-full { width: 100%; } .pane.closed .p-full { width: 340px; }
+      .p-edge, #demo.left .p-edge { left: 50%; right: auto; top: -14px; margin: 0 0 0 -14px; } .p-edge svg { transform: rotate(90deg); } #demo.left .p-edge svg { transform: rotate(90deg); }
+      #demo .d-files, #demo.left .d-files { position: relative; left: 0; bottom: 0; width: 100%; justify-content: center; } .d-dragtip { display: none; }
+      .d-cmd { top: var(--cmdtop, 92px); } .d-ban, #demo.left .d-ban { right: auto; left: calc(50% - 150px); top: var(--cmdtop, 40px); }
+      .demo-cta { flex-direction: column; align-items: flex-start; } .demo-head { flex-direction: column; gap: 2px; }
+      .k, .sg button, .in { min-height: 40px; } .p-circ, .p-circ.sm, .comp button { width: 40px; height: 40px; } .p-dock button { width: 44px; height: 44px; } .p-edge::after, .tg::after, .sw::after { content: ''; position: absolute; inset: -11px; } .sw::after { inset: -7px; }
+      #demo input, #demo textarea { font-size: 16px !important; }
     }
 
+    .d-try .show, #dAuto { white-space: nowrap; }
+    @media (max-width: 480px) { #dAuto { padding-inline: 14px; } #dSeen { font-size: 11px; } .p-body .c .r, .p-body .c > div:has(> .k) { flex-wrap: wrap; } .mono { white-space: nowrap; } .g2, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g2 > .k, .g3 > .k, .g4 > .k { white-space: normal; padding-inline: 6px !important; line-height: 1.2; } .p-body .g3 > .k { gap: 3px; padding-inline: 3px !important; font-size: 10.5px !important; } .p-head .tt b { font-size: 16px; } .p-body .h:has(.r > .k) { flex-wrap: wrap; } }
     /* Feature Grid */
     section { padding: 64px 0; }
     .section-head { text-align: center; max-width: 640px; margin: 0 auto 42px; }
@@ -373,35 +406,37 @@
       <div class="meta-note">macOS 14 Sonoma &amp; newer · Apple Silicon &amp; Intel · 1-Click Auto-Updates · Zero subscription</div>
 
       <div class="showcase-wrap">
-        <div class="mac-bar">
-          <div class="mac-dots"><span></span><span></span><span></span></div>
-          <span>Interactive preview · Sample data</span>
-          <span>⇧⌘K · ⇧⌘H</span>
+        <div class="demo-head"><strong>Try Pane right here</strong><span>Click anything. Everything shown is sample data.</span></div>
+        <div class="demo-stops" id="dStops" role="group" aria-label="Parts of Pane to explore"></div>
+        <div id="demo">
+          <div class="d-menu" aria-hidden="true"><b>Finder</b><span>File</span><span>Edit</span><span class="sp"></span><span id="dClock"></span></div>
+          <div class="d-win" id="dWin" data-snap="Clear of Pane">
+            <div class="d-bar" aria-hidden="true"><i></i><i></i><i></i><span id="dWinTitle"></span></div>
+            <div class="d-copy" id="dCopy"></div>
+            <div class="d-foot"><button type="button" data-act="auto" id="dAuto"></button><button type="button" data-act="next">Next</button><span class="seen" id="dSeen"></span></div>
+          </div>
+          <div class="d-files" id="dFiles"></div>
+          <div class="pane closed" id="dPane">
+            <div class="p-shell">
+              <div class="p-full">
+                <div class="p-head" id="dHead"></div>
+                <div class="p-body" id="dBody"></div>
+                <div class="p-dock" id="dDock"></div>
+              </div>
+              <div class="p-rail" id="dRail"></div>
+              <div class="p-toast" id="dToast" role="status"></div>
+            </div>
+            <button type="button" class="p-edge" data-act="toggle" id="dEdge" aria-label="Open or close Pane"></button>
+          </div>
+          <div class="d-cmd" id="dCmd" role="dialog" aria-label="Command Bar"></div>
+          <div class="d-ban" id="dBan" role="status"></div>
+          <div class="d-hud" id="dHud" role="status"></div>
+          <div class="d-fx" id="dFx"></div>
+          <div class="d-ptr" id="dPtr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z"/></svg></div>
         </div>
-        <div class="demo-stage">
-          <div class="demo-bg-hint">
-            <div class="tour-copy">
-              <h3 id="tourTitle">Everything in one place</h3>
-              <p id="tourText">Your hub shows what every tool is doing, and gets you to any of them in one click.</p>
-            </div>
-            <div class="demo-tabs" id="tourTabs"></div>
-            <div class="tour-actions"><button class="tour-play main" id="tourTry" type="button">Try it yourself</button><button class="tour-play" id="tourPlay" type="button"></button></div>
-          </div>
-          <div class="pane-mock" id="paneMock">
-            <div class="pane-mock-head">
-              <button class="pane-toggle-btn" id="paneToggleBtn" title="Expand / Collapse Pane" aria-label="Expand or collapse Pane" type="button">›</button>
-              <span class="pane-mock-title" style="font-size:12px;font-weight:700;color:#f4f6fa;" id="paneTitle">Workspace</span>
-              <span class="pane-mock-title" style="font-size:10px;color:var(--accent);font-weight:700;">Pane</span>
-            </div>
-            <div class="pane-mock-body" id="paneMockBody"></div>
-            <div class="dock" id="paneDock"></div>
-            <div class="rail-dots" id="paneRail"></div>
-          </div>
-          <div class="tour-cta">
-            <span>Like it? Get the real thing on your Mac.</span>
-            <div><a class="btn btn-primary btn-sm" href="https://github.com/richybomb/pane-app/releases/latest/download/Pane_3.5.1.dmg">Try free for 14 days</a><a class="btn btn-glass btn-sm" href="https://buy.polar.sh/polar_cl_aZR3LrvBtohvVsie5UH97pgNBt0Yz7oHFyIBg1fE4Np">Buy for $19, once</a></div>
-          </div>
-          <div class="tour-pointer" id="tourPointer" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z"/></svg></div>
+        <div class="demo-cta">
+          <div><strong id="dCta">Like it? Get the real thing on your Mac.</strong><span>The free trial includes everything. Buy once, no subscription.</span></div>
+          <div><a class="btn btn-primary btn-sm" href="https://github.com/richybomb/pane-app/releases/latest/download/Pane_3.5.1.dmg">Try free for 14 days</a><a class="btn btn-glass btn-sm" href="https://buy.polar.sh/polar_cl_aZR3LrvBtohvVsie5UH97pgNBt0Yz7oHFyIBg1fE4Np">Buy for $19, once</a></div>
         </div>
       </div>
     </header>
@@ -529,106 +564,113 @@
   </div>
   <script>
     const $ = id => document.getElementById(id);
-    const mock = $('paneMock'), toggleBtn = $('paneToggleBtn'), body = $('paneMockBody'), playBtn = $('tourPlay');
-    const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-    const icons = {
-      hub: svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
-      ai: svg('<path d="M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3z"/>'),
-      shelf: svg('<path d="M4 13v6h16v-6M12 4v10M8 10l4 4 4-4"/>'),
-      agenda: svg('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>'),
-      timer: svg('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l3 2M10 2.5h4"/>'),
-      browser: svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/>'),
-      clipboard: svg('<rect x="5" y="5" width="14" height="16" rx="3"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/>'),
-      notes: svg('<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
-      controls: svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')
-    };
-    const chip = (d, html, cls = '') => `<div class="pane-chip in ${cls}" style="--d:${d}">${html}</div>`;
-    const tile = (d, icon, name, sub) => `<div class="tile in" style="--d:${d}">${icons[icon]}<b>${name}</b><small>${sub}</small></div>`;
-    const type = (d, text) => `<span class="type" style="--d:${d}">${text}</span>`;
-    const tour = [
-      { id: 'hub', tab: 'Workspace', title: 'Everything in one place',
-        text: 'Your hub shows what every tool is doing, and gets you to any of them in one click.',
-        html: `<div class="tiles">${tile(.1, 'ai', 'Ask AI', '2 live')}${tile(.2, 'shelf', 'File Shelf', '3 held')}${tile(.3, 'browser', 'Browser', '14 tabs')}${tile(.4, 'controls', 'Mac Controls', 'CPU 12%')}</div>`
-          + chip(.8, '<div class="row"><span>Workspace Mode</span><strong>Deep Work</strong></div>', 'hi') },
-      { id: 'ai', tab: 'Ask AI', title: 'Ask AI about what you\'re doing',
-        text: 'Use cloud models or local ones. Pane can read your active window, then turn answers into reminders and events.',
-        html: chip(.1, '<strong>@window</strong> · Notes: Launch plan')
-          + chip(.4, type(.6, 'What\'s left before Friday?'), 'me')
-          + chip(1.9, 'Three things are left:<br>1. Record the demo<br>2. Email the beta testers<br>3. Update the price page')
-          + chip(2.8, '<strong>Add Reminder</strong> · <strong>Copy</strong>', 'hi') },
-      { id: 'shelf', tab: 'File Shelf', title: 'Drag files to the edge to hold them',
-        text: 'Keep files handy while you switch apps. Shrink media, remove backgrounds, merge PDFs or AirDrop them.',
-        html: chip(.2, '<div class="row"><span>demo.mov</span><span class="dim">84 MB</span></div>')
-          + chip(.5, '<div class="row"><span>product.png</span><span class="dim">6 MB</span></div>')
-          + chip(1.1, '<div class="row"><span>Shrink Media</span><strong>demo.mov</strong></div><div class="bar"><i style="--w:100%;--d:1.3"></i></div>')
-          + chip(2.9, '<div class="row"><span>84 MB to 19 MB</span><strong>AirDrop</strong></div>', 'hi') },
-      { id: 'agenda', tab: 'Agenda', title: 'See your day before it starts',
-        text: 'Calendar, Reminders and World Clocks together, plus a camera check before you join a call.',
-        html: chip(.2, '<div class="row"><span><strong>10:00</strong> Design review</span><strong>Join</strong></div>')
-          + chip(.5, '<div class="row"><span><strong>1:30</strong> Lunch with Sam</span></div>')
-          + chip(.9, '<strong>World Clocks</strong><div class="row"><span>New York</span><span>10:00 AM</span></div><div class="row"><span>London</span><span>3:00 PM</span></div>')
-          + chip(1.6, '<div class="row"><span>Pre-Call Mirror</span><strong>Ready</strong></div>', 'hi') },
-      { id: 'timer', tab: 'Focus Timer', title: 'Focus without another app',
-        text: 'Start a timer, add a calming soundscape, and get back to work.',
-        html: `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50" pathLength="100"/><text x="60" y="68">18:00</text></svg>`
-          + chip(.6, `<div class="row"><span><strong>Soft Rain</strong> playing</span><span class="wave">${[.1, .5, .3, .7, .2, .6].map(d => `<i style="--d:${d}"></i>`).join('')}</span></div>`, 'hi')
-          + chip(1, '<span class="dim">Brown Noise · Warm Hum · Off</span>') },
-      { id: 'browser', tab: 'Browser', title: 'Find and tidy your open tabs',
-        text: 'See live tabs across your browsers, jump to one, close duplicates or ask AI for a summary.',
-        html: chip(.2, 'Apple Developer') + chip(.35, 'GitHub: Pull requests')
-          + `<div class="gone" style="--d:1.9">${chip(.5, 'GitHub: Pull requests')}</div>`
-          + chip(.65, 'Flight to Tokyo')
-          + chip(1.3, '<div class="row"><span>1 duplicate found</span><strong>Close 1 Dup</strong></div>', 'hi') },
-      { id: 'clipboard', tab: 'Clipboard', title: 'Everything you copied, ready again',
-        text: 'Search your copy history, pull text out of images, and skip copies from password managers.',
-        html: chip(.2, '<div class="row"><span>#38BDF8</span><span style="width:18px;height:18px;border-radius:50%;background:#38bdf8"></span></div>')
-          + chip(.5, '<div class="row"><span>receipt.png</span><strong>OCR</strong></div>')
-          + chip(1.5, `<span class="dim">Text from image</span><br>${type(1.8, 'Total paid: $42.10')}`, 'hi') },
-      { id: 'notes', tab: 'Quick Notes', title: 'Turn messy notes into next steps',
-        text: 'Jot things down in Markdown, then let AI summarize a meeting and pull out the actions.',
-        html: chip(.2, `<strong>Team sync</strong><br>${type(.4, 'Ship Friday. Sam owns the video.')}`)
-          + chip(1.8, '<strong>Summary</strong><br>The team ships on Friday. Sam is making the video.')
-          + chip(2.5, '<div class="row"><span>Sam: finish video</span><strong>Add Reminder</strong></div>', 'hi') },
-      { id: 'controls', tab: 'Mac Controls', title: 'Your Mac\'s controls, one click away',
-        text: 'Watch performance, switch audio, snap windows and keep your Mac awake.',
-        html: chip(.2, '<div class="row"><span>CPU</span><strong>12%</strong></div><div class="bar"><i style="--w:12%;--d:.4"></i></div>')
-          + chip(.5, '<div class="row"><span>System Volume</span><strong>60%</strong></div><div class="bar"><i style="--w:60%;--d:.7"></i></div>')
-          + chip(1, '<div class="row"><span>Window Snapper</span><strong>Left half</strong></div><div class="snap"><i></i></div>', 'hi') },
-      { id: 'calc', tab: 'Command Bar', name: 'Command Bar · ⇧⌘K', title: 'Press ⇧⌘K and just type',
-        text: 'Do math, convert units and timezones, open apps or run Apple Shortcuts from the keyboard.',
-        html: chip(.2, `${type(.3, '185 lb to kg')}<div class="in" style="--d:1.3"><strong>83.91 kg</strong></div>`)
-          + chip(1.5, `${type(1.7, '480 * 1.08')}<div class="in" style="--d:2.7"><strong>518.4</strong></div>`)
-          + chip(3, '<span class="dim">Press Return to copy</span>', 'hi') },
-      { id: 'headless', tab: 'AI Hotkey', name: 'AI Hotkey · ⇧⌘H', title: 'Fix text without leaving your app',
-        text: 'Select text anywhere and press ⇧⌘H to rewrite, fix grammar, summarize, explain or translate it.',
-        html: chip(.2, '<span class="dim">Selected in Mail</span><br>hey can u send that file asap')
-          + chip(1, '<strong>Rewrite</strong> running')
-          + chip(2, `<span class="dim">Pasted back</span><br>${type(2.2, 'Could you send the file today?')}`, 'hi') }
-    ];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const PAGE_MS = 5500;
-    let index = 0, playing = !reduced.matches, visible = true;
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const demo = $('demo'), pane = $('dPane'), pBody = $('dBody'), ptr = $('dPtr');
 
-    $('tourTabs').innerHTML = tour.map((t, i) => `<button class="demo-tab" type="button" data-i="${i}">${t.tab}</button>`).join('');
-    $('paneDock').innerHTML = tour.filter(t => icons[t.id]).map(t => `<button class="dock-btn" type="button" data-i="${tour.indexOf(t)}" title="${t.tab}" aria-label="${t.tab}">${icons[t.id]}</button>`).join('');
-    $('paneRail').innerHTML = ['ai', 'shelf', 'agenda', 'timer', 'controls'].map(k => { const n = tour.findIndex(t => t.id === k); return `<button class="rail-dot" type="button" data-i="${n}" aria-label="Open ${tour[n].tab}">${icons[k]}</button>`; }).join('');
-
-    // Hands-on pages: everything here is sample data and stays in this page.
-    const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const btn = (act, label, val = '', cls = '') => `<button class="try-btn ${cls}" type="button" data-act="${act}" data-val="${esc(val)}">${label}</button>`;
-    const box = (html, cls = '') => `<div class="pane-chip try-out ${cls}">${html}</div>`;
-    const pick = (act, list, now) => `<div class="try-row even" style="--n:${list.length === 3 ? 3 : 2}">${list.map(x => btn(act, x, x, x === now ? 'on' : '')).join('')}</div>`;
-    const answers = {
-      'What\'s left before Friday?': ['Record the demo, email the beta testers and update the price page.', 'Email the beta testers'],
-      'Summarize my notes': ['Launch is Friday. The demo and the price page are still open.', 'Finish the price page'],
-      'Draft a quick update': ['"On track for Friday. Two small items left, done by Thursday."', 'Send the team update']
+    /* Icons */
+    const I = {
+      grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+      msg: '*<path d="M12 4c5 0 9 3.1 9 7.2s-4 7.2-9 7.2c-1 0-2-.1-2.900-.4L5 20l.9-3.400C4.100 15.300 3 13.400 3 11.200 3 7.100 7 4 12 4z"/>',
+      brain: '<path d="M12 5.500A3 3 0 0 0 6.300 6.600 3.500 3.500 0 0 0 4.600 12 3.500 3.500 0 0 0 7 17.700 2.800 2.800 0 0 0 12 18zM12 5.500a3 3 0 0 1 5.700 1.100A3.500 3.500 0 0 1 19.400 12 3.500 3.500 0 0 1 17 17.700 2.800 2.800 0 0 1 12 18z"/>',
+      shelf: '<path d="M4 13v4a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-4h-4.500l-1.500 2.500h-4L8.500 13zM12 3v7M9 7.500l3 3 3-3"/>',
+      cal: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>', timer: '<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 1.500M9.500 2.500h5"/>',
+      apps: '*<path d="M7 4h6a3 3 0 0 0 7 6v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><circle cx="18" cy="5.500" r="2"/>', globe: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 2.500 3 14.500 0 17M12 3.500c-3 2.500-3 14.500 0 17"/>',
+      clip: '<path d="M9 4h6v3H9zM9 5.500H7A1.500 1.500 0 0 0 5.500 7v12A1.500 1.500 0 0 0 7 20.500h10a1.500 1.500 0 0 0 1.500-1.500V7A1.500 1.500 0 0 0 17 5.500h-2M9 11.500h6M9 15.500h4"/>', note: '<path d="M6 3.500h8l4.500 4.500V19a1.500 1.500 0 0 1-1.500 1.500H6A1.500 1.500 0 0 1 4.500 19V5A1.500 1.500 0 0 1 6 3.500zM8.500 12h7M8.500 16h5"/>',
+      sliders: '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h7M15 17h5"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="17" r="2"/>', spark: '*<path d="M10 4l1.800 5.200L17 11l-5.200 1.800L10 18l-1.800-5.200L3 11l5.200-1.800zM18.500 3l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8zM18 15.500l.7 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7z"/>',
+      back: '<path d="M14.500 5.500L8 12l6.500 6.500"/>', fwd: '<path d="M9.500 5.500L16 12l-6.500 6.500"/>', search: '<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>', moon: '*<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>', sun: '*<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>', code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/>', scope: '<circle cx="12" cy="12" r="6.500"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>', video: '*<rect x="3" y="7" width="12" height="10" rx="2.500"/><path d="M17 11l4-2.500v7L17 13z"/>', music: '<path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/>',
+      reset: '<path d="M5 12a7 7 0 1 0 2-5M5 4v4h4"/>', play: '*<path d="M7.500 5l11 7-11 7z"/>', pause: '*<path d="M8 5.500h2v13H8zM14 5.500h2v13h-2z"/>', next: '*<path d="M4 6l7.500 6L4 18zM12 6l7.500 6L12 18z"/>', prev: '*<path d="M20 6l-7.500 6 7.500 6zM12 6l-7.500 6 7.500 6z"/>', trash: '<path d="M5 7h14M9.500 7V4.500h5V7M7 7l1 13h8l1-13"/>', check: '<path d="M5.500 12.500l4 4 9-9.500"/>', copy: '<rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 8.500V7A2.500 2.500 0 0 0 13 4.500H7A2.500 2.500 0 0 0 4.500 7v6A2.500 2.500 0 0 0 7 15.500h1.500"/>',
+      pin: '*<path d="M9 4h6l-1 6 3 3.500H7L10 10zM12 13.500V20"/>', pencil: '<path d="M5 19l1-4L16 5l3 3L9 18z"/>', eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', att: '<path d="M19 11.500l-7.500 7.500a4.500 4.500 0 0 1-6.500-6.500L13 4.500a3 3 0 0 1 4.300 4.300l-7.800 7.700a1.500 1.500 0 0 1-2.200-2.100l7-7"/>',
+      cam: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.500"/>', mic: '<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', vol: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>', bell: '*<path d="M12 3.500a5.500 5.500 0 0 0-5.500 5.500c0 5-2 6.500-2 6.500h15s-2-1.500-2-6.500A5.500 5.500 0 0 0 12 3.500zM10 18.500a2 2 0 0 0 4 0"/>',
+      lock: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>', folder: '<path d="M3.500 7a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>', rec: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/>', lh: '<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M4 5.500h8v13H4z" fill="currentColor"/>', rh: '<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M12 5.500h8v13h-8z" fill="currentColor"/>', ce: '<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M7.500 9h9v6h-9z" fill="currentColor"/>', mx: '<path d="M14 4.500h5.500V10M10 19.500H4.500V14M19 5l-6 6M5 19l6-6"/>',
+      cup: '*<path d="M5 9h11v5a4.500 4.500 0 0 1-4.500 4.500h-2A4.500 4.500 0 0 1 5 14zM16 10.500h1.500a2.300 2.300 0 0 1 0 4.600H16M8.500 3.500v2.500M12.500 3.500v2.500"/>', drop: '<path d="M20 4l-4 4M14 6.500l3.500 3.500M15.500 8.500L7 17l-3 1 1-3 8.500-8.500"/>', img: '<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M4.500 17l5-4 3.500 2.500 3-2.500 4 3.500"/>', film: '<rect x="4" y="5" width="16" height="14" rx="2.500"/><path d="M8.500 5v14M15.500 5v14M4 12h16"/>', doc: '<path d="M7 3.500h7l4.500 4.500v11a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 19V5A1.500 1.500 0 0 1 7 3.500zM13.500 4v4.500H18"/>', gauge: '<path d="M4.500 17a8.500 8.500 0 1 1 15 0M12 13.500l3.500-4"/>', leaf: '*<path d="M5 19c0-9 5-13.500 15-14-.5 10-5 14.500-12 13"/>',
+      ext: '<path d="M8 16l8.500-8.500M9.500 7h7.500v7.500"/>', git: '<circle cx="7" cy="6" r="2.200"/><circle cx="7" cy="18" r="2.200"/><circle cx="17" cy="9" r="2.200"/><path d="M7 8.200v7.600M17 11.200c0 3-4 3-8 5"/>', person: '<circle cx="12" cy="8" r="3.500"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>', key: '<circle cx="8" cy="14.500" r="3.500"/><path d="M10.500 12L19 4M15.500 7.500l2.500 2.500"/>', shield: '<path d="M12 3.500l7 2.500v5.500c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/>', desk: '<rect x="3.500" y="5" width="17" height="11" rx="2"/><path d="M9 20h6M12 16v4"/>', bulb: '<path d="M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.800V16h7v-1.700A6 6 0 0 0 12 3.500z"/>', bolt: '*<path d="M13 3L5.500 13.500H11L10 21l7.500-10.500H12z"/>', zip: '<path d="M12 4v10M8.500 10.500L12 14l3.500-3.500M5 18.500h14"/>', air: '<path d="M7 17a7.500 7.500 0 1 1 10 0M9.500 14a4 4 0 1 1 5 0M12 12v8"/>'
     };
-    const rewrites = { Original: 'hey can u send that file asap', Rewrite: 'Could you send the file today?', Summarize: 'Needs the file soon.', Translate: '¿Puedes enviarme el archivo hoy?' };
-    const clips = ['#38BDF8', 'Total paid: $42.10', 'Meet at 3 PM on Friday'];
-    const my = { mode: 'Coding', ask: '', added: false, reminders: [], done: [], shrunk: false, secs: 1500, running: false, sound: 'Off', dup: true, copied: '', note: '', vol: 60, snap: 'Full', calc: '185 lb to kg', fix: 'Original' };
-    const mmss = () => `${Math.floor(my.secs / 60)}:${String(my.secs % 60).padStart(2, '0')}`;
-    const units = { lb: ['w', 453.59237], kg: ['w', 1000], g: ['w', 1], oz: ['w', 28.349523125], mi: ['l', 1609.344], km: ['l', 1000], m: ['l', 1], ft: ['l', 0.3048], in: ['l', 0.0254], cm: ['l', 0.01] };
+    const ic = n => { const f = I[n][0] === '*'; return `<svg class="i${f ? ' f' : ''}" viewBox="0 0 24 24" aria-hidden="true">${f ? I[n].slice(1) : I[n]}</svg>`; };
+    const face = (bg, a = '#2b3a55') => `<svg viewBox="0 0 80 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg ? `<rect width="80" height="60" fill="${bg}"/>` : ''}<path d="M16 62c1-15 11-20 24-20s23 5 24 20z" fill="${a}"/><path d="M35 34h10v9a5 5 0 0 1-10 0z" fill="#d99f78"/><ellipse cx="40" cy="26" rx="10.500" ry="12.500" fill="#edb891"/><path d="M28.500 26c-2-12 4-17 12-17s13 6 11 17c-1-5-3-8-6-9-5 3-11 3-14 2-2 1-2.500 4-3 7z" fill="#3a2a22"/></svg>`;
+
+    /* Small builders */
+    const b = (act, val, html, cls = 'k', label = '') => `<button type="button" class="${cls}" data-act="${act}" data-val="${esc(val ?? '')}"${label ? ` aria-label="${esc(label)}" title="${esc(label)}"` : ''}>${html}</button>`;
+    const card = (title, inner, right = '', icon = '') => `<div class="c"><div class="h">${icon ? `<span class="ac">${ic(icon)}</span>` : ''}<b>${title}</b>${right ? `<span class="r">${right}</span>` : ''}</div>${inner}</div>`;
+    const seg = (key, opts) => `<div class="sg">${opts.map(o => b('set', `${key}|${o}`, o, S[key] === o ? 'on' : '')).join('')}</div>`;
+    const tog = (key, label) => `<div class="h"><span>${label}</span><span class="r"><button type="button" class="tg${S[key] ? ' on' : ''}" role="switch" aria-checked="${!!S[key]}" aria-label="${esc(label)}" data-act="flip" data-val="${key}"><i></i></button></span></div>`;
+    const inp = (id, key, ph, x = '') => `<input class="in" id="${id}" data-bind="${key}" value="${esc(S[key])}" placeholder="${esc(ph)}" aria-label="${esc(ph)}" maxlength="80" autocomplete="off" ${x}>`;
+    const row = (act, val, icon, title, sub, right = '', cls = '') => b(act, val, `${icon}<span class="m"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</span>${right}`, 'rw ' + cls);
+    const ico = (n, c) => `<span class="ico" style="--c:${c}">${ic(n)}</span>`, app = (l, c) => `<span class="ico app" style="--c:${c}">${l}</span>`;
+    const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(Math.floor(s) % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+    const tok = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n);
+    const mb = n => n >= 10 ? Math.round(n) + ' MB' : n.toFixed(1) + ' MB';
+
+    /* Sample state */
+    const PROMPTS = [
+      ['Session Lock & Max Effort', 'Guardrail — Paste at chat start to prevent compression and enforce full-depth reasoning.', 'Treat this session as a full-depth engineering and design pass.'],
+      ['Standout Features', 'Step 1 · Ideate — Read-only brainstorm to pitch 4 native Apple differentiators before writing code.', 'Act as a Staff Apple Platforms Engineer, Principal Product Designer, and ruthless competitor analyst.'],
+      ['Architecture Check', 'Step 2 · Scope Control — Catch coupling, leaky state, and API availability drift early.', 'Review my recent changes for coupling, leaky state, duplicate helpers, and API availability issues against my deployment targets.'],
+      ['Design a Screen', 'Step 3 · Plan & Layout — Use when starting a new screen or view from scratch.', 'Design and build a clean, memorable screen where the primary action is unmistakable within three seconds.'],
+      ['Liquid Glass', 'Step 4 · Visual Style — Use when styling translucent glass cards, pills, and depth.', 'Design and build this with authentic Apple Liquid Glass craft: airy, optical, and restrained.'],
+      ['Build a Feature', 'Step 5 · Core Build — Use when implementing a complete user flow end to end.', 'Build this feature end to end, from the first click to persisted state, at a shippable standard.'],
+      ['State & Edge-Case Audit', 'Step 6 · Failure Modes — Harden empty, offline, race, and persistence states.', 'Audit this flow for empty states, loading stalls, offline or permission denials, and cancellation races.'],
+      ['Fix a Bug', 'Step 7 · Debug — Use anytime something breaks and you need a root-cause fix.', 'Find and fix the root cause of this bug — never patch around symptoms.'],
+      ['Animate', 'Step 8 · Motion — Use after layout works to add crisp springs and transitions.', 'Add smooth, purposeful motion that clarifies what changed, where it came from, and where it went.'],
+      ['Game Feel', 'Step 9 · Game Juice — Use when tuning controls, hitstop, particles, sound, and haptics.', 'Make this game mechanic feel responsive, weighty, and deeply satisfying to play.'],
+      ['Layout & Balance', 'Step 10 · Layout Fix — Read-only audit to fix dead space, uneven columns, and misaligned controls.', 'Read-only audit first; do not edit code until I approve the layout plan.'],
+      ['Clean Code', 'Step 11 · Refactor — Use after a feature works to simplify code and cut tech debt.', 'Refactor this code to be dramatically simpler, safer, and easier to change while keeping identical behavior.'],
+      ['Perf & Memory Sweep', 'Step 12 · Runtime Health — Spot redraws, retain cycles, and main-thread stalls.', 'Inspect this view or subsystem for unnecessary redraws, retain cycles, and heavy main-thread work.'],
+      ['Accessibility & Copy Pass', 'Step 13 · Inclusive Polish — Check VoiceOver, Dynamic Type, hit targets, and UI copy.', 'Audit VoiceOver labels, focus order, Dynamic Type clipping, Reduce Motion fallbacks, and 44pt minimum hit targets.'],
+      ['Tests & Smoke Plan', 'Step 14 · Verification — Add focused tests and a quick simulator checklist.', 'Write focused unit, UI, or state-machine tests for the changed behavior and a 60-second manual simulator checklist.'],
+      ['Level Up Pro', 'Step 15 · Full Audit — Use for a full app-wide sweep before a major release.', 'Review and upgrade this app or game like an award-winning product design and engineering team.'],
+      ['Final Polish', 'Step 16 · Pre-Ship — Use right before shipping to tighten spacing, copy, and contrast.', 'Run a pre-ship Apple-grade polish pass on the details users notice most.'],
+      ['Release Gate Checklist', 'Step 17 · Submission — Separate App Store blockers from nice-to-haves.', 'Act as an App Store review and crash-triage gatekeeper.'],
+      ['App Store Connect', "Step 18 · Launch — Generate ready-to-paste Description, Keywords, Promotional Text, and What's New copy.", 'Write high-converting, App Store Connect ready copy for my app based on its features and latest changes.'],
+      ['Memory & Handoff Pack', 'Boundary — Generate a compact handover block before starting a fresh chat.', 'Produce a compact handover block under 50 lines containing only Done, Architecture decisions, Known issues, and Next steps.'],
+      ['Redesign', 'Sandbox / Alt · Refresh — Use when an existing screen feels dated and needs new directions.', 'Redesign this screen or flow to feel unmistakably modern and distinctive without breaking what already works.']
+    ];
+    const ACCENTS = { Lime: '#a4d643', Cyan: '#38bdf8', Violet: '#8b74e8', Amber: '#f59e0b', Rose: '#f43f5e', Mint: '#34d399' };
+    const MODES = { Coding: ['code', 'Cyan', true, 'ai', 'Clear of Pane'], 'Deep Work': ['scope', 'Lime', true, 'timer'], 'In a Call': ['video', 'Rose', true, 'agenda'], Chill: ['music', 'Amber', false, 'controls'] };
+    const TRACKS = [['Slow Harbor', 'The Evening Set'], ['Glass Rooms', 'Northbound'], ['Paper Lanterns', 'Ida Vale']];
+    const WALL = ['#38BDF8', '#8B74E8', '#1E5C96', '#0A1730'];
+    const CITIES = [['New York', 'America/New_York'], ['London', 'Europe/London'], ['Tokyo', 'Asia/Tokyo'], ['San Francisco', 'America/Los_Angeles'], ['Paris', 'Europe/Paris'], ['Sydney', 'Australia/Sydney']];
+    const S = {
+      stop: 0, page: 'hub', tab: 'Monitor', open: false, night: true, accent: 'Cyan', mode: 'Coding', side: 'Right', snap: 'Clear of Pane', blur: 'Mac Dock', edge: 'White', cmd: false, q: '', auto: false, tried: new Set(),
+      git: '', gitOpen: false, desk: '',
+      ai: [['Claude', 'C', '#d97757', 2449, 'Bash'], ['Cursor', 'Cu', '#3b4252', 742, 'Edit']], live: true, tokens: 6350000, today: 48200, secs: 455520, proj: 0, autoSwitch: true, notify: true, alert: 'Both', max: 2, chime: 'Glass', idle: '15s', newProj: '',
+      projects: [['My Mac App', '6.35M tokens • ~$40.30'], ['Website redesign', '1.12M tokens • ~$7.10'], ['Client portal', '418k tokens • ~$2.65']],
+      chat: [], ask: '', think: 'Auto', persona: 'Default', compare: false, model: 'Claude', win: true, memory: true, busy: '', ctx: '',
+      prompts: PROMPTS.map(p => [...p]), newP: false, pT: '', pW: '', pB: '', copied: '',
+      conv: [
+        { n: 'Maya Chen', c: '#f43f5e', u: 1, t: '2:04 PM', m: [[0, 'Can you send me the demo video before 3?']], d: 'Yes! Shrinking it now, it will be with you by 2:30.' },
+        { n: 'Sam Ortiz', c: '#38bdf8', u: 1, t: '1:31 PM', m: [[1, 'Booked the room for Thursday.'], [0, 'Perfect. Lunch after?']], d: 'Lunch sounds great. 12:30 at the usual place?' },
+        { n: 'Design Team', c: '#8b74e8', u: 0, t: 'Yesterday', m: [[0, 'New icons are in the shared folder.']], d: 'Thanks, these look great. I will drop them in today.' }
+      ], cv: 0, reply: '',
+      files: [{ n: 'Launch video.mov', k: 'film', s: 84 }, { n: 'Headshot.jpg', k: 'img', s: 6.2 }], fsel: 0, preset: 'Balanced', prog: '',
+      desktop: [{ n: 'Proposal.pdf', k: 'doc', s: 3.1 }, { n: 'Receipt.png', k: 'rcpt', s: 1.4 }],
+      mirror: false, clocks: true, scrub: 0, prep: false, month: 0, newR: '', rem: [['Send invoice to Acme', false], ['Book dentist', true]],
+      total: 1500, left: 1500, run: false, sound: 'Off', svol: 45, autoSound: true,
+      apps: [['Safari', 'Sa', '#1e90ff', 'Web browser'], ['Notes', 'N', '#e5a800', 'Apple Notes'], ['Xcode', 'X', '#2d7ff9', 'Developer tools'], ['Figma', 'F', '#a259ff', 'Design']], more: [['Music', 'M', '#fa2d48', 'Apple Music'], ['Terminal', '>_', '#2f3540', 'Command line'], ['Photos', 'P', '#e0662f', 'Apple Photos']],
+      brow: { Safari: true, Chrome: true, Arc: false }, tabf: '', tabs: [['Pull requests', 'github.com', 'Safari'], ['Human Interface Guidelines', 'developer.apple.com', 'Safari'], ['Pull requests', 'github.com', 'Chrome'], ['Flights to Tokyo', 'travel.example', 'Chrome'], ['Flights to Tokyo', 'travel.example', 'Safari']], sum: -1, url: '', sites: [['Mail', '#38bdf8'], ['Calendar', '#f43f5e'], ['Docs', '#34d399']],
+      clipq: '', clips: [
+        { t: '{"plan":"pro","macs":3}', k: 'JSON' }, { t: 'https://shop.example/desk?utm_source=mail&id=42', k: 'Link' }, { t: '#38BDF8', k: 'Color' }, { t: 'UGFuZSBpcyBncmVhdA==', k: 'Base64' }, { t: 'Their going to recieve the files on friday', k: 'Text' }
+      ], ci: -1, cres: '',
+      notes: [{ t: 'Launch plan', x: '# Launch plan\n- Send Maya the demo video\n- Email the beta list\n- Pricing page goes live Friday', pin: true }, { t: 'Ideas', x: '# Ideas\n- Shorter onboarding\n- Keyboard tour' }], ni: 0, md: true, nsum: false,
+      track: 0, playing: false, tpos: 62, vol: 60, mic: true, awake: false, hide: false, pick: '', cpu: 24, ram: 58, gpu: 17, adv: false, said: '',
+      engine: 'Apple Intelligence', selAct: 'Rewrite', heads: 'start', login: true
+    };
+    const HEAD = {
+      start: 'hey can u send the files over asap, we need them for the thing tmrw',
+      Rewrite: 'Hi! Could you send the files over when you have a moment? We need them for tomorrow’s presentation.',
+      'Fix Grammar': 'Hey, can you send the files over ASAP? We need them for the thing tomorrow.',
+      Summarize: 'Needs the files today, for tomorrow.',
+      Translate: 'Hola, ¿puedes enviarme los archivos lo antes posible? Los necesitamos para mañana.'
+    };
+    const TZ = { est: -5, edt: -4, cst: -6, cdt: -5, mst: -7, mdt: -6, pst: -8, pdt: -7, gmt: 0, utc: 0, cet: 1, ist: 5.5, jst: 9 };
+    const units = { lb: ['w', 453.59237], lbs: ['w', 453.59237], kg: ['w', 1000], g: ['w', 1], oz: ['w', 28.349523125], mi: ['l', 1609.344], km: ['l', 1000], m: ['l', 1], ft: ['l', 0.3048], in: ['l', 0.0254], cm: ['l', 0.01], px: ['p', 1], rem: ['p', 16] };
     function calculate(text) {
+      const z = text.trim().toLowerCase().match(/^(\d{1,2})(?::(\d\d))?\s*(am|pm)\s+([a-z]+)\s+(?:to|in)\s+([a-z]+)$/);
+      if (z && Object.hasOwn(TZ, z[4]) && Object.hasOwn(TZ, z[5]) && z[1] >= 1 && z[1] <= 12) {
+        const min = ((z[1] % 12 + (z[3] === 'pm' ? 12 : 0) - TZ[z[4]] + TZ[z[5]]) * 60 + +(z[2] || 0) + 2880) % 1440, h = Math.floor(min / 60);
+        return `${h % 12 || 12}:${String(min % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'} ${z[5].toUpperCase()}`;
+      }
       const fmt = n => Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '';
       const u = text.trim().toLowerCase().match(/^(-?[\d.]+)\s*([a-z]+)\s+(?:to|in)\s+([a-z]+)$/);
       if (u) {
@@ -650,136 +692,474 @@
       const v = sum();
       return p === k.length ? fmt(v) : '';
     }
-    const calcOut = () => { const v = calculate(my.calc); return v ? `<strong>${v}</strong>` : '<span class="dim">Try 72 f to c, or 480 * 1.08</span>'; };
-    const hands = {
-      hub: ['Click a tool, or pick a mode.', () => `<div class="tiles">${[['ai', 'Ask AI', 'Ask a question'], ['shelf', 'File Shelf', my.shrunk ? '19 MB' : '84 MB'], ['browser', 'Browser', my.dup ? '1 duplicate' : 'All tidy'], ['controls', 'Mac Controls', `Volume ${my.vol}%`]].map(([id, n, sub]) => `<button class="tile" type="button" data-act="go" data-val="${id}">${icons[id]}<b>${n}</b><small>${sub}</small></button>`).join('')}</div>` + pick('mode', ['Coding', 'Deep Work', 'In a Call', 'Chill'], my.mode)],
-      ai: ['Pick a question to see a sample answer.', () => my.ask ? box(esc(my.ask), 'me') + box(esc(answers[my.ask][0])) + `<div class="try-row">${my.added ? btn('go', 'Added. See it in Agenda', 'agenda', 'on') : btn('remind', 'Add Reminder', answers[my.ask][1])}${btn('ask', 'Ask another')}</div>` : box('<strong>@window</strong> · Notes: Launch plan') + Object.keys(answers).map(q => btn('ask', esc(q), q, 'wide')).join('')],
-      shelf: ['Shrink the video to see how much you save.', () => box(`<div class="row"><span>demo.mov</span><strong>${my.shrunk ? '19 MB' : '84 MB'}</strong></div><div class="bar"><i style="--w:${my.shrunk ? 23 : 100}%"></i></div>`) + box('<div class="row"><span>product.png</span><span class="dim">6 MB</span></div>') + (my.shrunk ? box('<strong>65 MB saved.</strong> Ready to share.', 'hi') + btn('shrink', 'Start over') : btn('shrink', 'Shrink Media', '1', 'on'))],
-      agenda: ['Tick off a reminder. Ones you add on other pages show up here.', () => box('<div class="row"><span><strong>10:00</strong> Design review</span><span class="dim">Today</span></div>') + ['Lunch with Sam', ...my.reminders.slice(-3)].map(t => btn('tick', my.done.includes(t) ? `<s>${esc(t)}</s> · Done` : esc(t), t, 'wide')).join('')],
-      timer: ['Start the timer and choose a sound. The demo is silent.', () => `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><circle class="arc" id="tryArc" cx="60" cy="60" r="50" pathLength="100" style="stroke-dashoffset:${100 - my.secs / 15}"/><text x="60" y="68" id="tryClock">${mmss()}</text></svg><div class="try-row">${btn('run', my.running ? 'Pause' : 'Start', '', 'on')}${btn('reset', 'Reset')}</div>` + pick('sound', ['Soft Rain', 'Brown Noise', 'Warm Hum', 'Off'], my.sound)],
-      browser: ['Close the duplicate tab in one click.', () => box('Apple Developer') + box('GitHub: Pull requests') + (my.dup ? box('GitHub: Pull requests') : '') + box('Flight to Tokyo') + (my.dup ? btn('dup', 'Close 1 Dup', '', 'on') : btn('dup', 'All tidy. Start over'))],
-      clipboard: ['Click anything to copy it again.', () => clips.map(c => btn('copy', my.copied === c ? `${esc(c)} · Copied` : esc(c), c, my.copied === c ? 'wide on' : 'wide')).join('') + box('<span class="dim">This demo never touches your real clipboard.</span>')],
-      notes: ['Type a note, then turn it into a reminder.', () => `<input class="try-input" id="tryNote" aria-label="Your note" maxlength="40" placeholder="Call Sam about the video" value="${esc(my.note)}">` + btn('note', 'Add Reminder', '', 'on') + (my.reminders.length ? box(`<strong>Added</strong><br>${esc(my.reminders.at(-1))}`) + btn('go', 'See it in Agenda', 'agenda') : '')],
-      controls: ['Move the slider and snap the window.', () => box(`<div class="row"><span>System Volume</span><strong id="tryVol">${my.vol}%</strong></div><input class="try-range" id="tryRange" aria-label="System Volume" type="range" min="0" max="100" value="${my.vol}">`) + box(`<div class="row"><span>Window Snapper</span><strong>${my.snap}</strong></div><div class="try-snap"><i style="left:${my.snap === 'Right half' ? '50%' : '5px'};right:${my.snap === 'Left half' ? '50%' : '5px'}"></i></div>` + pick('snap', ['Left half', 'Full', 'Right half'], my.snap))],
-      calc: ['Type a sum or a conversion. This one really works.', () => `<input class="try-input" id="tryCalc" aria-label="Math or conversion" maxlength="40" autocomplete="off" value="${esc(my.calc)}">` + `<div class="pane-chip try-out hi" id="tryResult" aria-live="polite">${calcOut()}</div>` + `<div class="try-row">${['480 * 1.08', '72 f to c', '26.2 mi to km'].map(c => btn('calc', c, c)).join('')}</div>`],
-      headless: ['Pick what the hotkey should do to this text.', () => box(`<span class="dim">Selected in Mail</span><br>${esc(rewrites[my.fix])}`, my.fix === 'Original' ? '' : 'hi') + pick('fix', Object.keys(rewrites), my.fix)]
-    };
-    const page = id => tour.findIndex(t => t.id === id);
-    const actions = {
-      go: v => show(page(v)),
-      mode: v => { my.mode = v; }, sound: v => { my.sound = v; }, snap: v => { my.snap = v; }, fix: v => { my.fix = v; }, calc: v => { my.calc = v; }, copy: v => { my.copied = v; },
-      ask: v => { my.ask = v; my.added = false; },
-      remind: v => { my.reminders.push(v); my.added = true; },
-      note: () => { my.reminders.push(my.note.trim() || 'Call Sam about the video'); my.note = ''; },
-      shrink: v => { my.shrunk = !!v; },
-      dup: () => { my.dup = !my.dup; },
-      tick: v => { my.done = my.done.includes(v) ? my.done.filter(x => x !== v) : [...my.done, v]; },
-      run: () => { my.running = !my.running; },
-      reset: () => { my.running = false; my.secs = 1500; }
-    };
-    setInterval(() => {
-      if (!my.running) return;
-      if (--my.secs <= 0) { my.running = false; my.secs = 1500; }
-      if ($('tryClock')) { $('tryClock').textContent = mmss(); $('tryArc').style.strokeDashoffset = 100 - my.secs / 15; }
-    }, 1000);
 
-    const stage = document.querySelector('.demo-stage'), pointer = $('tourPointer'), tryBtn = $('tourTry');
-    let trying = false, timers = [];
-    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    /* Pages: same sections, order and labels as the Mac app */
+    const thumb = f => `<span class="th${f.cut ? ' cut' : ''}${f.beau ? ' beau' : ''}">${f.k === 'img' ? face(f.cut ? '' : '#7fb2d6') : ic(f.k === 'film' ? 'film' : 'doc')}</span>`;
+    const dups = () => S.tabs.filter((t, i) => S.tabs.findIndex(x => x[0] === t[0] && x[1] === t[1]) !== i).length;
+    const unread = () => S.conv.reduce((n, c) => n + c.u, 0);
+    const modePills = () => `<div class="w">${Object.keys(MODES).map(m => b('mode', m, ic(MODES[m][0]) + m, 'k' + (S.mode === m ? ' on' : ''))).join('')}</div>`;
+    const gauge = (key, label, c, v, t) => `<div class="gauge" style="--c:${c}"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="25"/><circle cx="31" cy="31" r="25" data-g="${key}" style="stroke-dashoffset:${157 * (1 - v / 100)}"/></svg><b data-l="${key}">${t}</b><span>${label}</span></div>`;
+    const md = x => esc(x).split('\n').map(l => l.startsWith('# ') ? `<h4>${l.slice(2)}</h4>` : l.startsWith('- ') ? `<li>${l.slice(2)}</li>` : l ? `<div>${l}</div>` : '').join('').replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
 
-    function setCollapsed(collapsed) {
-      mock.classList.toggle('collapsed', collapsed);
-      toggleBtn.textContent = collapsed ? '‹' : '›';
+    function monitor() {
+      const bars = [18, 31, 24, 42, 37, 32, Math.round(S.today / 1000)], hi = Math.max(...bars), days = [6, 5, 4, 3, 2, 1, 0].map(d => 'SMTWTFS'[(new Date().getDay() - d + 7) % 7]);
+      return card(`Running AI (${S.ai.length})`, S.ai.map((a, i) => `<div class="rw" style="padding:4px 0!important">${app(a[1], a[2])}<span class="m"><b>${a[0]}</b><span>AI Assistant</span></span>${b('focus', a[0], 'Focus')}<span class="mono ac" data-l="ai${i}" style="font-size:13px;font-weight:650">${clock(a[3])}</span></div>`).join('') + `<div class="h" style="border-top:1px solid var(--sb);padding-top:9px"><span class="s">Ollama loaded in VRAM</span><span class="r mono" style="font-size:11.5px">llama3.2:3b <b style="color:#8fc42f">2.8 GB</b></span></div>`, `<span class="bd" style="--c:#38bdf8" data-l="stream">${S.ai[0][0]} · ${S.ai[0][4]}…</span><span class="glow"></span>`)
+        + card(S.projects[S.proj][0], `<div class="g3"><div class="st"><b data-l="time">${Math.floor(S.secs / 3600)}h ${Math.floor(S.secs / 60) % 60}m</b><span>Time</span></div><div class="st"><b data-l="tok">${tok(S.tokens)}</b><span>Tokens</span></div><div class="st"><b data-l="cost">~$${(S.tokens * 40.3 / 6.35e6).toFixed(2)}</b><span>Est. Cost</span></div></div>
+          <div class="h"><span class="s">7-day tokens</span><span class="r ac" style="font-weight:700">${bars.reduce((x, y) => x + y)}k</span></div><div class="bars">${bars.map((v, i) => `<div><i style="height:${Math.round(v / hi * 48)}px"></i>${days[i]}</div>`).join('')}</div>
+          <div class="w"><span class="s">Log:</span>${b('log', 5, '+5k')}${b('log', 25, '+25k')}${b('say', 'Exported pane-usage.csv', 'CSV')}${b('say', 'Exported pane-usage.json', 'JSON')}</div>`, b('live', '', ic(S.live ? 'pause' : 'play') + (S.live ? 'Live' : 'Paused'), 'k' + (S.live ? ' on' : '')))
+        + card('Projects', S.projects.map((p, i) => row('proj', i, `<span class="glow" style="animation:none;${S.proj === i ? '' : 'background:var(--t3);box-shadow:none'}"></span>`, esc(p[0]), i ? p[1] : `${tok(S.tokens)} tokens • ~$${(S.tokens * 40.3 / 6.35e6).toFixed(2)}`, S.proj === i ? `<span class="ac">${ic('check')}</span>` : '', S.proj === i ? 'on' : '')).join('') + `<div class="h">${inp('newProj', 'newProj', 'New project name…', 'data-enter="addproj"')}${b('addproj', '', ic('plus'), 'p-circ sm', 'Add project')}</div>` + tog('autoSwitch', 'Auto-switch project from window'))
+        + card('Notify when AI finishes', seg('alert', ['Sound', 'Banner', 'Both']) + `<div class="h"><span>Max reminders per AI</span><span class="r">${b('maxr', -1, '−', 'p-circ sm', 'Fewer reminders')}<b class="mono">${S.max}×</b>${b('maxr', 1, '+', 'p-circ sm', 'More reminders')}</span></div><div class="h"><span>Chime</span><span class="r">${b('chime', '', ic('bell') + S.chime, 'k', 'Change chime, now ' + S.chime)}</span></div><div class="h"><span>Idle</span><span class="r">${['10s', '15s', '30s', '60s'].map(v => b('set', 'idle|' + v, v, 'k' + (S.idle === v ? ' on' : ''))).join('')}</span></div>`, `${b('test', '', 'Test')}${tog('notify', 'Notify when AI finishes').match(/<button.*<\/button>/s)[0]}`, 'bell');
     }
-    function renderTry() { body.innerHTML = hands[tour[index].id][1](); }
-    function show(i) {
-      const t = tour[i], dir = i < index ? 'back' : 'fwd';
-      index = i;
-      $('tourTitle').textContent = t.title;
-      $('tourText').textContent = trying ? hands[t.id][0] : t.text;
-      $('paneTitle').textContent = t.name || t.tab;
-      body.classList.remove('fwd', 'back');
-      void body.offsetWidth;
-      body.classList.toggle('trying', trying);
-      if (trying) renderTry(); else body.innerHTML = t.html;
-      body.scrollTop = 0;
-      body.classList.add(dir);
-      document.querySelectorAll('#tourTabs button, #paneDock button').forEach(b => {
-        const on = +b.dataset.i === i;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', on);
-        if (on && b.parentElement === $('tourTabs')) b.parentElement.scrollTo({ left: b.offsetLeft - b.parentElement.offsetLeft - 16, behavior: reduced.matches ? 'auto' : 'smooth' });
+
+    const SLASH = [['/summarize', 'Tight bullets from text or clipboard'], ['/draft', 'Ready-to-send reply or email'], ['/schedule', 'Create a Calendar event action'], ['/note', 'Create a Quick Note action'], ['/remind', 'Create an Apple Reminder action'], ['/search', 'Search Notes, Memory & File Shelf'], ['/web', 'Fetch & summarize any webpage URL'], ['/commit', 'Conventional git commit message'], ['/help', 'Show slash commands & @mentions']];
+    const MODELS = ['Claude', 'Gemini', 'OpenAI', 'Apple Intelligence', 'Ollama', 'LM Studio'];
+    const PERSONAS = { Default: 'spark', Architect: 'code', Editor: 'pencil', Brainstorm: 'bulb', Tutor: 'person' };
+    function answer(q) {
+      const t = q.trim(), l = t.toLowerCase(), arg = t.replace(/^\/\w+\s*/, '');
+      if (l.startsWith('/remind')) return ['I’ll add that to Apple Reminders.', { k: 'rem', t: arg || 'Send Maya the demo video' }];
+      if (l.startsWith('/note')) return ['Here’s the note, ready to save.', { k: 'note', t: arg || 'Try the shorter onboarding' }];
+      if (l.startsWith('/schedule')) return ['Here’s the event. Run it to put it on your calendar.', { k: 'event', t: arg || 'Demo review at 3:00 PM' }];
+      if (l.startsWith('/commit')) return ['feat(export): add one-click video shrink\n\n- Compress before sharing\n- Keep the original file'];
+      if (l.startsWith('/web')) return ['The page in three points:\n• What changed in this release\n• Who should update first\n• One setting to check after updating'];
+      if (l.startsWith('/search')) return [`Found in Notes: “${S.notes[0].t}”\nFound in File Shelf: ${S.files.length ? S.files[0].n : 'nothing held'}`];
+      if (l.startsWith('/draft')) return ['Hi Maya,\n\nThe demo video is ready. I shrank it so it’s quick to download. Tell me if you’d like any changes.\n\nThanks!'];
+      if (l.startsWith('/summ') || /summar/.test(l)) return ['• Demo video goes to Maya before 3:00\n• Beta email goes out after that\n• Pricing page is live on Friday', { k: 'rem', t: 'Email the beta list' }];
+      if (l.startsWith('/help')) return [SLASH.slice(0, 8).map(s => `${s[0]}  ${s[1]}`).join('\n')];
+      if (/plan|afternoon|today|day/.test(l)) return ['Here’s a calm order for today:\n1. Shrink the demo video and send it to Maya\n2. Design review at 3:00\n3. 25 minutes of focus on the pricing page', { k: 'rem', t: 'Send Maya the demo video' }];
+      if (/reply|email|write|draft/.test(l)) return ['Thanks for the nudge! The video is exporting now and you’ll have it before 3:00.'];
+      if (/window|screen|layout|wrong|error|bug|crash/.test(l)) return ['The list is read before it has loaded, so the first item doesn’t exist yet. Show the empty state until loading finishes, then read it.', { k: 'note', t: 'Fix: wait for the list to load before reading it' }];
+      if (/\.(mov|jpg|pdf|png)/.test(l)) return ['This file is ready to share. It’s larger than most inboxes allow, so shrink it first, then AirDrop or export it.'];
+      const v = /\d/.test(t) && calculate(t); if (v) return [`${t} = ${v}`];
+      return ['This is a preview with sample answers. In the real app, Pane sends your question to the AI you choose: Apple Intelligence, Claude, Gemini, OpenAI, or a free local model.'];
+    }
+    const runStrip = (m, i) => !m.a ? '' : m.a.done ? `<span class="bd">${{ rem: 'Added to Apple Reminders', note: 'Saved to Quick Notes', event: 'Added to Calendar' }[m.a.k]}</span>` : `<div class="rw on" style="padding:6px 8px!important"><span class="ac">${ic(m.a.k === 'note' ? 'note' : m.a.k === 'event' ? 'cal' : 'check')}</span><span class="m"><b style="font-size:12px">${esc(m.a.t)}</b></span>${b('runact', i, 'Run', 'k pri')}</div>`;
+    function ask() {
+      const sl = S.ask.startsWith('/') && !S.ask.includes(' ') ? SLASH.filter(s => s[0].startsWith(S.ask.toLowerCase())) : [];
+      return `<div class="h">${b('persona', '', ic(PERSONAS[S.persona]) + S.persona, 'k', 'Change persona, now ' + S.persona)}${b('model', '', S.model, 'k', 'Change AI, now ' + S.model)}<span class="r">${b('compare', '', 'Arena Compare', 'k' + (S.compare ? ' on' : ''))}${S.chat.length ? b('clearchat', '', ic('trash'), 'p-circ sm', 'Clear chat') : ''}</span></div>
+        <div class="h"><span class="s">Thinking</span><span class="r" style="flex:1">${seg('think', ['Auto', 'Fast', 'Deep']).replace('class="sg"', 'class="sg" style="flex:1"')}</span></div>
+        <div class="chat" id="dChat">${S.chat.length ? S.chat.map((m, i) => m.me ? `<div class="bub me">${esc(m.t)}</div>` : m.duel ? `<div class="duel">${m.duel.map((d, j) => `<div><span class="who">${d[0]}</span><div class="bub${m.pick === j ? ' win' : ''}">${esc(d[1])}</div>${b('pick', `${i}|${j}`, m.pick === j ? 'Winner' : 'Pick this one', 'k' + (m.pick === j ? ' on' : ''))}</div>`).join('')}</div>` : `<div class="msg"><span class="who">${m.by} · sample answer</span><div class="bub" ${m.live ? 'data-stream' : ''}>${esc(m.t)}</div>${m.live ? '' : runStrip(m, i) + `<div class="w">${b('keep', i, 'Copy')}${b('tonote', i, '+ Notes')}${b('tomem', i, m.mem ? 'Remembered' : '+ Remember')}${b('read', i, S.reading === i ? 'Stop' : 'Read')}</div>`}</div>`).join('') + (S.busy ? `<span class="s">${S.busy}</span>` : '') : `<div class="empty">${ic('spark')}<b>Quick Ask Pane AI</b><span>Ask a question, or type / for commands.</span></div>`}</div>
+        ${sl.length ? `<div class="slash">${sl.map(s => b('slash', s[0], `<span class="m"><b>${s[0]}</b><span>${s[1]}</span></span>`, 'rw')).join('')}</div>` : ''}
+        <div class="w">${b('flip', 'win', ic('desk') + 'Active Window', 'k' + (S.win ? ' on' : ''))}${b('flip', 'memory', ic('brain') + 'Memory Bank', 'k' + (S.memory ? ' on' : ''))}${b('voice', '', ic('mic') + 'Voice Text')}</div>
+        ${S.ctx ? `<div class="w"><span class="bd">${esc(S.ctx)}</span></div>` : ''}
+        <div class="comp">${b('attach', S.files[0] ? S.files[0].n : 'Headshot.jpg', ic('att'), '', 'Attach a file')}${b('attach', 'Screenshot.png', ic('cam'), '', 'Attach a screenshot')}<input id="askIn" data-bind="ask" data-live data-enter="send" value="${esc(S.ask)}" placeholder="Ask anything… or type /" aria-label="Ask anything" maxlength="160" autocomplete="off">${b('send', '', ic('up'), 'go', 'Send')}</div>`;
+    }
+    function prompts() {
+      return `<div class="h"><b style="font-size:14px">Prompt Studio</b><span class="r">${b('flip', 'newP', ic(S.newP ? 'x' : 'plus') + (S.newP ? 'Close' : 'New'), 'k pri')}</span></div>`
+        + (S.newP ? card('New Prompt Template', inp('pT', 'pT', 'Prompt title…') + inp('pW', 'pW', 'When to use & stage (optional)…') + `<textarea class="in" id="pB" data-bind="pB" rows="3" maxlength="200" aria-label="Prompt text" placeholder="Prompt text… supports {{clipboard}} &amp; {{selection}}">${esc(S.pB)}</textarea>` + b('saveprompt', '', 'Save Prompt', 'k pri full')) : '')
+        + S.prompts.map((p, i) => `<div class="c"><div class="h"><span class="step" style="width:auto;min-width:22px;height:20px;padding:0 6px;border-radius:999px">${i + 1}</span><b>${esc(p[0])}</b><span class="r">${b('loadp', i, ic('spark'), 'p-circ sm', 'Load in Ask AI')}${b('copyp', i, S.copied === 'p' + i ? 'Copied' : 'Copy', 'k' + (S.copied === 'p' + i ? ' on' : ''), 'Copy ' + p[0])}</span></div>${p[1] ? `<div class="ac" style="font-size:11.5px;font-weight:600">${esc(p[1])}</div>` : ''}<div class="s" style="font-size:12px">${esc(p[2])}</div></div>`).join('');
+    }
+
+    const P = {
+      hub: ['Workspace', 'grid', () => S.night ? 'Night Glass' : 'Day Glass', () => {
+        const held = S.files.length, d = dups();
+        const tile = (p, i, c, t, s, x) => b('nav', p, `<span class="h">${ico(i, c)}${x ? `<span class="bd" style="--c:${c}">${x}</span>` : ''}</span><span><b>${t}</b><span class="s">${s}</span></span>`, 'tile');
+        const line = (p, i, c, t, s, x) => row('nav', p, ico(i, c), t, s, `${x ? `<span class="bd" style="--c:${c}">${x}</span>` : ''}<span class="s">${ic('fwd')}</span>`);
+        return `<div class="c"><div class="h"><b>Workspace modes</b><span class="r s">Theme, sound & AI persona</span></div>${modePills()}</div>
+          <div class="g2">${tile('ai', 'brain', '#38bdf8', 'AI Models', 'Ask AI, Prompt Studio & agent monitor', S.ai.length + ' live')}${tile('shelf', 'shelf', '#34d399', 'File Shelf', 'Hold files, Remove BG, shrink & PDF', held ? held + ' held' : 'Drop ready')}${tile('browser', 'globe', '#0ea5e9', 'Browser', 'Live tabs & deduplicate across browsers', S.tabs.length + ' tabs')}${tile('controls', 'sliders', '#7d69c2', 'Mac Controls', 'CPU/GPU monitor, audio & window snap', S.awake ? 'Awake' : `<span data-l="cpuh">CPU ${S.cpu}%</span>`)}</div>
+          <div class="c" style="gap:0;padding:5px">${line('messages', 'msg', '#95c93d', 'Messages', 'Reply without leaving your work', unread() ? unread() + ' unread' : '')}${line('agenda', 'cal', '#f59e0b', 'Agenda', 'Calendar, Reminders & World Clocks')}${line('timer', 'timer', '#f43f5e', 'Focus Timer', 'Focus timer & ambient soundscapes', S.run ? `<span data-l="left">${clock(S.left)}</span>` : '')}${line('clipboard', 'clip', '#10b981', 'Clipboard', 'History, snippets & smart actions', S.clips.length + ' saved')}${line('notes', 'note', '#de7827', 'Quick Notes', 'Markdown scratchpad & meeting summary')}${line('apps', 'apps', '#3b9eff', 'Quick Apps', '1-click Mac app launcher')}${line('customize', 'spark', '#a855f7', 'Customize', 'Glass theme, hotkeys & AI keys')}</div>`
+          + card('Git Pulse', `<div class="h"><span class="mono">my-app</span><span class="bd">main</span><span class="r"><span class="bd" style="--c:#f59e0b">3 dirty</span><span class="bd" style="--c:#34d399">↑1</span></span></div>${S.git ? `<div class="bub mono" style="font-size:11.5px;max-width:none">${esc(S.git)}</div>` : ''}${b('git', '', ic('spark') + (S.git ? 'Copied. Write another' : 'AI Commit Msg'), 'k full')}`, '', 'git')
+          + card('Save Desk', `<div class="s">${S.desk ? 'Saved: ' + S.desk + '. Move the window, then bring it back.' : 'Remember where your windows are, then bring them back.'}</div><div class="g2">${b('desk', 'save', 'Save')}${b('desk', 'restore', 'Restore')}</div>`, '', 'desk');
+      }],
+      messages: ['Messages', 'msg', () => unread() ? unread() + ' unread' : 'All caught up', () => {
+        const c = S.conv[S.cv];
+        return `<div class="h"><b>Recent</b><span class="r">${b('readall', '', 'Read All')}</span></div><div class="c" style="gap:0;padding:5px">${S.conv.map((x, i) => row('conv', i, app(x.n[0], x.c), x.n, esc(x.m[x.m.length - 1][1]), `<span class="s">${x.t}</span>${x.u ? '<span class="glow" style="background:var(--ac);box-shadow:none;animation:none"></span>' : ''}`, S.cv === i ? 'on' : '')).join('')}</div>`
+          + card(c.n, c.m.map(m => `<div class="bub${m[0] ? ' me' : ''}" style="${m[0] ? '' : 'align-self:flex-start'}">${esc(m[1])}</div>`).join('') + `<div class="comp"><input id="replyIn" data-bind="reply" data-enter="sendmsg" value="${esc(S.reply)}" placeholder="Reply via iMessage…" aria-label="Reply via iMessage" maxlength="120" autocomplete="off">${b('sendmsg', '', ic('up'), 'go', 'Send reply')}</div>`, b('draft', '', ic('spark') + 'AI Draft', 'k pri'));
+      }],
+      ai: ['AI Models', 'brain', () => `${S.ai.length} active • <span data-l="tok">${tok(S.tokens)}</span> tok`, () => `<div class="sg">${['Monitor', 'Ask AI', 'Prompts'].map(t => b('tab', t, t, S.tab === t ? 'on' : '')).join('')}</div>` + { Monitor: monitor, 'Ask AI': ask, Prompts: prompts }[S.tab]()],
+      shelf: ['File Shelf', 'shelf', () => S.files.length + ' files held', () => {
+        const f = S.files[S.fsel], shr = f && (f.k === 'film' || f.k === 'img' || f.k === 'rcpt');
+        return card('Drop files here', b('hold', '', ic('shelf') + `<b>${S.desktop.length ? 'Drag a file from the desktop' : 'Everything is on the shelf'}</b><span class="s">${S.desktop.length ? 'or click to grab one' : 'Shrink, clean up or send it below'}</span>`, 'drop'), '<span class="s">Shrink, Remove BG, PDF</span>').replace('<div class="h">', '<div class="h"><span class="step">1</span>')
+          + (S.files.length ? card(`${S.files.length} held`, S.files.map((x, i) => `<div class="h" style="gap:4px">${row('fsel', i, thumb(x), esc(x.n), `${mb(x.s)}${x.was ? ` · was ${mb(x.was)}` : ''}${x.tag ? ' · ' + x.tag : ''}`, '', S.fsel === i ? 'on' : '')}${b('askfile', x.n, ic('spark'), 'p-circ sm', 'Ask AI about ' + x.n)}</div>`).join('') + (f ? `<div class="w">${f.k === 'img' ? b('rmbg', '', f.cut ? 'Cutout saved' : 'Remove BG', 'k' + (f.cut ? ' on' : '')) + b('beau', '', 'Beautify', 'k' + (f.beau ? ' on' : '')) + b('say', 'Location and camera info removed', 'Strip EXIF') : ''}${f.k === 'rcpt' ? b('ocr', '', 'OCR Text', 'k pri') : ''}${f.k === 'doc' ? b('pdf', '', 'Compress PDF') + b('say', 'Split into 4 single pages', 'Split PDF') + b('say', 'Merged into one PDF', 'Merge PDF') : ''}${f.k === 'film' ? b('askfile', f.n, ic('spark') + 'Analyze') : ''}</div>` : ''), b('clearshelf', '', 'Clear')) : '')
+          + card('Shrink Media', `${seg('preset', ['Light', 'Balanced', 'Tiny'])}${f && shr ? `<div class="h"><span class="s">${esc(f.n)}</span><span class="r"><b>${f.was ? mb(f.was) + ' → ' : ''}${mb(f.s)}</b></span></div>` : '<div class="s">Pick a photo or video above.</div>'}<div class="pg"><i id="dProg" style="width:${f && f.was ? 100 : 0}%"></i></div>${b('shrink', '', f && f.was ? `Saved ${Math.round((1 - f.s / f.was) * 100)}%. Shrink again` : S.prog ? 'Shrinking…' : 'Shrink', 'k pri full').replace('type="button"', `type="button"${f && shr && !S.prog ? '' : ' disabled'}`)}`, `<span class="s">${S.files.filter(x => x.k !== 'doc').length} ready</span>`).replace('<div class="h">', '<div class="h"><span class="step">2</span>')
+          + card('Export', `<div class="g3">${b('say', 'Exported to Downloads', 'Export')}${b('say', 'Zipped ' + S.files.length + ' files', ic('zip') + 'ZIP')}${b('say', 'AirDrop is ready. Pick a device', ic('air') + 'AirDrop')}</div>`).replace('<div class="h">', '<div class="h"><span class="step">3</span>');
+      }],
+      agenda: ['Agenda', 'cal', () => 'Calendar & Reminders', () => {
+        const n = new Date(), d = new Date(n.getFullYear(), n.getMonth() + S.month, 1), len = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(), at = new Date(n.getTime() + S.scrub * 36e5);
+        return `<div class="g2">${b('flip', 'mirror', ic('person') + 'Pre-Call Mirror', 'k full' + (S.mirror ? ' on' : ''))}${b('flip', 'clocks', ic('globe') + 'World Clocks', 'k full' + (S.clocks ? ' on' : ''))}</div>`
+          + (S.mirror ? card('Pre-Call Mirror', `<div class="mir">${face('#3f6f8f')}<span class="bd">Live</span></div><div class="s">A quick look at your camera before you join. This one is a drawing. Your camera stays off here.</div>`) : '')
+          + (S.clocks ? card('World Clocks', CITIES.slice(0, 4).map(c => { const h = +at.toLocaleString('en-US', { timeZone: c[1], hour: 'numeric', hourCycle: 'h23' }); return `<div class="h"><span style="color:${h > 6 && h < 19 ? '#f59e0b' : '#8b74e8'}">${ic(h > 6 && h < 19 ? 'sun' : 'moon')}</span><span>${c[0]}</span><span class="r mono" style="font-size:13px;font-weight:650">${at.toLocaleTimeString('en-US', { timeZone: c[1], hour: 'numeric', minute: '2-digit' })}</span></div>`; }).join('') + `<input type="range" id="dScrub" min="-12" max="12" step="1" value="${S.scrub}" data-bind="scrub" data-num data-live data-on="scrub" aria-label="Shift time by hours">`, S.scrub ? b('now', '', `${S.scrub > 0 ? '+' : ''}${S.scrub}h · Now`) : '<span class="s">Slide to shift time</span>') : '')
+          + card(d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), `<div class="cal">${'SMTWTFS'.split('').map(x => `<span>${x}</span>`).join('')}${'<span></span>'.repeat(d.getDay())}${Array.from({ length: len }, (_, i) => `<span class="d${!S.month && i + 1 === n.getDate() ? ' now' : ''}">${i + 1}</span>`).join('')}</div>`, b('month', -1, ic('back'), 'p-circ sm', 'Previous month') + b('month', 0, 'Today') + b('month', 1, ic('fwd'), 'p-circ sm', 'Next month'))
+          + card('Design review', `<div class="s">3:00 to 3:30 PM · Maya, Sam</div>${S.prep ? '<div class="bub" style="max-width:none">• Maya needs the demo video first\n• Decide on the icon set\n• Ask Sam about Thursday’s room</div>' : ''}<div class="w">${b('prep', '', ic('spark') + 'AI Meeting Prep', 'k pri')}${b('say', 'Opening the call', ic('video') + 'Join')}</div>`, '<span class="bd" style="--c:#f59e0b">Today</span>')
+          + (S.events || []).map(e => card(esc(e), '<div class="s">Added from Ask AI</div>')).join('')
+          + card('Apple Reminders', (S.rem.every(r => r[1]) ? '<div class="s">All reminders completed</div>' : '') + S.rem.map((r, i) => row('tick', i, `<span class="step" style="${r[1] ? '' : 'background:transparent;box-shadow:inset 0 0 0 1.5px var(--t3)'}">${r[1] ? ic('check') : ''}</span>`, `<span style="font-size:13px;color:inherit;${r[1] ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(r[0])}</span>`, '')).join('') + `<div class="h">${inp('newR', 'newR', 'Add reminder…', 'data-enter="addrem"')}${b('addrem', '', ic('plus'), 'p-circ sm', 'Add reminder')}</div>`);
+      }],
+      timer: ['Focus Timer', 'timer', () => S.run ? 'Focusing now' : 'Pomodoro', () => `<div class="ring"><svg viewBox="0 0 164 164" aria-hidden="true"><circle cx="82" cy="82" r="72"/><circle cx="82" cy="82" r="72" id="dArc" style="stroke-dashoffset:${452.4 * (1 - S.left / S.total)}"/></svg><div><b data-l="left">${clock(S.left)}</b><span>${S.run ? (S.total <= 300 ? 'Short Break' : 'In Focus') : (S.total <= 300 ? 'Break Ready' : 'Focus Ready')}</span></div></div>
+          <div class="w" style="justify-content:center;gap:12px">${b('treset', '', ic('reset'), 'p-circ', 'Reset Focus Timer')}${b('run', '', ic(S.run ? 'pause' : 'play') + (S.run ? 'Pause' : 'Start Focus'), 'k pri').replace('class="k pri"', 'class="k pri" style="min-height:40px;padding:0 22px!important;font-size:13px!important"')}</div>
+          <div class="w" style="justify-content:center">${[[300, '5m Break'], [900, '15m'], [1500, '25m Focus'], [3000, '50m Deep']].map(x => b('preset', x[0], x[1], 'k' + (S.total === x[0] ? ' on' : ''))).join('')}</div>`
+          + card('Ambient Soundscape', `<div class="g2">${['Off', 'Brown Noise', 'Soft Rain', 'Warm Hum'].map(x => b('sound', x, x, 'k' + (S.sound === x ? ' on' : ''))).join('')}</div><div class="h"><span class="s">${ic('vol')}</span><input type="range" id="dSvol" min="0" max="100" value="${S.svol}" data-bind="svol" data-num data-on="svol" aria-label="Soundscape volume"></div>${tog('autoSound', 'Auto-play with Focus Timer')}`, `<span class="eq${S.sound === 'Off' ? '' : ' on'}"><i></i><i></i><i></i><i></i></span>`)
+          + card('Focus Stats', `<div class="g3"><div class="st"><b>75m</b><span>Today</span></div><div class="st"><b>410m</b><span>7 Days</span></div><div class="st"><b>3</b><span>Sessions</span></div></div><div class="bars">${[50, 25, 75, 60, 50, 75, 75].map((v, i) => `<div><i style="height:${v * .62}px"></i>${'SMTWTFS'[(new Date().getDay() + 1 + i) % 7]}</div>`).join('')}</div>`, '<span class="bd">6d streak</span>')],
+      apps: ['Quick Apps', 'apps', () => S.apps.length + ' pinned', () => `<div class="h"><b>Pinned apps</b><span class="r">${S.more.length ? b('addapp', '', ic('plus') + 'Add Mac App', 'k pri') : ''}</span></div><div class="c" style="gap:0;padding:5px">${S.apps.map((a, i) => `<div class="h">${row('launch', a[0], app(a[1], a[2]), a[0], a[3], `<span class="s">${ic('ext')}</span>`)}${b('rmapp', i, ic('x'), 'p-circ sm', 'Remove ' + a[0])}</div>`).join('')}</div>`],
+      browser: ['Browser', 'globe', () => Object.values(S.brow).filter(Boolean).length + ' browsers', () => {
+        const n = Object.values(S.brow).filter(Boolean).length, d = dups(), q = S.tabf.toLowerCase();
+        return card(`Browsers · ${n} selected`, `<div class="w">${Object.keys(S.brow).map(x => b('brow', x, (S.brow[x] ? ic('check') : '') + x, 'k' + (S.brow[x] ? ' on' : ''))).join('')}</div><div class="comp"><input id="urlIn" data-bind="url" data-enter="openurl" value="${esc(S.url)}" placeholder="Open URL or search web…" aria-label="Open URL or search web" maxlength="80" autocomplete="off">${b('openurl', '', ic('ext'), 'go', 'Open in selected browsers')}</div>`, b('say', `Opened ${n} browser${n === 1 ? '' : 's'}`, 'Launch All'))
+          + card(`Open tabs (${S.tabs.length})`, inp('tabf', 'tabf', 'Filter tabs…', 'data-live') + S.tabs.map((t, i) => (t[0] + t[1]).toLowerCase().includes(q) ? `<div class="h" style="gap:4px"><span class="rw" style="padding:4px 2px!important">${app(t[2][0], { Safari: '#1e90ff', Chrome: '#2f9e57', Arc: '#f0517c' }[t[2]])}<span class="m"><b>${t[0]}</b><span>${t[1]} · ${t[2]}</span></span></span>${b('tabsum', i, ic('spark'), 'p-circ sm' + (S.sum === i ? ' on' : ''), 'Summarize ' + t[0])}${b('tabx', i, ic('x'), 'p-circ sm', 'Close ' + t[0])}</div>${S.sum === i ? `<div class="bub" style="max-width:none">${{ 'Pull requests': 'Two pull requests are waiting for you. One is approved and ready to merge.', 'Human Interface Guidelines': 'Apple’s advice on layout, type and materials, with examples for each platform.', 'Flights to Tokyo': 'Mornings are cheapest. Direct flights leave twice a day.' }[t[0]]}</div>` : ''}` : '').join(''), d ? b('dups', '', `Close ${d} Dup${d > 1 ? 's' : ''}`, 'k pri') : '<span class="bd" style="--c:#34d399">No duplicates</span>')
+          + card('Pinned sites', `<div class="g3">${S.sites.map(s => b('say', 'Opening ' + s[0], `<span class="ico app" style="--c:${s[1]};width:22px;height:22px;font-size:11px">${s[0][0]}</span>${s[0]}`)).join('')}</div>`);
+      }],
+      clipboard: ['Clipboard', 'clip', () => S.clips.length + ' recent', () => {
+        const q = S.clipq.toLowerCase(), fix = { JSON: 'Format JSON', Link: 'Extract Links', Base64: 'Decode Base64', Text: 'Fix', Color: 'Explain', Image: 'Summarize' };
+        return inp('clipq', 'clipq', 'Search clipboard…', 'data-live') + S.clips.map((c, i) => !(c.t + c.k).toLowerCase().includes(q) ? '' : `<div class="c"><div class="h">${c.k === 'Color' ? `<span class="ico" style="background:${esc(c.t)}"></span>` : `<span class="bd">${c.k}</span>`}${c.pin ? `<span class="ac">${ic('pin')}</span>` : ''}<span class="r">${b('smart', i, ic('spark'), 'p-circ sm' + (S.ci === i ? ' on' : ''), 'Smart AI Actions')}${b('cpin', i, ic('pin'), 'p-circ sm', c.pin ? 'Unpin' : 'Pin')}${b('clipcopy', i, S.copied === 'c' + i ? 'Copied' : 'Copy', 'k' + (S.copied === 'c' + i ? ' on' : ''))}</span></div><div class="mono" style="font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap">${esc(c.t)}</div>${S.ci === i ? `<div class="w">${[fix[c.k] || 'Fix', 'Summarize', 'Reply', '→ Reminder'].filter((x, j, a) => a.indexOf(x) === j).map((x, j) => b('clipdo', x, x, 'k' + (j ? '' : ' pri'))).join('')}</div>${S.cres ? `<div class="bub mono" style="max-width:none;font-size:12px">${esc(S.cres)}</div>` : ''}` : ''}</div>`).join('');
+      }],
+      notes: ['Quick Notes', 'note', () => 'Scratchpad', () => {
+        const n = S.notes[S.ni];
+        return `<div class="h"><div class="w">${S.notes.map((x, i) => b('note', i, esc(x.t || 'Untitled'), 'k' + (S.ni === i ? ' on' : ''))).join('')}</div><span class="r">${b('newnote', '', ic('plus'), 'p-circ sm', 'New note')}</span></div>`
+          + card(esc(n.t || 'Untitled'), (S.md ? `<div class="md">${md(n.x) || '<span class="s">Empty note</span>'}</div>` : `<textarea class="in mono" id="noteIn" rows="8" maxlength="400" data-bind="noteText" aria-label="Note text" placeholder="# Title, then write in Markdown">${esc(n.x)}</textarea>`) + (S.nsum ? `<div class="bub" style="max-width:none">Three jobs before launch: send the video, email the beta list, publish pricing.</div>${b('notereminders', '', ic('check') + 'Add 3 to Reminders', 'k pri full')}` : '') + `${b('extract', '', ic('spark') + 'Summarize & Extract Actions (AI)', 'k full')}<div class="g2">${b('say', `Exported ${(n.t || 'Note').replace(/[^\w ]/g, '')}.md`, 'Export as .md File…')}${b('say', 'Sent to Apple Notes', 'Send to Apple Notes')}</div>`, b('flip', 'md', ic(S.md ? 'pencil' : 'eye') + (S.md ? 'Edit' : 'Preview')));
+      }],
+      controls: ['Mac Controls', 'sliders', () => 'Media & System', () => card('Workspace Modes', modePills(), '', 'spark')
+        + card('Voice Action', `<div class="s">${S.said ? esc(S.said) : 'Speak a Reminder, Note, or AI prompt'}</div>${b('speak', '', ic('mic') + 'Speak', 'k pri full')}`, '', 'mic')
+        + card('Now Playing', `<div class="h"><span class="ico app" style="--c:${['#0ea5e9', '#8b74e8', '#f59e0b'][S.track]};width:42px;height:42px;border-radius:10px;font-size:19px">${ic('music')}</span><span class="m" style="flex:1"><b style="display:block;font-size:13.5px">${TRACKS[S.track][0]}</b><span class="s">${TRACKS[S.track][1]}</span></span><span class="eq${S.playing ? ' on' : ''}"><i></i><i></i><i></i><i></i></span></div><div class="pg"><i data-w="tpos" style="width:${S.tpos / 2.1}%"></i></div><div class="w" style="justify-content:center;gap:12px">${b('track', -1, ic('prev'), 'p-circ', 'Previous track')}${b('play', '', ic(S.playing ? 'pause' : 'play'), 'p-circ on', S.playing ? 'Pause' : 'Play')}${b('track', 1, ic('next'), 'p-circ', 'Next track')}</div>`)
+        + card('Window Snapper', `<div class="g2">${[['Left Half', 'lh'], ['Right Half', 'rh'], ['Center 70%', 'ce'], ['Maximize', 'mx']].map(x => b('snap', x[0], ic(x[1]) + x[0], 'k' + (S.snap === x[0] ? ' on' : ''))).join('')}</div>${b('snap', 'Clear of Pane', ic('rh') + 'Clear of Pane (No Overlap)', 'k full' + (S.snap === 'Clear of Pane' ? ' on' : ''))}`, '', 'desk')
+        + card('Visual Tools', `<div class="g3">${b('eyedrop', '', ic('drop') + 'Pick color')}${b('snip', '', ic('cam') + 'Snip OCR')}${b('hud', 'Pinned. It stays on top of every app', ic('pin') + 'Pin Snap')}</div>${S.pick ? `<div class="h"><span class="ico" style="background:${S.pick}"></span><span class="mono">${S.pick}</span><span class="r">${['HEX', 'RGB', 'SwiftUI', 'CSS'].map(f => b('fmt', f, f)).join('')}</span></div>` : ''}`, '', 'drop')
+        + card('Quick Actions & Power Toggles', `<div class="g2">${b('shot', '', ic('cam') + 'Screenshot')}${b('awake', '', ic('cup') + (S.awake ? 'Awake 1h' : 'Keep Awake'), 'k' + (S.awake ? ' on' : ''))}${b('flip', 'hide', ic('eye') + (S.hide ? 'Desktop Hidden' : 'Hide Desktop'), 'k' + (S.hide ? ' on' : ''))}${b('hud', 'Recording the screen', ic('rec') + 'Screen Record')}${b('sleep', '', ic('moon') + 'Sleep Display')}${b('hud', 'Your Mac would lock now', ic('lock') + 'Lock Screen')}</div>`)
+        + card('Audio & Mic', `<div class="h"><span>System Volume</span><span class="r mono" data-l="vol">${S.vol}%</span></div><input type="range" id="dVol" min="0" max="100" value="${S.vol}" data-bind="vol" data-num aria-label="System Volume">${tog('mic', 'Microphone')}`, '', 'vol')
+        + card('Mac Performance', `<div class="g3">${gauge('cpu', 'CPU', '#38bdf8', S.cpu, S.cpu + '%')}${gauge('ram', 'Memory', '#8b74e8', S.ram, '9G')}${gauge('gpu', 'GPU', '#34d399', S.gpu, S.gpu + '%')}</div>`, '<span class="s">212 GB free</span>', 'gauge')
+        + card('Efficiency Advisor', `<div class="s">${S.adv ? 'Chrome has 14 tabs in the background. Close the ones you’re done with to free memory and battery.' : 'Everything looks healthy.'}</div>${b('flip', 'adv', ic('spark') + 'AI Tune-Up', 'k full')}`, '', 'leaf')],
+      customize: ['Customize', 'spark', () => 'Make it yours', () => card('Accent Color', `<div class="w" style="gap:12px">${Object.keys(ACCENTS).map(a => `<button type="button" class="sw${S.accent === a ? ' on' : ''}" style="--c:${ACCENTS[a]}" data-act="accent" data-val="${a}" aria-label="${a}" title="${a}"></button>`).join('')}</div>`, `<span class="s">${S.accent}</span>`)
+        + card('Glass Surface', `${seg('blur', ['Mac Dock', 'HUD', 'Popover', 'Under'])}<div class="g2">${b('night', 1, ic('moon') + 'Night Glass', 'k' + (S.night ? ' on' : ''))}${b('night', 0, ic('sun') + 'Day Glass', 'k' + (S.night ? '' : ' on'))}</div>`)
+        + card('Open / Close Button Color', `<div class="g3">${['White', 'Accent', 'Obsidian'].map(x => b('set', 'edge|' + x, x, 'k' + (S.edge === x ? ' on' : ''))).join('')}</div>`)
+        + card('Dock Position', `<div class="g2">${['Left', 'Right'].map(x => b('side', x, ic(x === 'Left' ? 'lh' : 'rh') + x, 'k' + (S.side === x ? ' on' : ''))).join('')}</div><div class="s">Top and Bottom are in the app too.</div>`)
+        + card('AI Engine', `<div class="w">${MODELS.map(x => b('engine', x, x, 'k' + (S.engine === x ? ' on' : ''))).join('')}</div><div class="s">Use your own keys, or run free local models.</div>`, '', 'key')
+        + card('Global Hotkeys', [['Command Bar', '⇧⌘K', 'cmd'], ['Headless Action', '⇧⌘H', 'gohead'], ['Voice to Action', '⌥⌘V', '']].map(x => `<div class="h"><span>${x[0]}</span><span class="r">${x[2] ? b(x[2], '', 'Try it') : ''}<span class="kbd">${x[1]}</span></span></div>`).join(''))
+        + card('Behavior & Mac', tog('login', 'Launch at Login'))
+        + card('Privacy & Data', '<div class="s">Zero Pane servers or telemetry. API keys are encrypted locally (AES-256-GCM), and password manager copies are ignored.</div>', '', 'shield')]
+    };
+    const DOCK = ['messages', 'ai', 'shelf', 'agenda', 'timer', 'apps', 'browser', 'clipboard', 'notes', 'controls', 'customize'], RAIL = ['messages', 'ai', 'shelf', 'agenda', 'timer', 'apps', 'controls', 'customize'];
+
+    /* Guided stops: what the desktop window explains, and things to try */
+    const a = (x, v) => `[data-act="${x}"]${v === undefined ? '' : `[data-val="${v}"]`}`;
+    const mail = t => `<div class="d-mail"><small>Mail · New message</small>${t}</div>`;
+    const qs = l => `<div class="d-qs">${l.map(x => b('q', x, esc(x), '')).join('')}</div>`;
+    /* Find sample items by name, since visitors can reorder or clear them */
+    const fileStep = (n, k, mbs) => { let i = S.files.findIndex(f => f.n === n); if (i < 0) { S.files.push({ n, k, s: mbs }); i = S.files.length - 1; } S.files[i].cut = 0; render(); return a('fsel', i); };
+    const clipStep = t => { S.clipq = ''; S.ci = -1; render(); return a('smart', S.clips.findIndex(c => c.t.startsWith(t))); };
+    const STOPS = [
+      { c: 'Workspace', pg: 'hub', h: 'Everything you reach for, one click from the edge', p: 'Pane waits at the side of your screen. Open it, do the thing, and get back to work.', tr: [['Close Pane, then open it again', 'opened', [a('toggle'), a('toggle')]], ['Write a commit message', 'git', [a('git')]], ['Switch everything to Chill mode', 'mode', [a('mode', 'Chill')]]] },
+      { c: 'Monitor', pg: 'ai', tab: 'Monitor', h: 'See what your AI agents are doing', p: 'Live timers, tokens and estimated cost for every AI on your Mac. Pane tells you the moment one finishes.', tr: [['Test the “AI finished” alert', 'test', [a('test')]], ['Switch to another project', 'proj', [a('proj', 1)]], ['Log 25k tokens by hand', 'log', [a('log', 25)]]] },
+      { c: 'Ask AI', pg: 'ai', tab: 'Ask AI', h: 'Ask anything without switching apps', p: 'Use Apple Intelligence, Claude, Gemini, OpenAI or a free local model. Turn the answer into a reminder or note.', sc: () => qs(['Plan my afternoon', 'What’s wrong with this window?', 'Reply to Maya']), tr: [['Ask a question', 'asked', [a('q', 'Plan my afternoon')], 3200], ['Run the answer as a reminder', 'runact', [a('runact')]], ['Compare two AIs side by side', 'compared', [a('compare'), a('q', 'Reply to Maya')], 2200]] },
+      { c: 'Prompts', pg: 'ai', tab: 'Prompts', h: '21 expert prompts, ready to use', p: 'A full path from first idea to App Store launch. Copy one, edit it, or add your own.', tr: [['Copy a prompt', 'copyp', [a('copyp', 1)]], ['Load a prompt into Ask AI', 'loadp', [a('loadp', 7)]], ['Save your own prompt', 'saveprompt', [a('flip', 'newP'), ['#pT', 'Release notes'], ['#pB', 'Write friendly release notes from {{clipboard}}'], a('saveprompt')]]] },
+      { c: 'File Shelf', pg: 'shelf', h: 'Hold files. Fix them. Send them.', p: 'Drop files on Pane, then shrink a video, cut out a background, read text from a photo or merge PDFs.', tr: [['Drag a desktop file onto Pane', 'held', [{ drag: 1 }]], ['Shrink the launch video', 'shrink', [() => fileStep('Launch video.mov', 'film', 84), a('set', 'preset|Tiny'), a('shrink')], 1800], ['Remove a photo’s background', 'rmbg', [() => fileStep('Headshot.jpg', 'img', 6.2), a('rmbg')], 1400]] },
+      { c: 'Clipboard', pg: 'clipboard', h: 'Everything you copied, and what to do with it', p: 'Pane spots JSON, links, colors and code, then offers the right action. Passwords are ignored.', tr: [['Fix the spelling in a clip', 'fixed', [() => clipStep('Their going'), a('clipdo', 'Fix')]], ['Format messy JSON', 'json', [() => clipStep('{'), a('clipdo', 'Format JSON')]], ['Search your history', 'clipq', [['#clipq', 'shop']]]] },
+      { c: 'Agenda', pg: 'agenda', h: 'Know what’s next, in every time zone', p: 'Calendar, Apple Reminders, world clocks and a quick camera check before each call.', tr: [['Slide time forward', 'scrub', [['#dScrub', 5]]], ['Prepare for a meeting with AI', 'prep', [a('prep')]], ['Check yourself before a call', 'mirror', [a('flip', 'mirror')]]] },
+      { c: 'Focus Timer', pg: 'timer', h: 'Start a timer, add rain, get it done', p: 'Focus sessions with built-in soundscapes and a streak to protect. Click a sound yourself to hear it.', tr: [['Start a focus session', 'run', [a('run')]], ['Play Soft Rain', 'sound', [a('sound', 'Soft Rain')]], ['Pick a 50-minute session', 'preset', [a('preset', 3000)]]] },
+      { c: 'Browser', pg: 'browser', h: 'Every tab from every browser, in one list', p: 'Find a tab, get the short version, and close the copies you forgot about.', tr: [['Close duplicate tabs', 'dups', [a('dups')]], ['Summarize a tab', 'tabsum', [a('tabsum', 1)]], ['Filter your tabs', 'tabf', [['#tabf', 'tokyo']]]] },
+      { c: 'Quick Notes', pg: 'notes', h: 'Meeting notes that turn into to-dos', p: 'Write in Markdown. Pane pulls out the action items and adds them to Apple Reminders.', tr: [['Extract the action items', 'extract', [a('extract')], 1400], ['Add them to Reminders', 'notereminders', [a('notereminders')]], ['Edit the note', 'md', [a('flip', 'md')]]] },
+      { c: 'Messages', pg: 'messages', h: 'Reply without losing your place', p: 'See recent iMessages, let AI draft the answer, and send it from the side of your screen.', tr: [['Draft a reply with AI', 'draft', [a('draft')], 1700], ['Send it', 'sent', [a('sendmsg')]], ['Mark everything as read', 'readall', [a('readall')]]] },
+      { c: 'Mac Controls', pg: 'controls', h: 'Your Mac’s best controls, all together', p: 'Snap windows, pick colors, control music and check what is slowing you down. This window really moves.', tr: [['Snap this window', 'snap', [a('snap', 'Left Half'), a('snap', 'Clear of Pane')]], ['Pick a color from the screen', 'eyedrop', [a('eyedrop')]], ['Hide the desktop files', 'hide', [a('flip', 'hide')]], ['Speak a reminder', 'speak', [a('speak')], 1900]] },
+      { c: 'Quick Apps', pg: 'apps', h: 'Your favorite apps, one click away', p: 'Pin the apps you use most and open them from any screen.', tr: [['Pin another app', 'addapp', [a('addapp')]], ['Open an app', 'launch', [a('launch', 'Figma')]]] },
+      { c: 'Customize', pg: 'customize', h: 'Make it look like yours', p: 'Pick an accent, a glass style and a side of the screen. Nothing you do in Pane is sent to us.', tr: [['Change the accent color', 'accent', [a('accent', 'Rose')]], ['Switch to Day Glass', 'night', [a('night', 0)]], ['Move Pane to the left', 'side', [a('side', 'Left')]]] },
+      { c: 'Command Bar', pg: 'hub', h: 'One shortcut for everything', p: 'Search every tool, run a command, or do the math as you type. Press ⌘K here to try it.', sc: () => `<div class="d-qs">${b('cmd', '', 'Open Command Bar', 'd-key')}</div>`, tr: [['Convert time zones', 'tz', [a('cmd'), ['#cmdIn', '3pm EST to PST']]], ['Convert pounds to kilos', 'conv', [a('cmd'), ['#cmdIn', '185 lb to kg']]], ['Find a command', 'cmdrun', [a('cmd'), ['#cmdIn', 'awake'], a('cmdrun', 0)]]] },
+      { c: 'Headless Action', pg: 'hub', shut: true, h: 'Fix text in any app, without opening Pane', p: 'Select some text and press the shortcut. Pane rewrites it right where it is.', sc: () => mail(`<mark>${esc(HEAD[S.heads])}</mark>`) + `<div class="d-qs">${['Rewrite', 'Fix Grammar', 'Summarize', 'Translate'].map(x => b('heads', x, x, S.selAct === x && S.heads !== 'start' ? 'on' : '')).join('')}${S.heads === 'start' ? '' : b('unhead', '', 'Undo', '')}</div>`, tr: [['Rewrite the email', 'heads:Rewrite', [a('heads', 'Rewrite')], 1700], ['Translate it', 'heads:Translate', [a('heads', 'Translate')], 1700]] }
+    ];
+    const ALL = new Set(STOPS.flatMap(s => s.tr.map(t => t[1]))), seen = new Set([0]);
+    const stopFor = () => S.page === 'hub' ? 0 : S.page === 'ai' ? STOPS.findIndex(s => s.tab === S.tab) : STOPS.findIndex(s => s.pg === S.page);
+
+    /* Short messages */
+    const timers = {};
+    const flash = (id, cls, ms) => { const e = $(id); e.classList.add(cls); clearTimeout(timers[id]); timers[id] = setTimeout(() => e.classList.remove(cls), ms); };
+    const toast = t => { if (!S.open) return hud(t); $('dToast').textContent = t; flash('dToast', 'on', 1900); };
+    const hud = t => { $('dHud').textContent = t; flash('dHud', 'on', 2100); };
+    const banner = (t, s) => { $('dBan').innerHTML = `<img src="./icon.png" alt=""><span><b>${esc(t)}</b>${esc(s)}</span>`; flash('dBan', 'on', 3400); };
+    const hit = e => { if (ALL.has(e) && !S.tried.has(e)) S.tried.add(e); };
+    const later = (ms, f) => setTimeout(() => { f(); render(); }, ms);
+
+    /* Sound plays only after a real click */
+    let real = false, ac, noise, vol;
+    const wake = () => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; };
+    function sound() {
+      if (noise) { noise.forEach(n => n.stop()); noise = null; }
+      if (!real || S.sound === 'Off') return;
+      const c = wake(); vol = c.createGain(); vol.gain.value = S.svol / 400; vol.connect(c.destination);
+      if (S.sound === 'Warm Hum') return void (noise = [110, 165, 220].map((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = .5 / (i + 1); o.connect(g).connect(vol); o.start(); return o; }));
+      const buf = c.createBuffer(1, c.sampleRate * 4, c.sampleRate), d = buf.getChannelData(0), brown = S.sound === 'Brown Noise';
+      let last = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; d[i] = brown ? (last = (last + .02 * w) / 1.02) * 3.5 : w * .5; }
+      const s = c.createBufferSource(), f = c.createBiquadFilter(); s.buffer = buf; s.loop = true; f.type = 'lowpass'; f.frequency.value = brown ? 900 : 2600; s.connect(f).connect(vol); s.start(); noise = [s];
+    }
+    const CHIMES = { Glass: [1318, 1976], Tink: [2637], Pop: [520], Hero: [523, 659, 784], Submarine: [196, 185], Ping: [1568], Purr: [147, 156] };
+    function chime() {
+      if (!real || S.alert === 'Banner') return;
+      const c = wake(); CHIMES[S.chime].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i * .11; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.14, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .6); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .65); });
+    }
+    const hush = () => { window.speechSynthesis?.cancel(); S.reading = -1; };
+
+    /* Command Bar */
+    const CMDS = [
+      ['spark', 'Ask About Selection', 'Rewrite, fix, explain or translate selected text', () => openTab('Ask AI')], ['cam', 'Snap & Ask Screenshot', 'Capture screen region and ask AI', () => { S.ctx = 'Screenshot.png attached'; openTab('Ask AI'); }],
+      ['brain', 'Compare AI Models', 'Stream 2 AI providers side-by-side and pick a winner', () => { S.compare = true; openTab('Ask AI'); }], ['doc', 'Quick OCR to Clipboard', 'Copy text from anywhere on screen', () => acts.snip()],
+      ['pin', 'Pin Screen Region as Floater', 'Capture any area into an always-on-top reference card', () => hud('Pinned. It stays on top of every app')], ['drop', 'Color Picker Eyedropper', 'Copy any color on screen', () => acts.eyedrop()],
+      ['mic', 'Voice-to-Action Capture HUD', 'Speak to auto-create Reminder, Quick Note, or Ask AI', () => { openPage('controls'); acts.speak(); }], ['cup', 'Keep Awake', 'Keep your Mac awake for 1h', () => { S.awake = false; acts.awake(); }],
+      ['moon', 'Switch Day / Night', 'Toggle Liquid Glass appearance', () => { S.night = !S.night; }], ['desk', 'Restore Desk', 'Put your windows back', () => acts.desk('restore')],
+      ...Object.keys(MODES).map(m => [MODES[m][0], m + ' Profile', 'Switch theme, tab & workspace mode', () => acts.mode(m)]),
+      ...DOCK.map(p => [P[p][1], P[p][0], `Jump to ${P[p][0]} tab`, () => openPage(p)]),
+      ...PROMPTS.map((p, i) => ['code', `#${i + 1} ${p[0]}`, 'Load this prompt in Ask AI', () => acts.loadp(i)])
+    ];
+    const found = () => { const q = S.q.trim().toLowerCase(); return CMDS.filter(c => (c[1] + ' ' + c[2]).toLowerCase().includes(q)).slice(0, q ? 7 : 6); };
+    function cmdList() {
+      const r = /\d/.test(S.q) ? calculate(S.q) : '', f = found();
+      return (r ? `<div class="res"><span>${esc(S.q)}</span><b>${esc(r)}</b></div>` : '') + f.map((c, i) => row('cmdrun', i, `<span class="ac">${ic(c[0])}</span>`, esc(c[1]), esc(c[2]))).join('') + (!r && !f.length ? '<div style="padding:18px;text-align:center;opacity:.65">No matching commands</div>' : '');
+    }
+    function cmd(on) {
+      S.cmd = on; S.q = '';
+      const e = $('dCmd');
+      if (on) {
+        e.innerHTML = `<div class="top">${ic('search')}<input id="cmdIn" data-bind="q" data-enter="cmdrun" placeholder="Search, or try 185 lb to kg…" aria-label="Search or calculate" maxlength="60" autocomplete="off">${b('cmd', '', 'esc', 'kbd', 'Close Command Bar')}</div><div class="list" id="cmdList">${cmdList()}</div>`;
+        const r = demo.getBoundingClientRect(); demo.style.setProperty('--cmdtop', Math.max(40, Math.min(demo.offsetHeight - 460, 110 - r.top)) + 'px');
+        if (real) setTimeout(() => $('cmdIn')?.focus({ preventScroll: true }), 30);
+      }
+      e.classList.toggle('on', on); e.inert = !on;
+    }
+
+    const openPage = p => { S.page = p; S.open = true; hush(); };
+    const openTab = t => { S.tab = t; openPage('ai'); };
+    const addFile = i => { const f = S.desktop.splice(i, 1)[0]; if (!f) return; S.files.unshift(f); S.fsel = 0; openPage('shelf'); hit('held'); toast(f.n + ' is on the shelf'); };
+    const copied = (k, t) => { S.copied = k; toast(t); clearTimeout(timers.cp); timers.cp = setTimeout(() => { S.copied = ''; render(); }, 1600); };
+    const addClip = t => { if (!S.clips.some(c => c.t === t)) { S.clips.unshift({ t: t.slice(0, 220), k: /^#[0-9a-f]{6}$/i.test(t) ? 'Color' : 'Text' }); if (S.ci >= 0) S.ci++; } };
+    const addRem = t => S.rem.push([t.slice(0, 80), false]);
+
+    function send(text) {
+      const q = (text || S.ask).trim(); if (!q || S.busy || S.chat.some(m => m.live)) return;
+      S.chat.push({ me: 1, t: q }); S.ask = ''; S.ctx = ''; S.busy = S.think === 'Deep' ? 'Thinking deeply…' : 'Thinking…'; S.tokens += 1400; S.today += 1400; hit('asked'); hush();
+      const [t, act] = answer(q);
+      later(S.think === 'Fast' ? 350 : S.think === 'Deep' ? 1300 : 750, () => {
+        S.busy = '';
+        if (S.compare) {
+          const other = MODELS[(MODELS.indexOf(S.model) + 1) % MODELS.length], first = t.split('\n').filter(Boolean);
+          S.chat.push({ duel: [[S.model + ' · sample', t], [other + ' · sample', first.length > 1 ? 'Short version: ' + first[1].replace(/^(\d\.|•)\s*/, '') + '.' : 'In short: ' + t.split('. ')[0].replace(/\.$/, '') + '.']] }); hit('compared');
+        } else {
+          const m = { by: S.model, t: '', live: !reduced.matches, a: act }, w = t.split(/(?<=\s)/); S.chat.push(m);
+          if (!m.live) { m.t = t; return; }
+          const go = setInterval(() => {
+            if (!S.chat.includes(m)) return clearInterval(go);
+            m.t += w.splice(0, 2).join('');
+            if (!w.length) { clearInterval(go); m.live = false; return render(); }
+            const e = pBody.querySelector('[data-stream]'); if (e) { e.textContent = m.t; const c = $('dChat'); c.scrollTop = c.scrollHeight; }
+          }, 45);
+        }
       });
     }
-    // Glide the pointer to a control, press it, then run what the press does.
-    function tap(el, fn) {
-      const a = el.getBoundingClientRect(), b = stage.getBoundingClientRect();
-      pointer.style.opacity = 1;
-      pointer.style.transform = `translate(${a.left - b.left + a.width / 2 - 5}px, ${a.top - b.top + a.height / 2 - 3}px)`;
-      later(750, () => pointer.classList.add('press'));
-      later(900, fn);
-      later(1250, () => pointer.classList.remove('press'));
+
+    const acts = {
+      nav: v => { openPage(v); S.stop = stopFor(); }, tab: v => { S.tab = v; S.stop = stopFor(); hush(); }, toggle: () => { S.open = !S.open; if (S.open) hit('opened'); }, stop: v => goStop(+v), next: () => goStop((S.stop + 1) % STOPS.length),
+      set: v => { const [k, x] = v.split('|'); S[k] = x; if (k === 'alert') hit('alert'); }, flip: v => { S[v] = !S[v]; hit(v); }, say: v => toast(v), hud: v => hud(v),
+      night: v => { S.night = v === '' ? !S.night : v === '1'; hit('night'); }, accent: v => { S.accent = v; hit('accent'); }, side: v => { S.side = v; hit('side'); }, engine: v => { S.engine = v; S.model = v; toast(v + ' answers by default'); },
+      mode: v => { const m = MODES[v]; S.mode = v; S.accent = m[1]; S.night = m[2]; S.page = m[3]; S.open = true; if (m[4]) S.snap = m[4]; S.sound = v === 'Chill' ? 'Soft Rain' : v === 'Deep Work' ? 'Brown Noise' : 'Off'; sound(); if (v === 'Coding') S.tab = 'Ask AI'; if (v === 'Deep Work') { S.run = true; S.awake = true; S.mic = false; } if (v === 'In a Call') { S.awake = true; S.mic = true; } toast(v + ' mode: theme, sound and page set'); hit('mode'); },
+      git: () => { S.git = S.git.startsWith('feat') ? 'fix(shelf): keep the original file after shrinking' : 'feat(export): add one-click video shrink'; addClip(S.git); toast('Commit message copied'); hit('git'); },
+      desk: v => { if (v === 'save') { S.desk = S.snap; toast('Desk saved'); } else if (S.desk) { S.snap = S.desk; toast('Desk restored'); } else toast('Save a desk first'); },
+      focus: v => hud(`Bringing ${v} to the front`), live: () => { S.live = !S.live; }, log: v => { S.tokens += v * 1000; S.today += v * 1000; toast(`Logged ${v}k tokens`); hit('log'); }, proj: v => { S.proj = +v; toast('Tracking ' + S.projects[v][0]); hit('proj'); },
+      addproj: () => { const t = S.newProj.trim(); if (!t) return toast('Name your project first'); S.projects.push([t, '0 tokens • ~$0.00']); S.newProj = ''; toast('Project added'); }, maxr: v => { S.max = Math.min(5, Math.max(1, S.max + +v)); },
+      chime: () => { const k = Object.keys(CHIMES); S.chime = k[(k.indexOf(S.chime) + 1) % k.length]; chime(); }, test: () => { if (S.alert !== 'Sound') banner('Claude finished', `Your agent is done after ${clock(S.ai[0][3])}`); else toast('Chime played'); chime(); hit('test'); },
+      persona: () => { const k = Object.keys(PERSONAS); S.persona = k[(k.indexOf(S.persona) + 1) % k.length]; }, model: () => { S.model = MODELS[(MODELS.indexOf(S.model) + 1) % MODELS.length]; }, compare: () => { S.compare = !S.compare; }, clearchat: () => { S.chat = []; S.busy = ''; hush(); },
+      q: v => { if (S.page !== 'ai' || S.tab !== 'Ask AI') openTab('Ask AI'); S.open = true; send(v); }, send: () => send(), slash: v => { S.ask = v + ' '; if (real) setTimeout(() => { const e = $('askIn'); e?.focus({ preventScroll: true }); e?.setSelectionRange(99, 99); }); }, attach: v => { S.ctx = v + ' attached'; }, pick: v => { const [i, j] = v.split('|'); S.chat[i].pick = +j; },
+      runact: v => { const m = S.chat[v], x = m?.a; if (!x || x.done) return; x.done = 1; if (x.k === 'rem') addRem(x.t); if (x.k === 'note') S.notes.push({ t: x.t.slice(0, 24), x: x.t }); if (x.k === 'event') (S.events ||= []).push(x.t); toast({ rem: 'Added to Apple Reminders', note: 'Saved to Quick Notes', event: 'Added to Calendar' }[x.k]); hit('runact'); },
+      keep: v => { addClip(S.chat[v].t); toast('Copied to Pane’s clipboard'); }, tonote: v => { S.notes.push({ t: 'From Ask AI', x: '# From Ask AI\n' + S.chat[v].t }); toast('Saved to Quick Notes'); }, tomem: v => { S.chat[v].mem = 1; toast('Remembered for next time'); },
+      read: v => { const on = S.reading === +v; hush(); if (on) return; if (!real || !window.speechSynthesis) return toast('Click Read yourself to hear it'); const u = new SpeechSynthesisUtterance(S.chat[v].t); S.reading = +v; u.onend = () => { if (S.reading === +v) { S.reading = -1; render(); } }; speechSynthesis.speak(u); },
+      voice: () => { S.ask = 'Summarize my notes'; toast('Heard you. Press send'); }, loadp: v => { S.ask = S.prompts[v][2].slice(0, 160); openTab('Ask AI'); toast('Loaded in Ask AI'); hit('loadp'); }, copyp: v => { addClip(S.prompts[v][2]); copied('p' + v, `Copied #${+v + 1} ${S.prompts[v][0]}`); hit('copyp'); },
+      saveprompt: () => { const t = S.pT.trim(), x = S.pB.trim(); if (!t || !x) return toast('Add a title and prompt text'); S.prompts.unshift([t, S.pW.trim(), x]); S.pT = S.pW = S.pB = ''; S.newP = false; pBody.scrollTop = 0; toast('Prompt saved'); hit('saveprompt'); },
+      conv: v => { S.cv = +v; S.conv[v].u = 0; S.reply = ''; }, readall: () => { S.conv.forEach(c => { c.u = 0; }); hit('readall'); },
+      draft: () => { const c = S.conv[S.cv], w = c.d.split(/(?<=\s)/); S.reply = ''; hit('draft'); if (reduced.matches) { S.reply = c.d; return; } const go = setInterval(() => { if (S.conv[S.cv] !== c || S.page !== 'messages') return clearInterval(go); S.reply += w.shift(); const e = $('replyIn'); if (e) e.value = S.reply; if (!w.length) clearInterval(go); }, 70); },
+      sendmsg: () => { const t = S.reply.trim(); if (!t) return toast('Write a reply first'); const c = S.conv[S.cv]; c.m.push([1, t]); c.u = 0; S.reply = ''; toast('Sent'); hit('sent'); },
+      file: v => addFile(+v), hold: () => S.desktop.length ? addFile(0) : toast('Everything is on the shelf'), fsel: v => { S.fsel = +v; }, askfile: v => { openTab('Ask AI'); send('What should I do with ' + v + '?'); },
+      rmbg: () => { const f = S.files[S.fsel]; if (f.cut) return; toast('Removing background…'); hit('rmbg'); later(900, () => { f.cut = 1; toast('Cutout saved → Headshot.png'); }); }, beau: () => { const f = S.files[S.fsel]; f.beau = !f.beau; toast(f.beau ? 'Beautified (Ocean) & copied!' : 'Original restored'); }, ocr: () => { addClip('Cafe Lumen  Total $18.40'); toast('OCR Text Copied'); }, pdf: () => { const f = S.files[S.fsel]; f.was ||= f.s; f.s = f.was * .4; toast('PDF is now ' + mb(f.s)); },
+      clearshelf: () => { S.desktop.push(...S.files.map(f => ({ ...f, s: f.was || f.s, was: 0, cut: 0, beau: 0 }))); S.desktop = S.desktop.slice(0, 4); S.files = []; S.fsel = 0; toast('Shelf cleared. Files are back on the desktop'); },
+      shrink: () => { const f = S.files[S.fsel]; if (!f || f.k === 'doc' || S.prog) return; S.prog = '1'; hit('shrink'); const w = f.was || f.s; setTimeout(() => { const e = $('dProg'); if (e) { e.style.width = '0%'; e.offsetWidth; e.style.width = '100%'; } }, 30); later(1100, () => { S.prog = ''; f.was = w; f.s = w * { Light: .55, Balanced: .22, Tiny: .09 }[S.preset]; toast(`${mb(w)} → ${mb(f.s)}`); }); },
+      now: () => { S.scrub = 0; }, month: v => { S.month = +v ? S.month + +v : 0; }, prep: () => { S.prep = !S.prep; hit('prep'); }, tick: v => { S.rem[v][1] = !S.rem[v][1]; }, addrem: () => { const t = S.newR.trim(); if (!t) return toast('Type a reminder first'); addRem(t); S.newR = ''; },
+      treset: () => { S.run = false; S.left = S.total; }, run: () => { S.run = !S.run; if (S.run && S.autoSound && S.sound === 'Off') S.sound = 'Brown Noise'; hit('run'); }, preset: v => { S.total = S.left = +v; hit('preset'); }, sound: v => { S.sound = v; sound(); hit('sound'); },
+      addapp: () => { S.apps.push(S.more.shift()); hit('addapp'); }, rmapp: v => { S.more.push(S.apps.splice(v, 1)[0]); }, launch: v => { hud('Opening ' + v); hit('launch'); },
+      brow: v => { S.brow[v] = !S.brow[v]; }, openurl: () => { const t = S.url.trim(); if (!t) return toast('Type an address or search first'); S.tabs.unshift([esc(t.slice(0, 40)), 'New tab', Object.keys(S.brow).find(x => S.brow[x]) || 'Safari']); S.sum = -1; S.url = ''; toast('Opened in your browsers'); },
+      tabsum: v => { S.sum = S.sum === +v ? -1 : +v; hit('tabsum'); }, tabx: v => { S.tabs.splice(v, 1); S.sum = -1; }, dups: () => { const n = dups(); S.tabs = S.tabs.filter((t, i) => S.tabs.findIndex(x => x[0] === t[0] && x[1] === t[1]) === i); S.sum = -1; toast(`Closed ${n} duplicate${n === 1 ? '' : 's'}`); hit('dups'); },
+      smart: v => { S.ci = S.ci === +v ? -1 : +v; S.cres = ''; }, cpin: v => { S.clips[v].pin = !S.clips[v].pin; }, clipcopy: v => { copied('c' + v, 'Copied'); },
+      clipdo: v => {
+        const t = S.clips[S.ci].t; let r = '';
+        if (v === 'Format JSON') { try { r = JSON.stringify(JSON.parse(t), null, 2); } catch { r = t; } hit('json'); toast('Formatted JSON copied'); }
+        else if (v === 'Decode Base64') { try { r = atob(t); } catch { r = t; } toast('Decoded Base64 copied'); }
+        else if (v === 'Extract Links') { r = t.replace(/utm_\w+=[^&]*&?/g, ''); toast('Extracted links copied'); }
+        else if (v === 'Fix') { r = t.startsWith('Their going') ? 'They’re going to receive the files on Friday.' : t; hit('fixed'); toast('Fixed text copied'); }
+        else if (v === '→ Reminder') { addRem(t); toast('Added to Apple Reminders'); r = 'Added to Apple Reminders'; }
+        else r = v === 'Reply' ? 'Thanks! Got it, I’ll take a look today.' : v === 'Explain' ? 'A bright sky blue. It reads well on dark backgrounds.' : t.length > 40 ? t.slice(0, 40) + '…' : t;
+        S.cres = r;
+      },
+      note: v => { S.ni = +v; S.nsum = false; }, newnote: () => { S.notes.push({ t: '', x: '' }); S.ni = S.notes.length - 1; S.md = false; S.nsum = false; if (real) setTimeout(() => $('noteIn')?.focus({ preventScroll: true })); }, extract: () => { if (S.ni) return toast('Sample summary works on Launch plan'); toast('Reading your note…'); hit('extract'); later(800, () => { S.nsum = true; }); }, notereminders: () => { ['Send Maya the demo video', 'Email the beta list', 'Publish the pricing page'].forEach(addRem); S.nsum = false; toast('Added 3 to Apple Reminders'); hit('notereminders'); },
+      speak: () => { S.said = 'Listening…'; hit('speak'); later(1200, () => { S.said = '“Remind me to call Dad at 6”'; addRem('Call Dad at 6'); toast('Added to Apple Reminders'); }); },
+      track: v => { S.track = (S.track + +v + 3) % 3; S.tpos = 0; S.playing = true; }, play: () => { S.playing = !S.playing; }, snap: v => { S.snap = v; hit('snap'); },
+      eyedrop: () => { S.pick = WALL[(WALL.indexOf(S.pick) + 1) % WALL.length]; addClip(S.pick); openPage('controls'); toast('Copied ' + S.pick); hit('eyedrop'); }, fmt: v => { const n = [1, 3, 5].map(i => parseInt(S.pick.slice(i, i + 2), 16)), t = { HEX: S.pick, RGB: `rgb(${n.join(', ')})`, CSS: `--color: ${S.pick};`, SwiftUI: `Color(red: ${n.map(x => (x / 255).toFixed(2)).join(', ').replace(', ', ', green: ').replace(/, (?=[\d.]+$)/, ', blue: ')})` }[v]; addClip(t); toast('Copied ' + t); },
+      snip: () => { flash('dFx', 'flash', 460); addClip(STOPS[S.stop].h); toast('OCR Text Copied'); }, shot: () => { flash('dFx', 'flash', 460); if (!S.desktop.some(f => f.n === 'Screenshot.png') && S.desktop.length < 4) S.desktop.push({ n: 'Screenshot.png', k: 'img', s: 2.2 }); toast('Screenshot saved to the desktop'); }, awake: () => { S.awake = !S.awake; toast(S.awake ? 'Keeping Mac awake for 1h' : 'Your Mac can sleep again'); }, sleep: () => flash('dFx', 'sleep', 1500),
+      cmd: () => cmd(!S.cmd), cmdrun: v => { const c = found()[+v || 0]; cmd(false); if (!c) return; c[3](); hit('cmdrun'); },
+      gohead: () => { goStop(STOPS.length - 1); later(500, () => acts.heads('Rewrite')); }, unhead: () => { S.heads = 'start'; },
+      heads: v => { S.selAct = v; S.open = false; hud(`Pane AI · ${v}…`); later(900, () => { S.heads = v; hit('heads:' + v); hud(`Pane AI · ${v} pasted`); }); },
+      auto: () => { S.auto ? stopAuto() : startAuto(); }, try: v => { stopAuto(); runOne(+v); }
+    };
+
+    function goStop(i) {
+      const s = STOPS[i]; S.stop = i; S.page = s.pg; if (s.tab) S.tab = s.tab; S.open = !s.shut; if (s.pg !== 'controls') S.snap = 'Clear of Pane'; hush();
+      if (S.cmd) cmd(false);
+      if (S.auto) { Object.assign(S, { night: true, accent: 'Cyan', mode: 'Coding', side: 'Right', hide: false }); }
+      const c = $('dStops').children[i]; if (c) $('dStops').scrollTo({ left: c.offsetLeft - $('dStops').clientWidth / 2 + c.offsetWidth / 2, behavior: reduced.matches ? 'auto' : 'smooth' });
     }
-    function step() {
-      const next = (index + 1) % tour.length;
-      const dockBtn = document.querySelector(`#paneDock [data-i="${next}"]`), railBtn = document.querySelector(`#paneRail [data-i="${next}"]`);
-      const open = (el, i) => tap(el, () => { setCollapsed(false); show(i); queue(); });
-      if (reduced.matches) { setCollapsed(false); show(next); queue(); }
-      else if (mock.classList.contains('collapsed')) { railBtn && index ? open(railBtn, next) : open(toggleBtn, index); }
-      // Close Pane before Mac Controls (reopened from the rail) and at the end of each loop.
-      else if (tour[next].id === 'controls' || next === 0) tap(toggleBtn, () => { setCollapsed(true); if (next === 0) index = 0; later(1300, step); });
-      else if (dockBtn) tap(dockBtn, () => { show(next); queue(); });
-      else { pointer.style.opacity = 0; show(next); queue(); }
+
+    /* Draw */
+    let key = '', enterT;
+    const put = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
+    const selOf = e => e.id ? '#' + CSS.escape(e.id) : e.dataset?.act ? `[data-act="${e.dataset.act}"][data-val="${CSS.escape(e.dataset.val || '')}"]` : '';
+    function render() {
+      const f = document.activeElement, sel = demo.contains(f) ? selOf(f) : '', range = f && f.type === 'text' ? [f.selectionStart, f.selectionEnd] : 0;
+      const p = P[S.page], s = STOPS[S.stop], k = S.page + (S.page === 'ai' ? S.tab : ''), fresh = k !== key, top = pBody.scrollTop, ct = $('dCopy').scrollTop;
+      seen.add(S.stop);
+      const col = ACCENTS[S.accent], rgb = [1, 3, 5].map(i => parseInt(col.slice(i, i + 2), 16)), fg = (rgb[0] * .299 + rgb[1] * .587 + rgb[2] * .114) / 255 > .5 ? 'rgba(0,0,0,.86)' : '#fff';
+      demo.style.setProperty('--ac', col); demo.style.setProperty('--acf', fg); demo.classList.toggle('left', S.side === 'Left');
+      pane.classList.toggle('day', !S.night); pane.classList.toggle('closed', !S.open);
+      const g = { 'Mac Dock': [.8, 30], HUD: [.92, 18], Popover: [.68, 36], Under: [.56, 48] }[S.blur], eg = { White: ['#fff', '#111'], Accent: [col, fg], Obsidian: ['#12151d', '#fff'] }[S.edge];
+      pane.style.setProperty('--glass', S.night ? g[0] : g[0] + .06); pane.style.setProperty('--blur', g[1] + 'px'); pane.style.setProperty('--edge', eg[0]); pane.style.setProperty('--edgef', eg[1]);
+      put($('dHead'), `${S.page === 'hub' ? '' : b('nav', 'hub', ic('back'), 'p-circ', 'Back to Workspace')}<div class="tt"><b>${p[0]}</b><span>${p[2]()}</span></div>${b('cmd', '', ic('search'), 'p-circ', 'Command Bar')}${b('night', '', ic(S.night ? 'sun' : 'moon'), 'p-circ', S.night ? 'Switch to Day Glass' : 'Switch to Night Glass')}`);
+      put(pBody, p[3]());
+      pBody.classList.toggle('ask', k === 'aiAsk AI');
+      if (fresh) { key = k; pBody.scrollTop = 0; pBody.classList.remove('enter'); pBody.offsetWidth; pBody.classList.add('enter'); clearTimeout(enterT); enterT = setTimeout(() => pBody.classList.remove('enter'), 520); } else pBody.scrollTop = top;
+      const chat = $('dChat'); if (chat) chat.scrollTop = chat.scrollHeight;
+      const dot = { messages: unread() > 0, timer: S.run };
+      put($('dDock'), b('nav', 'hub', ic('grid'), S.page === 'hub' ? 'on' : '', 'Workspace') + '<hr><div>' + DOCK.map(x => b('nav', x, ic(P[x][1]), (S.page === x ? 'on' : '') + (dot[x] ? ' dot' : ''), P[x][0])).join('') + '</div>');
+      const on = $('dDock').querySelector('div .on'), strip = $('dDock').lastElementChild; if (fresh && on) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + 18;
+      put($('dRail'), RAIL.map(x => b('nav', x, ic(P[x][1]), dot[x] ? 'dot' : '', P[x][0])).join('') + b('night', '', ic(S.night ? 'sun' : 'moon'), '', 'Day or night'));
+      pane.querySelector('.p-full').inert = !S.open; $('dRail').inert = S.open;
+      const e = $('dEdge'); put(e, ic(S.open ? 'fwd' : 'back')); e.setAttribute('aria-label', S.open ? 'Close Pane' : 'Open Pane'); e.setAttribute('aria-expanded', S.open);
+      $('dWin').dataset.snap = S.snap; $('dWinTitle').textContent = s.c;
+      put($('dCopy'), `<h3>${s.h}</h3><p>${s.p}</p>${s.sc ? `<div class="d-scene">${s.sc()}</div>` : ''}<div class="lead">Try this</div>${s.tr.map((t, i) => b('try', i, `<span class="tk">${ic('check')}</span>${t[0]}<span class="show">Show me</span>`, 'd-try' + (S.tried.has(t[1]) ? ' done' : ''))).join('')}`);
+      $('dCopy').scrollTop = ct;
+      put($('dAuto'), ic(S.auto ? 'pause' : 'play') + (S.auto ? 'Pause tour' : 'Play the tour')); $('dSeen').textContent = `Explored ${seen.size} of ${STOPS.length}`;
+      put($('dStops'), STOPS.map((x, i) => `<button type="button" data-act="stop" data-val="${i}" class="${i === S.stop ? 'on' : ''}"${i === S.stop ? ' aria-current="true"' : ''}>${x.c}</button>`).join(''));
+      $('dFiles').classList.toggle('hid', S.hide); $('dFiles').inert = S.hide;
+      put($('dFiles'), S.desktop.map((x, i) => b('file', i, thumb(x) + `<span>${esc(x.n)}</span>`, 'd-file')).join('') + (S.desktop.length && S.stop === 4 ? '<span class="d-dragtip">Drag a file onto Pane, or just click it</span>' : ''));
+      $('dCta').textContent = S.tried.size >= 8 ? `You’ve tried ${S.tried.size} things. Get the real one on your Mac.` : 'Like it? Get the real thing on your Mac.';
+      if (sel && !demo.contains(f)) { const n = demo.querySelector(sel); if (n) { n.focus({ preventScroll: true }); if (range && n.setSelectionRange) n.setSelectionRange(...range); } }
     }
-    function queue(ms = PAGE_MS - 900) { later(ms, step); }
-    function schedule(soon) {
-      timers.forEach(clearTimeout); timers = [];
-      pointer.classList.remove('press');
-      const run = playing && visible && !document.hidden;
-      if (!run) pointer.style.opacity = 0;
-      mock.classList.toggle('paused', !visible);
-      if (run) queue(soon === true || mock.classList.contains('collapsed') ? 700 : undefined);
-      playBtn.innerHTML = playing ? svg('<path d="M9 6v12M15 6v12"/>') + 'Pause tour' : svg('<path d="M8 5l11 7-11 7z"/>') + 'Play tour';
-      tryBtn.hidden = trying;
+    function act(name, val) { acts[name]?.(val); render(); }
+
+    /* Input */
+    const wrap = demo.parentElement;
+    let dragged = false;
+    wrap.addEventListener('click', e => {
+      const t = e.target.closest('[data-act]'); if (!t || t.disabled) { if (S.cmd && !e.target.closest('#dCmd')) cmd(false); return; }
+      if (dragged) { dragged = false; return; }
+      real = e.isTrusted; if (S.cmd && !t.closest('#dCmd') && t.dataset.act !== 'cmd') cmd(false);
+      act(t.dataset.act, t.dataset.val); real = false;
+    });
+    demo.addEventListener('input', e => {
+      const t = e.target, k = t.dataset.bind; if (!k) return;
+      const v = 'num' in t.dataset ? +t.value : t.value;
+      if (k === 'noteText') { const n = S.notes[S.ni]; n.x = v; n.t = v.split('\n')[0].replace(/^#\s*/, '').slice(0, 24); return; }
+      S[k] = v;
+      if (k === 'q') { $('cmdList').innerHTML = cmdList(); if (/to pst$/i.test(v)) hit('tz'); else if (calculate(v) && /[a-z]/i.test(v)) hit('conv'); return render(); }
+      if (k === 'vol') { const n = pBody.querySelector('[data-l="vol"]'); if (n) n.textContent = v + '%'; return; }
+      if (k === 'svol') { if (vol) vol.gain.value = v / 400; return; }
+      if (k === 'scrub') {
+        /* Keep the slider itself in place while it is being dragged */
+        hit('scrub'); const box = document.createElement('div'); box.innerHTML = P.agenda[3]();
+        const now = t.closest('.c'), want = box.querySelector('#dScrub').closest('.c'); [...want.children].forEach((c, i) => { if (!c.matches('input')) now.children[i].replaceWith(c.cloneNode(true)); }); return;
+      }
+      if (k === 'clipq' || k === 'tabf') hit(k);
+      if ('live' in t.dataset) render();
+    });
+    demo.addEventListener('change', e => { if (e.target.dataset.bind === 'scrub') render(); });
+    demo.addEventListener('keydown', e => { const k = e.target.dataset?.enter; if (k && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); real = true; act(k, ''); real = false; } });
+    let inView = false;
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape' && S.cmd) { cmd(false); return render(); }
+      if (!inView || !e.metaKey && !e.ctrlKey) return;
+      if (e.key.toLowerCase() === 'k') { e.preventDefault(); stopAuto(); real = true; cmd(!S.cmd); real = false; render(); }
+      else if (e.metaKey && e.shiftKey && e.key.toLowerCase() === 'h') { e.preventDefault(); stopAuto(); act('gohead'); }
+    });
+
+    /* Drag a desktop file onto Pane */
+    demo.addEventListener('pointerdown', e => {
+      const t = e.target.closest('.d-file'); if (!t || e.button) return;
+      const x = e.clientX, y = e.clientY; let moved = false; dragged = false;
+      const over = ev => { const r = pane.getBoundingClientRect(); return ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom; };
+      const move = ev => { if (!moved && Math.hypot(ev.clientX - x, ev.clientY - y) < 6) return; if (!moved) { moved = true; t.classList.add('drag'); } t.style.transform = `translate(${ev.clientX - x}px, ${ev.clientY - y}px)`; pane.classList.toggle('drop', over(ev)); };
+      const end = ev => {
+        t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', end); t.removeEventListener('pointercancel', end);
+        t.style.transform = ''; t.classList.remove('drag'); pane.classList.remove('drop');
+        if (moved) { dragged = true; setTimeout(() => { dragged = false; }, 50); if (ev.type === 'pointerup' && over(ev)) { addFile(+t.dataset.val); render(); } }
+      };
+      t.setPointerCapture(e.pointerId);
+      t.addEventListener('pointermove', move); t.addEventListener('pointerup', end); t.addEventListener('pointercancel', end);
+    });
+
+    /* Pointer that shows each thing, and the tour built from it */
+    let run = 0, started = false;
+    const visible = () => inView && !document.hidden;
+    const wait = (ms, id) => new Promise((ok, no) => { let left = ms; const t = setInterval(() => { if (id !== run) { clearInterval(t); no(0); } else if (visible() && (left -= 50) <= 0) { clearInterval(t); ok(); } }, 50); });
+    async function point(el, id) {
+      for (let p = el.parentElement; p && p !== demo; p = p.parentElement) {
+        if (p.scrollHeight <= p.clientHeight + 2 || !/auto|scroll/.test(getComputedStyle(p).overflowY)) continue;
+        const r = el.getBoundingClientRect(), q = p.getBoundingClientRect();
+        if (r.top < q.top + 8 || r.bottom > q.bottom - 8) { p.scrollTo({ top: p.scrollTop + r.top - q.top - (q.height - r.height) / 2, behavior: reduced.matches ? 'auto' : 'smooth' }); await wait(450, id); }
+      }
+      const r = el.getBoundingClientRect(), d = demo.getBoundingClientRect();
+      ptr.classList.add('on'); ptr.style.transform = `translate(${r.left - d.left + Math.min(r.width / 2, 120) - 6}px, ${r.top - d.top + r.height / 2 - 4}px)`;
+      await wait(620, id); ptr.classList.add('dn'); await wait(130, id); ptr.classList.remove('dn');
     }
-    function startTrying(i) { playing = false; trying = true; setCollapsed(false); show(i); schedule(); }
-    document.querySelectorAll('#tourTabs button, #paneDock button, #paneRail button').forEach(b => b.addEventListener('click', () => startTrying(+b.dataset.i)));
-    tryBtn.addEventListener('click', () => startTrying(index));
-    body.addEventListener('click', e => {
-      if (!trying) return startTrying(index);
-      const b = e.target.closest('[data-act]');
-      if (!b) return;
-      const act = b.dataset.act, val = b.dataset.val;
-      actions[act](val);
-      if (act === 'go') return;
-      renderTry();
-      const same = [...body.querySelectorAll('[data-act]')];
-      (same.find(x => x.dataset.act === act && x.dataset.val === val) || same[0])?.focus({ preventScroll: true });
-    });
-    body.addEventListener('input', e => {
-      const v = e.target.value;
-      if (e.target.id === 'tryCalc') { my.calc = v; $('tryResult').innerHTML = calcOut(); }
-      if (e.target.id === 'tryNote') my.note = v;
-      if (e.target.id === 'tryRange') { my.vol = +v; $('tryVol').textContent = v + '%'; }
-    });
-    body.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && e.target.id === 'tryNote') { actions.note(); renderTry(); $('tryNote').focus(); }
-    });
-    playBtn.addEventListener('click', () => {
-      playing = !playing;
-      if (playing && trying) { trying = false; show(index); }
-      schedule(playing);
-    });
-    toggleBtn.addEventListener('click', () => {
-      const collapsed = !mock.classList.contains('collapsed');
-      setCollapsed(collapsed);
-      playing = false;
-      schedule();
-    });
-    document.addEventListener('visibilitychange', () => schedule());
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.2 }).observe(mock);
-    setCollapsed(playing);
-    show(0); schedule();
+    async function runTry(t, id) {
+      const s = STOPS[S.stop];
+      if (S.page !== s.pg || s.tab && S.tab !== s.tab || S.open === !!s.shut) { S.page = s.pg; if (s.tab) S.tab = s.tab; S.open = !s.shut; render(); await wait(600, id); }
+      for (let st of t[2]) {
+        if (typeof st === 'function') st = st();
+        if (st.drag) {
+          const f = demo.querySelector('.d-file'); if (!f) { S.desktop.push({ n: 'Notes.pdf', k: 'doc', s: 2.4 }); render(); await wait(200, id); }
+          const g = demo.querySelector('.d-file'); await point(g, id); const r = g.getBoundingClientRect(), q = pane.getBoundingClientRect(), d = demo.getBoundingClientRect();
+          const x = q.left + q.width / 2 - r.left - r.width / 2, y = q.top + Math.min(200, q.height / 2) - r.top;
+          g.classList.add('drag'); g.style.transition = 'transform .7s cubic-bezier(.4,0,.2,1)'; g.style.transform = `translate(${x}px, ${y}px)`; ptr.style.transform = `translate(${r.left + x + r.width / 2 - d.left}px, ${r.top + y + r.height / 2 - d.top}px)`; pane.classList.add('drop');
+          try { await wait(850, id); } finally { pane.classList.remove('drop'); g.style.transition = g.style.transform = ''; g.classList.remove('drag'); }
+          g.click();
+        } else if (Array.isArray(st)) {
+          const e = demo.querySelector(st[0]); if (!e) continue; await point(e, id);
+          if (typeof st[1] === 'number') for (let i = 1; i <= st[1]; i++) { const r = $('dScrub'); r.value = i; r.dispatchEvent(new Event('input', { bubbles: true })); await wait(160, id); }
+          else for (let i = 1; i <= st[1].length; i++) { const r = demo.querySelector(st[0]); if (!r) break; r.value = st[1].slice(0, i); r.dispatchEvent(new Event('input', { bubbles: true })); await wait(50, id); }
+        } else {
+          if (st === a('cmd') && S.cmd) continue;
+          const e = [...demo.querySelectorAll(st)].filter(x => !x.closest('[inert]')).pop(); if (!e || e.disabled) continue; await point(e, id); if (e.isConnected) e.click(); else demo.querySelector(st)?.click();
+        }
+        await wait(380, id);
+      }
+      await wait(t[3] || 700, id);
+    }
+    const rest = () => { ptr.classList.remove('on', 'dn'); };
+    async function runOne(i) { const id = ++run; try { await runTry(STOPS[S.stop].tr[i], id); if (S.cmd) await wait(1600, id); rest(); } catch (e) { if (e) throw e; } }
+    async function startAuto() {
+      const id = ++run; S.auto = true; render();
+      try {
+        await wait(500, id); if (!S.open && !STOPS[S.stop].shut) { S.open = true; render(); }
+        for (let n = 0; n < STOPS.length; n++) {
+          await wait(1500, id);
+          for (const t of STOPS[S.stop].tr) { await runTry(t, id); if (S.cmd) { await wait(1300, id); cmd(false); } }
+          rest(); await wait(900, id); goStop((S.stop + 1) % STOPS.length); render();
+        }
+        S.auto = false; render();
+      } catch (e) { if (e) throw e; }
+    }
+    function stopAuto() { run++; rest(); if (S.auto) { S.auto = false; render(); } }
+    for (const t of ['pointerdown', 'keydown']) wrap.addEventListener(t, e => { if (!e.isTrusted || e.target.closest('#dAuto, .demo-cta') || t === 'keydown' && /^(Tab|Shift|Meta|Control|Alt)$/.test(e.key)) return; started = true; run++; rest(); if (S.auto) { S.auto = false; put($('dAuto'), ic('play') + 'Play the tour'); } }, true);
+
+    /* One-second clock */
+    const VERBS = ['Bash', 'Edit', 'Read', 'Write', 'Grep'];
+    setInterval(() => {
+      if (!visible()) return;
+      S.ai.forEach(x => x[3]++); if (S.live) { S.secs++; const n = 180 + Math.floor(Math.random() * 620); S.tokens += n; S.today += n; }
+      if (S.ai[0][3] % 4 === 0) S.ai[0][4] = VERBS[Math.floor(Math.random() * VERBS.length)];
+      S.cpu = Math.max(9, Math.min(64, S.cpu + Math.round(Math.random() * 10 - 5))); S.gpu = Math.max(5, Math.min(48, S.gpu + Math.round(Math.random() * 8 - 4)));
+      if (S.playing && ++S.tpos > 210) S.tpos = 0;
+      if (S.run && --S.left <= 0) { S.run = false; S.left = S.total; banner('Focus session done', 'Nice work. Take a short break.'); render(); }
+      const L = { ai0: clock(S.ai[0][3]), ai1: clock(S.ai[1][3]), stream: `${S.ai[0][0]} · ${S.ai[0][4]}…`, time: `${Math.floor(S.secs / 3600)}h ${Math.floor(S.secs / 60) % 60}m`, tok: tok(S.tokens), cost: '~$' + (S.tokens * 40.3 / 6.35e6).toFixed(2), left: clock(S.left), cpu: S.cpu + '%', cpuh: `CPU ${S.cpu}%`, gpu: S.gpu + '%' };
+      pane.querySelectorAll('[data-l]').forEach(n => { const v = L[n.dataset.l]; if (v && n.textContent !== v) n.textContent = v; });
+      pane.querySelectorAll('[data-g]').forEach(n => { n.style.strokeDashoffset = 157 * (1 - S[n.dataset.g] / 100); });
+      const arc = $('dArc'); if (arc) arc.style.strokeDashoffset = 452.4 * (1 - S.left / S.total);
+      const pos = pane.querySelector('[data-w]'); if (pos) pos.style.width = S.tpos / 2.1 + '%';
+      $('dClock').textContent = new Date().toLocaleTimeString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    }, 1000);
+    $('dClock').textContent = new Date().toLocaleTimeString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+
+    const quiet = () => { if (!visible()) { ac?.suspend(); window.speechSynthesis?.cancel(); } else if (noise) ac?.resume(); };
+    document.addEventListener('visibilitychange', quiet);
+    new IntersectionObserver(es => {
+      inView = es[es.length - 1].isIntersecting; quiet();
+      if (inView && !started) { started = true; if (reduced.matches) { S.open = true; render(); } else startAuto(); }
+    }, { threshold: .25 }).observe(demo);
+    cmd(false); render();
   </script>
 </body>
 </html>
