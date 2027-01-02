@@ -199,6 +199,41 @@
     .wave { display: flex; align-items: center; gap: 3px; height: 18px; }
     .wave i { width: 3px; height: 100%; border-radius: 3px; background: var(--accent); animation: wave 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -1s); }
     .gone { animation: fadeDup 0.5s ease both; animation-delay: calc(var(--d, 0) * 1s); }
+    /* Tour pointer and hands-on pages */
+    .tour-pointer { position: absolute; left: 0; top: 0; z-index: 3; width: 24px; height: 24px; opacity: 0; pointer-events: none; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+    .tour-pointer svg { display: block; width: 24px; height: 24px; fill: var(--text); stroke: #0b0f06; stroke-width: 1.5; stroke-linejoin: round; transition: transform 0.15s ease; transform-origin: 5px 3px; }
+    .tour-pointer.press svg { transform: scale(0.78); }
+    .tour-pointer::before { content: ''; position: absolute; left: -11px; top: -13px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
+    .tour-pointer.press::before { animation: tapRing 0.45s ease-out; }
+    .tour-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tour-actions .tour-play { margin-top: 0; }
+    .tour-play[hidden] { display: none; }
+    .tour-play.main { background: var(--accent); border-color: var(--accent); color: #0b0f06; }
+    .tour-cta { position: absolute; left: 24px; bottom: 22px; max-width: 390px; font-size: 13px; color: var(--muted); }
+    .tour-cta div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .tour-cta .btn { min-height: 44px; }
+    button.rail-dot { padding: 0; color: var(--text); cursor: pointer; }
+    button.tile { font: inherit; text-align: left; cursor: pointer; }
+    button.tile:hover, .try-btn:hover { background: rgba(56, 189, 248, 0.18); }
+    .try-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .try-btn { flex: 1 1 auto; min-height: 36px; padding: 6px 11px; border-radius: 11px; font: inherit; font-size: 12px; font-weight: 600; color: var(--text); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); cursor: pointer; }
+    .try-btn.wide { text-align: left; }
+    .try-btn.on { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.5); }
+    .try-btn:disabled { opacity: 0.5; cursor: default; }
+    .try-input { width: 100%; min-height: 40px; padding: 8px 12px; border-radius: 11px; font: inherit; color: var(--text); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); }
+    .try-input::placeholder { color: var(--muted); }
+    .try-range { width: 100%; height: 28px; accent-color: var(--accent); }
+    .try-out { overflow-wrap: anywhere; }
+    .pane-mock-body.trying { overflow-y: auto; }
+    .pane-mock-body.trying > * { flex: none; }
+    .try-row.even { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+    .try-row.even .try-btn { padding: 6px 4px; }
+    .pane-mock-body.trying .ring { width: 112px; height: 112px; flex-shrink: 0; }
+    .pane-mock-body.trying .ring .arc { animation: none; }
+    .try-snap { position: relative; height: 50px; border-radius: 9px; margin: 8px 0; background: rgba(255,255,255,0.06); }
+    .try-snap i { position: absolute; top: 5px; bottom: 5px; left: 5px; right: 5px; border-radius: 6px; background: rgba(56, 189, 248, 0.45); transition: left 0.35s ease, right 0.35s ease; }
+    .try-btn:focus-visible, .try-input:focus-visible, .rail-dot:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    @keyframes tapRing { from { opacity: 0.9; transform: scale(0.4); } to { opacity: 0; transform: scale(1.3); } }
     .snap { position: relative; height: 62px; border-radius: 9px; margin-top: 8px; background: rgba(255,255,255,0.06); overflow: hidden; }
     .snap i { position: absolute; inset: 5px; border-radius: 6px; background: rgba(56, 189, 248, 0.45); animation: snapLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.9s both; }
     .pane-mock.paused .pane-mock-body, .pane-mock.paused .pane-mock-body * { animation-play-state: paused; }
@@ -214,18 +249,23 @@
     @media (prefers-reduced-motion: reduce) {
       .pane-mock, .pane-mock-body, .pane-mock-body * { animation: none !important; transition: none !important; }
       .snap i { right: 50%; }
+      .tour-pointer { display: none; }
+      .try-snap i { transition: none; }
       .gone { opacity: 0.35; text-decoration: line-through; }
     }
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
       .demo-stage { flex-direction: column; height: auto; gap: 16px; align-items: stretch; }
       .demo-bg-hint { position: static; max-width: none; }
-      .pane-mock { width: 100%; height: 398px; flex-shrink: 0; }
+      .pane-mock { width: 100%; height: 404px; flex-shrink: 0; }
       .demo-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px; scrollbar-width: none; }
       .demo-tab { flex-shrink: 0; min-height: 44px; }
       .pane-mock.collapsed { align-self: flex-end; }
       .tour-copy { min-height: 112px; }
       .demo-bg-hint p { margin-bottom: 0; }
       .dock-btn { width: 26px; height: 26px; }
+      .tour-cta { position: static; max-width: none; }
+      .try-btn { min-height: 44px; }
+      .try-input { min-height: 44px; font-size: 16px; }
     }
 
     /* Feature Grid */
@@ -345,7 +385,7 @@
               <p id="tourText">Your hub shows what every tool is doing, and gets you to any of them in one click.</p>
             </div>
             <div class="demo-tabs" id="tourTabs"></div>
-            <button class="tour-play" id="tourPlay" type="button"></button>
+            <div class="tour-actions"><button class="tour-play main" id="tourTry" type="button">Try it yourself</button><button class="tour-play" id="tourPlay" type="button"></button></div>
           </div>
           <div class="pane-mock" id="paneMock">
             <div class="pane-mock-head">
@@ -357,6 +397,11 @@
             <div class="dock" id="paneDock"></div>
             <div class="rail-dots" id="paneRail"></div>
           </div>
+          <div class="tour-cta">
+            <span>Like it? Get the real thing on your Mac.</span>
+            <div><a class="btn btn-primary btn-sm" href="https://github.com/richybomb/pane-app/releases/latest/download/Pane_3.5.1.dmg">Try free for 14 days</a><a class="btn btn-glass btn-sm" href="https://buy.polar.sh/polar_cl_aZR3LrvBtohvVsie5UH97pgNBt0Yz7oHFyIBg1fE4Np">Buy for $19, once</a></div>
+          </div>
+          <div class="tour-pointer" id="tourPointer" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z"/></svg></div>
         </div>
       </div>
     </header>
@@ -562,25 +607,102 @@
     ];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const PAGE_MS = 5500;
-    let index = 0, playing = !reduced.matches, visible = true, timer;
+    let index = 0, playing = !reduced.matches, visible = true;
 
     $('tourTabs').innerHTML = tour.map((t, i) => `<button class="demo-tab" type="button" data-i="${i}">${t.tab}</button>`).join('');
     $('paneDock').innerHTML = tour.filter(t => icons[t.id]).map(t => `<button class="dock-btn" type="button" data-i="${tour.indexOf(t)}" title="${t.tab}" aria-label="${t.tab}">${icons[t.id]}</button>`).join('');
-    $('paneRail').innerHTML = ['ai', 'shelf', 'agenda', 'timer', 'controls'].map(k => `<div class="rail-dot">${icons[k]}</div>`).join('');
+    $('paneRail').innerHTML = ['ai', 'shelf', 'agenda', 'timer', 'controls'].map(k => { const n = tour.findIndex(t => t.id === k); return `<button class="rail-dot" type="button" data-i="${n}" aria-label="Open ${tour[n].tab}">${icons[k]}</button>`; }).join('');
+
+    // Hands-on pages: everything here is sample data and stays in this page.
+    const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const btn = (act, label, val = '', cls = '') => `<button class="try-btn ${cls}" type="button" data-act="${act}" data-val="${esc(val)}">${label}</button>`;
+    const box = (html, cls = '') => `<div class="pane-chip try-out ${cls}">${html}</div>`;
+    const pick = (act, list, now) => `<div class="try-row even" style="--n:${list.length === 3 ? 3 : 2}">${list.map(x => btn(act, x, x, x === now ? 'on' : '')).join('')}</div>`;
+    const answers = {
+      'What\'s left before Friday?': ['Record the demo, email the beta testers and update the price page.', 'Email the beta testers'],
+      'Summarize my notes': ['Launch is Friday. The demo and the price page are still open.', 'Finish the price page'],
+      'Draft a quick update': ['"On track for Friday. Two small items left, done by Thursday."', 'Send the team update']
+    };
+    const rewrites = { Original: 'hey can u send that file asap', Rewrite: 'Could you send the file today?', Summarize: 'Needs the file soon.', Translate: '¿Puedes enviarme el archivo hoy?' };
+    const clips = ['#38BDF8', 'Total paid: $42.10', 'Meet at 3 PM on Friday'];
+    const my = { mode: 'Coding', ask: '', added: false, reminders: [], done: [], shrunk: false, secs: 1500, running: false, sound: 'Off', dup: true, copied: '', note: '', vol: 60, snap: 'Full', calc: '185 lb to kg', fix: 'Original' };
+    const mmss = () => `${Math.floor(my.secs / 60)}:${String(my.secs % 60).padStart(2, '0')}`;
+    const units = { lb: ['w', 453.59237], kg: ['w', 1000], g: ['w', 1], oz: ['w', 28.349523125], mi: ['l', 1609.344], km: ['l', 1000], m: ['l', 1], ft: ['l', 0.3048], in: ['l', 0.0254], cm: ['l', 0.01] };
+    function calculate(text) {
+      const fmt = n => Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '';
+      const u = text.trim().toLowerCase().match(/^(-?[\d.]+)\s*([a-z]+)\s+(?:to|in)\s+([a-z]+)$/);
+      if (u) {
+        const [, n, from, to] = u;
+        if (from === 'f' && to === 'c') return fmt((n - 32) * 5 / 9) + ' °C';
+        if (from === 'c' && to === 'f') return fmt(n * 9 / 5 + 32) + ' °F';
+        const a = Object.hasOwn(units, from) && units[from], b = Object.hasOwn(units, to) && units[to];
+        return a && b && a[0] === b[0] && fmt(n * a[1] / b[1]) ? `${fmt(n * a[1] / b[1])} ${to}` : '';
+      }
+      const k = text.replace(/,/g, '').match(/\d+\.?\d*|\.\d+|[-+*\/()]|\S/g) || [];
+      let p = 0;
+      const atom = () => {
+        if (k[p] === '-') { p++; return -atom(); }
+        if (k[p] === '(') { p++; const v = sum(); return k[p++] === ')' ? v : NaN; }
+        return /^[\d.]+$/.test(k[p] || '') ? +k[p++] : NaN;
+      };
+      const product = () => { let v = atom(); while (k[p] === '*' || k[p] === '/') v = k[p++] === '*' ? v * atom() : v / atom(); return v; };
+      const sum = () => { let v = product(); while (k[p] === '+' || k[p] === '-') v = k[p++] === '+' ? v + product() : v - product(); return v; };
+      const v = sum();
+      return p === k.length ? fmt(v) : '';
+    }
+    const calcOut = () => { const v = calculate(my.calc); return v ? `<strong>${v}</strong>` : '<span class="dim">Try 72 f to c, or 480 * 1.08</span>'; };
+    const hands = {
+      hub: ['Click a tool, or pick a mode.', () => `<div class="tiles">${[['ai', 'Ask AI', 'Ask a question'], ['shelf', 'File Shelf', my.shrunk ? '19 MB' : '84 MB'], ['browser', 'Browser', my.dup ? '1 duplicate' : 'All tidy'], ['controls', 'Mac Controls', `Volume ${my.vol}%`]].map(([id, n, sub]) => `<button class="tile" type="button" data-act="go" data-val="${id}">${icons[id]}<b>${n}</b><small>${sub}</small></button>`).join('')}</div>` + pick('mode', ['Coding', 'Deep Work', 'In a Call', 'Chill'], my.mode)],
+      ai: ['Pick a question to see a sample answer.', () => my.ask ? box(esc(my.ask), 'me') + box(esc(answers[my.ask][0])) + `<div class="try-row">${my.added ? btn('go', 'Added. See it in Agenda', 'agenda', 'on') : btn('remind', 'Add Reminder', answers[my.ask][1])}${btn('ask', 'Ask another')}</div>` : box('<strong>@window</strong> · Notes: Launch plan') + Object.keys(answers).map(q => btn('ask', esc(q), q, 'wide')).join('')],
+      shelf: ['Shrink the video to see how much you save.', () => box(`<div class="row"><span>demo.mov</span><strong>${my.shrunk ? '19 MB' : '84 MB'}</strong></div><div class="bar"><i style="--w:${my.shrunk ? 23 : 100}%"></i></div>`) + box('<div class="row"><span>product.png</span><span class="dim">6 MB</span></div>') + (my.shrunk ? box('<strong>65 MB saved.</strong> Ready to share.', 'hi') + btn('shrink', 'Start over') : btn('shrink', 'Shrink Media', '1', 'on'))],
+      agenda: ['Tick off a reminder. Ones you add on other pages show up here.', () => box('<div class="row"><span><strong>10:00</strong> Design review</span><span class="dim">Today</span></div>') + ['Lunch with Sam', ...my.reminders.slice(-3)].map(t => btn('tick', my.done.includes(t) ? `<s>${esc(t)}</s> · Done` : esc(t), t, 'wide')).join('')],
+      timer: ['Start the timer and choose a sound. The demo is silent.', () => `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><circle class="arc" id="tryArc" cx="60" cy="60" r="50" pathLength="100" style="stroke-dashoffset:${100 - my.secs / 15}"/><text x="60" y="68" id="tryClock">${mmss()}</text></svg><div class="try-row">${btn('run', my.running ? 'Pause' : 'Start', '', 'on')}${btn('reset', 'Reset')}</div>` + pick('sound', ['Soft Rain', 'Brown Noise', 'Warm Hum', 'Off'], my.sound)],
+      browser: ['Close the duplicate tab in one click.', () => box('Apple Developer') + box('GitHub: Pull requests') + (my.dup ? box('GitHub: Pull requests') : '') + box('Flight to Tokyo') + (my.dup ? btn('dup', 'Close 1 Dup', '', 'on') : btn('dup', 'All tidy. Start over'))],
+      clipboard: ['Click anything to copy it again.', () => clips.map(c => btn('copy', my.copied === c ? `${esc(c)} · Copied` : esc(c), c, my.copied === c ? 'wide on' : 'wide')).join('') + box('<span class="dim">This demo never touches your real clipboard.</span>')],
+      notes: ['Type a note, then turn it into a reminder.', () => `<input class="try-input" id="tryNote" aria-label="Your note" maxlength="40" placeholder="Call Sam about the video" value="${esc(my.note)}">` + btn('note', 'Add Reminder', '', 'on') + (my.reminders.length ? box(`<strong>Added</strong><br>${esc(my.reminders.at(-1))}`) + btn('go', 'See it in Agenda', 'agenda') : '')],
+      controls: ['Move the slider and snap the window.', () => box(`<div class="row"><span>System Volume</span><strong id="tryVol">${my.vol}%</strong></div><input class="try-range" id="tryRange" aria-label="System Volume" type="range" min="0" max="100" value="${my.vol}">`) + box(`<div class="row"><span>Window Snapper</span><strong>${my.snap}</strong></div><div class="try-snap"><i style="left:${my.snap === 'Right half' ? '50%' : '5px'};right:${my.snap === 'Left half' ? '50%' : '5px'}"></i></div>` + pick('snap', ['Left half', 'Full', 'Right half'], my.snap))],
+      calc: ['Type a sum or a conversion. This one really works.', () => `<input class="try-input" id="tryCalc" aria-label="Math or conversion" maxlength="40" autocomplete="off" value="${esc(my.calc)}">` + `<div class="pane-chip try-out hi" id="tryResult" aria-live="polite">${calcOut()}</div>` + `<div class="try-row">${['480 * 1.08', '72 f to c', '26.2 mi to km'].map(c => btn('calc', c, c)).join('')}</div>`],
+      headless: ['Pick what the hotkey should do to this text.', () => box(`<span class="dim">Selected in Mail</span><br>${esc(rewrites[my.fix])}`, my.fix === 'Original' ? '' : 'hi') + pick('fix', Object.keys(rewrites), my.fix)]
+    };
+    const page = id => tour.findIndex(t => t.id === id);
+    const actions = {
+      go: v => show(page(v)),
+      mode: v => { my.mode = v; }, sound: v => { my.sound = v; }, snap: v => { my.snap = v; }, fix: v => { my.fix = v; }, calc: v => { my.calc = v; }, copy: v => { my.copied = v; },
+      ask: v => { my.ask = v; my.added = false; },
+      remind: v => { my.reminders.push(v); my.added = true; },
+      note: () => { my.reminders.push(my.note.trim() || 'Call Sam about the video'); my.note = ''; },
+      shrink: v => { my.shrunk = !!v; },
+      dup: () => { my.dup = !my.dup; },
+      tick: v => { my.done = my.done.includes(v) ? my.done.filter(x => x !== v) : [...my.done, v]; },
+      run: () => { my.running = !my.running; },
+      reset: () => { my.running = false; my.secs = 1500; }
+    };
+    setInterval(() => {
+      if (!my.running) return;
+      if (--my.secs <= 0) { my.running = false; my.secs = 1500; }
+      if ($('tryClock')) { $('tryClock').textContent = mmss(); $('tryArc').style.strokeDashoffset = 100 - my.secs / 15; }
+    }, 1000);
+
+    const stage = document.querySelector('.demo-stage'), pointer = $('tourPointer'), tryBtn = $('tourTry');
+    let trying = false, timers = [];
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
 
     function setCollapsed(collapsed) {
       mock.classList.toggle('collapsed', collapsed);
       toggleBtn.textContent = collapsed ? '‹' : '›';
     }
+    function renderTry() { body.innerHTML = hands[tour[index].id][1](); }
     function show(i) {
       const t = tour[i], dir = i < index ? 'back' : 'fwd';
       index = i;
       $('tourTitle').textContent = t.title;
-      $('tourText').textContent = t.text;
+      $('tourText').textContent = trying ? hands[t.id][0] : t.text;
       $('paneTitle').textContent = t.name || t.tab;
       body.classList.remove('fwd', 'back');
       void body.offsetWidth;
-      body.innerHTML = t.html;
+      body.classList.toggle('trying', trying);
+      if (trying) renderTry(); else body.innerHTML = t.html;
+      body.scrollTop = 0;
       body.classList.add(dir);
       document.querySelectorAll('#tourTabs button, #paneDock button').forEach(b => {
         const on = +b.dataset.i === i;
@@ -589,29 +711,74 @@
         if (on && b.parentElement === $('tourTabs')) b.parentElement.scrollTo({ left: b.offsetLeft - b.parentElement.offsetLeft - 16, behavior: reduced.matches ? 'auto' : 'smooth' });
       });
     }
-    function schedule() {
-      clearTimeout(timer);
-      const run = playing && visible && !document.hidden;
-      mock.classList.toggle('paused', !visible);
-      if (run) timer = setTimeout(() => { show((index + 1) % tour.length); schedule(); }, PAGE_MS);
-      playBtn.innerHTML = playing ? svg('<path d="M9 6v12M15 6v12"/>') + 'Pause tour' : svg('<path d="M8 5l11 7-11 7z"/>') + 'Play tour';
+    // Glide the pointer to a control, press it, then run what the press does.
+    function tap(el, fn) {
+      const a = el.getBoundingClientRect(), b = stage.getBoundingClientRect();
+      pointer.style.opacity = 1;
+      pointer.style.transform = `translate(${a.left - b.left + a.width / 2 - 5}px, ${a.top - b.top + a.height / 2 - 3}px)`;
+      later(750, () => pointer.classList.add('press'));
+      later(900, fn);
+      later(1250, () => pointer.classList.remove('press'));
     }
-    document.querySelectorAll('#tourTabs button, #paneDock button').forEach(b => b.addEventListener('click', () => {
-      playing = false; setCollapsed(false); show(+b.dataset.i); schedule();
-    }));
+    function step() {
+      const next = (index + 1) % tour.length;
+      const dockBtn = document.querySelector(`#paneDock [data-i="${next}"]`), railBtn = document.querySelector(`#paneRail [data-i="${next}"]`);
+      const open = (el, i) => tap(el, () => { setCollapsed(false); show(i); queue(); });
+      if (reduced.matches) { setCollapsed(false); show(next); queue(); }
+      else if (mock.classList.contains('collapsed')) { railBtn && index ? open(railBtn, next) : open(toggleBtn, index); }
+      // Close Pane before Mac Controls (reopened from the rail) and at the end of each loop.
+      else if (tour[next].id === 'controls' || next === 0) tap(toggleBtn, () => { setCollapsed(true); if (next === 0) index = 0; later(1300, step); });
+      else if (dockBtn) tap(dockBtn, () => { show(next); queue(); });
+      else { pointer.style.opacity = 0; show(next); queue(); }
+    }
+    function queue(ms = PAGE_MS - 900) { later(ms, step); }
+    function schedule(soon) {
+      timers.forEach(clearTimeout); timers = [];
+      pointer.classList.remove('press');
+      const run = playing && visible && !document.hidden;
+      if (!run) pointer.style.opacity = 0;
+      mock.classList.toggle('paused', !visible);
+      if (run) queue(soon === true || mock.classList.contains('collapsed') ? 700 : undefined);
+      playBtn.innerHTML = playing ? svg('<path d="M9 6v12M15 6v12"/>') + 'Pause tour' : svg('<path d="M8 5l11 7-11 7z"/>') + 'Play tour';
+      tryBtn.hidden = trying;
+    }
+    function startTrying(i) { playing = false; trying = true; setCollapsed(false); show(i); schedule(); }
+    document.querySelectorAll('#tourTabs button, #paneDock button, #paneRail button').forEach(b => b.addEventListener('click', () => startTrying(+b.dataset.i)));
+    tryBtn.addEventListener('click', () => startTrying(index));
+    body.addEventListener('click', e => {
+      if (!trying) return startTrying(index);
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      const act = b.dataset.act, val = b.dataset.val;
+      actions[act](val);
+      if (act === 'go') return;
+      renderTry();
+      const same = [...body.querySelectorAll('[data-act]')];
+      (same.find(x => x.dataset.act === act && x.dataset.val === val) || same[0])?.focus({ preventScroll: true });
+    });
+    body.addEventListener('input', e => {
+      const v = e.target.value;
+      if (e.target.id === 'tryCalc') { my.calc = v; $('tryResult').innerHTML = calcOut(); }
+      if (e.target.id === 'tryNote') my.note = v;
+      if (e.target.id === 'tryRange') { my.vol = +v; $('tryVol').textContent = v + '%'; }
+    });
+    body.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.id === 'tryNote') { actions.note(); renderTry(); $('tryNote').focus(); }
+    });
     playBtn.addEventListener('click', () => {
       playing = !playing;
-      if (playing) { setCollapsed(false); show((index + 1) % tour.length); }
-      schedule();
+      if (playing && trying) { trying = false; show(index); }
+      schedule(playing);
     });
     toggleBtn.addEventListener('click', () => {
       const collapsed = !mock.classList.contains('collapsed');
       setCollapsed(collapsed);
-      if (collapsed) playing = false;
+      playing = false;
       schedule();
     });
-    document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('visibilitychange', () => schedule());
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.2 }).observe(mock);
+    setCollapsed(playing);
     show(0); schedule();
   </script>
 </body>
