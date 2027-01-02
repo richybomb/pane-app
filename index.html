@@ -118,7 +118,7 @@
     .mac-dots span:nth-child(2) { background: #febc2e; }
     .mac-dots span:nth-child(3) { background: #28c840; }
     .demo-stage {
-      position: relative; height: 320px; border-radius: 18px; overflow: hidden;
+      position: relative; height: 430px; border-radius: 18px; overflow: hidden;
       background: linear-gradient(135deg, rgba(16,22,36,0.9), rgba(10,13,22,0.95));
       border: 1px solid rgba(255,255,255,0.08);
       display: flex; align-items: center; justify-content: flex-end; padding: 16px;
@@ -165,11 +165,67 @@
     .pane-chip strong { color: var(--accent); }
     .rail-dots { display: none; flex-direction: column; gap: 10px; margin-top: 8px; }
     .pane-mock.collapsed .rail-dots { display: flex; }
-    .rail-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center; font-size: 13px; }
+    .rail-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center; }
+    .rail-dot svg, .dock-btn svg, .tile svg, .tour-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Animated page tour */
+    .tour-copy { min-height: 104px; }
+    .tour-play { margin-top: 14px; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text); background: var(--surface-strong); border: 1px solid var(--border); cursor: pointer; }
+    .demo-tab:focus-visible, .tour-play:focus-visible, .dock-btn:focus-visible, .pane-toggle-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pane-mock-body { min-height: 0; overflow: hidden; }
+    .pane-mock-body.fwd { animation: pageFwd 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pane-mock-body.back { animation: pageBack 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .dock { display: flex; justify-content: space-between; padding: 5px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+    .pane-mock.collapsed .dock { display: none; }
+    .dock-btn { width: 29px; height: 29px; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--muted); cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
+    .dock-btn:hover { color: var(--text); }
+    .dock-btn.active { background: var(--accent); color: #0b0f06; }
+    .in { animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--d, 0) * 1s); }
+    .type { display: inline-block; max-width: 100%; white-space: nowrap; animation: typeIn 1.1s steps(28) both; animation-delay: calc(var(--d, 0) * 1s); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dim { color: var(--muted); }
+    .hi { border-color: rgba(56, 189, 248, 0.4); }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tile { padding: 11px; border-radius: 13px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: grid; gap: 3px; color: var(--accent); }
+    .tile b { color: var(--text); font-size: 12.5px; }
+    .tile small { color: var(--muted); font-size: 11px; }
+    .me { align-self: flex-end; background: rgba(56, 189, 248, 0.2); }
+    .bar { height: 6px; margin-top: 8px; border-radius: 9px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: var(--w); border-radius: 9px; background: var(--accent); transform-origin: left; animation: fill 1.5s ease-out both; animation-delay: calc(var(--d, 0) * 1s); }
+    .ring { width: 132px; height: 132px; margin: 4px auto; display: block; }
+    .ring circle { fill: none; stroke-width: 8; stroke: rgba(255,255,255,0.1); }
+    .ring .arc { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 28; transform: rotate(-90deg); transform-origin: center; animation: arc 2.4s ease-out both; }
+    .ring text { fill: var(--text); font-size: 22px; font-weight: 700; text-anchor: middle; }
+    .wave { display: flex; align-items: center; gap: 3px; height: 18px; }
+    .wave i { width: 3px; height: 100%; border-radius: 3px; background: var(--accent); animation: wave 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -1s); }
+    .gone { animation: fadeDup 0.5s ease both; animation-delay: calc(var(--d, 0) * 1s); }
+    .snap { position: relative; height: 62px; border-radius: 9px; margin-top: 8px; background: rgba(255,255,255,0.06); overflow: hidden; }
+    .snap i { position: absolute; inset: 5px; border-radius: 6px; background: rgba(56, 189, 248, 0.45); animation: snapLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.9s both; }
+    .pane-mock.paused .pane-mock-body, .pane-mock.paused .pane-mock-body * { animation-play-state: paused; }
+    @keyframes pageFwd { from { opacity: 0; transform: translateX(26px); } }
+    @keyframes pageBack { from { opacity: 0; transform: translateX(-26px); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes typeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    @keyframes fill { from { transform: scaleX(0); } }
+    @keyframes arc { from { stroke-dashoffset: 100; } }
+    @keyframes wave { from { transform: scaleY(0.25); } }
+    @keyframes fadeDup { to { opacity: 0.35; text-decoration: line-through; } }
+    @keyframes snapLeft { to { right: 50%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .pane-mock, .pane-mock-body, .pane-mock-body * { animation: none !important; transition: none !important; }
+      .snap i { right: 50%; }
+      .gone { opacity: 0.35; text-decoration: line-through; }
+    }
     @media (max-width: 760px) {
       .demo-stage { flex-direction: column; height: auto; gap: 16px; align-items: stretch; }
       .demo-bg-hint { position: static; max-width: none; }
-      .pane-mock { width: 100%; height: 240px; }
+      .pane-mock { width: 100%; height: 398px; flex-shrink: 0; }
+      .demo-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px; scrollbar-width: none; }
+      .demo-tab { flex-shrink: 0; min-height: 44px; }
+      .pane-mock.collapsed { align-self: flex-end; }
+      .tour-copy { min-height: 112px; }
+      .demo-bg-hint p { margin-bottom: 0; }
+      .dock-btn { width: 26px; height: 26px; }
     }
 
     /* Feature Grid */
@@ -279,38 +335,27 @@
       <div class="showcase-wrap">
         <div class="mac-bar">
           <div class="mac-dots"><span></span><span></span><span></span></div>
-          <span>Interactive Liquid Glass Preview · Click the edge button to glide</span>
+          <span>Interactive preview · Sample data</span>
           <span>⇧⌘K · ⇧⌘H</span>
         </div>
         <div class="demo-stage">
           <div class="demo-bg-hint">
-            <h3>Glides out smoothly from any screen edge</h3>
-            <p>Try switching live modes or clicking the circular toggle button on the sidebar to see Pane collapse into your Mac Dock rail.</p>
-            <div class="demo-tabs">
-              <button class="demo-tab active" data-mode="ai">Ask AI + @window</button>
-              <button class="demo-tab" data-mode="calc">⇧⌘K Math &amp; TZ</button>
-              <button class="demo-tab" data-mode="headless">Headless ⇧⌘H</button>
-              <button class="demo-tab" data-mode="shelf">Dropzone Shelf</button>
+            <div class="tour-copy">
+              <h3 id="tourTitle">Everything in one place</h3>
+              <p id="tourText">Your hub shows what every tool is doing, and gets you to any of them in one click.</p>
             </div>
+            <div class="demo-tabs" id="tourTabs"></div>
+            <button class="tour-play" id="tourPlay" type="button"></button>
           </div>
           <div class="pane-mock" id="paneMock">
             <div class="pane-mock-head">
-              <button class="pane-toggle-btn" id="paneToggleBtn" title="Expand / Collapse Pane">›</button>
-              <span class="pane-mock-title" style="font-size:12px;font-weight:700;color:#f4f6fa;">Pane v3.5.1</span>
-              <span class="pane-mock-title" style="font-size:10px;color:var(--accent);font-weight:700;">LIVE</span>
+              <button class="pane-toggle-btn" id="paneToggleBtn" title="Expand / Collapse Pane" aria-label="Expand or collapse Pane" type="button">›</button>
+              <span class="pane-mock-title" style="font-size:12px;font-weight:700;color:#f4f6fa;" id="paneTitle">Workspace</span>
+              <span class="pane-mock-title" style="font-size:10px;color:var(--accent);font-weight:700;">Pane</span>
             </div>
-            <div class="pane-mock-body" id="paneMockBody">
-              <div class="pane-chip"><strong>@window</strong> · Xcode — <code>FloatingPanelController.swift</code></div>
-              <div class="pane-chip"><strong>Gemini 2.5</strong>: Snapped transparent NSWindow before SwiftUI spring — 0px shift, 120Hz smooth.</div>
-              <div class="pane-chip" style="border-color:rgba(56, 189, 248,0.4);">✦ 1-Tap Action: <strong>Add Reminder</strong> · <strong>Copy Diff</strong></div>
-            </div>
-            <div class="rail-dots">
-              <div class="rail-dot">💬</div>
-              <div class="rail-dot">🧠</div>
-              <div class="rail-dot">📥</div>
-              <div class="rail-dot">📅</div>
-              <div class="rail-dot">✨</div>
-            </div>
+            <div class="pane-mock-body" id="paneMockBody"></div>
+            <div class="dock" id="paneDock"></div>
+            <div class="rail-dots" id="paneRail"></div>
           </div>
         </div>
       </div>
@@ -438,38 +483,136 @@
     </footer>
   </div>
   <script>
-    const mock = document.getElementById('paneMock');
-    const toggleBtn = document.getElementById('paneToggleBtn');
-    const body = document.getElementById('paneMockBody');
-    const modes = {
-      ai: `<div class="pane-chip"><strong>@window</strong> · Xcode — <code>FloatingPanelController.swift</code></div>
-           <div class="pane-chip"><strong>Gemini 2.5</strong>: Transparent NSWindow snaps before SwiftUI spring — 0px shift, 120Hz smooth.</div>
-           <div class="pane-chip" style="border-color:rgba(56, 189, 248,0.4);">✦ 1-Tap Action: <strong>Add Reminder</strong> · <strong>Copy Diff</strong></div>`,
-      calc: `<div class="pane-chip"><strong>⇧⌘K</strong> · <code>3pm EST to PST</code> → <strong>12:00 PM PST</strong></div>
-             <div class="pane-chip"><code>185 lb to kg</code> → <strong>83.91 kg</strong> · <code>32 px to rem</code> → <strong>2 rem</strong></div>
-             <div class="pane-chip" style="border-color:rgba(56,189,248,0.4);">⚡ Zero-latency local engine · Press Return to copy</div>`,
-      headless: `<div class="pane-chip"><strong>⇧⌘H Headless AI</strong> · Selected text in Mail / Slack / Xcode</div>
-                 <div class="pane-chip">Runs <strong>Rewrite / Active Persona</strong> in the background without opening Pane.</div>
-                 <div class="pane-chip" style="border-color:rgba(56, 189, 248,0.4);">✓ <strong>Pane AI · Rewrite pasted</strong></div>`,
-      shelf: `<div class="pane-chip"><strong>Dropzone Mode</strong> · Drag files to screen edge to auto-peek</div>
-              <div class="pane-chip"><strong>2 files staged</strong> · <code>Pane_3.5.1.dmg</code>, <code>demo.mov</code></div>
-              <div class="pane-chip" style="border-color:rgba(139,116,232,0.4);">↗ 1-Tap <strong>AirDrop</strong> · <strong>Merge PDF</strong> · <strong>QR Share</strong></div>`
+    const $ = id => document.getElementById(id);
+    const mock = $('paneMock'), toggleBtn = $('paneToggleBtn'), body = $('paneMockBody'), playBtn = $('tourPlay');
+    const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const icons = {
+      hub: svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
+      ai: svg('<path d="M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3z"/>'),
+      shelf: svg('<path d="M4 13v6h16v-6M12 4v10M8 10l4 4 4-4"/>'),
+      agenda: svg('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>'),
+      timer: svg('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l3 2M10 2.5h4"/>'),
+      browser: svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/>'),
+      clipboard: svg('<rect x="5" y="5" width="14" height="16" rx="3"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/>'),
+      notes: svg('<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
+      controls: svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')
     };
-    toggleBtn.addEventListener('click', () => {
-      const collapsed = mock.classList.toggle('collapsed');
+    const chip = (d, html, cls = '') => `<div class="pane-chip in ${cls}" style="--d:${d}">${html}</div>`;
+    const tile = (d, icon, name, sub) => `<div class="tile in" style="--d:${d}">${icons[icon]}<b>${name}</b><small>${sub}</small></div>`;
+    const type = (d, text) => `<span class="type" style="--d:${d}">${text}</span>`;
+    const tour = [
+      { id: 'hub', tab: 'Workspace', title: 'Everything in one place',
+        text: 'Your hub shows what every tool is doing, and gets you to any of them in one click.',
+        html: `<div class="tiles">${tile(.1, 'ai', 'Ask AI', '2 live')}${tile(.2, 'shelf', 'File Shelf', '3 held')}${tile(.3, 'browser', 'Browser', '14 tabs')}${tile(.4, 'controls', 'Mac Controls', 'CPU 12%')}</div>`
+          + chip(.8, '<div class="row"><span>Workspace Mode</span><strong>Deep Work</strong></div>', 'hi') },
+      { id: 'ai', tab: 'Ask AI', title: 'Ask AI about what you\'re doing',
+        text: 'Use cloud models or local ones. Pane can read your active window, then turn answers into reminders and events.',
+        html: chip(.1, '<strong>@window</strong> · Notes: Launch plan')
+          + chip(.4, type(.6, 'What\'s left before Friday?'), 'me')
+          + chip(1.9, 'Three things are left:<br>1. Record the demo<br>2. Email the beta testers<br>3. Update the price page')
+          + chip(2.8, '<strong>Add Reminder</strong> · <strong>Copy</strong>', 'hi') },
+      { id: 'shelf', tab: 'File Shelf', title: 'Drag files to the edge to hold them',
+        text: 'Keep files handy while you switch apps. Shrink media, remove backgrounds, merge PDFs or AirDrop them.',
+        html: chip(.2, '<div class="row"><span>demo.mov</span><span class="dim">84 MB</span></div>')
+          + chip(.5, '<div class="row"><span>product.png</span><span class="dim">6 MB</span></div>')
+          + chip(1.1, '<div class="row"><span>Shrink Media</span><strong>demo.mov</strong></div><div class="bar"><i style="--w:100%;--d:1.3"></i></div>')
+          + chip(2.9, '<div class="row"><span>84 MB to 19 MB</span><strong>AirDrop</strong></div>', 'hi') },
+      { id: 'agenda', tab: 'Agenda', title: 'See your day before it starts',
+        text: 'Calendar, Reminders and World Clocks together, plus a camera check before you join a call.',
+        html: chip(.2, '<div class="row"><span><strong>10:00</strong> Design review</span><strong>Join</strong></div>')
+          + chip(.5, '<div class="row"><span><strong>1:30</strong> Lunch with Sam</span></div>')
+          + chip(.9, '<strong>World Clocks</strong><div class="row"><span>New York</span><span>10:00 AM</span></div><div class="row"><span>London</span><span>3:00 PM</span></div>')
+          + chip(1.6, '<div class="row"><span>Pre-Call Mirror</span><strong>Ready</strong></div>', 'hi') },
+      { id: 'timer', tab: 'Focus Timer', title: 'Focus without another app',
+        text: 'Start a timer, add a calming soundscape, and get back to work.',
+        html: `<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50" pathLength="100"/><text x="60" y="68">18:00</text></svg>`
+          + chip(.6, `<div class="row"><span><strong>Soft Rain</strong> playing</span><span class="wave">${[.1, .5, .3, .7, .2, .6].map(d => `<i style="--d:${d}"></i>`).join('')}</span></div>`, 'hi')
+          + chip(1, '<span class="dim">Brown Noise · Warm Hum · Off</span>') },
+      { id: 'browser', tab: 'Browser', title: 'Find and tidy your open tabs',
+        text: 'See live tabs across your browsers, jump to one, close duplicates or ask AI for a summary.',
+        html: chip(.2, 'Apple Developer') + chip(.35, 'GitHub: Pull requests')
+          + `<div class="gone" style="--d:1.9">${chip(.5, 'GitHub: Pull requests')}</div>`
+          + chip(.65, 'Flight to Tokyo')
+          + chip(1.3, '<div class="row"><span>1 duplicate found</span><strong>Close 1 Dup</strong></div>', 'hi') },
+      { id: 'clipboard', tab: 'Clipboard', title: 'Everything you copied, ready again',
+        text: 'Search your copy history, pull text out of images, and skip copies from password managers.',
+        html: chip(.2, '<div class="row"><span>#38BDF8</span><span style="width:18px;height:18px;border-radius:50%;background:#38bdf8"></span></div>')
+          + chip(.5, '<div class="row"><span>receipt.png</span><strong>OCR</strong></div>')
+          + chip(1.5, `<span class="dim">Text from image</span><br>${type(1.8, 'Total paid: $42.10')}`, 'hi') },
+      { id: 'notes', tab: 'Quick Notes', title: 'Turn messy notes into next steps',
+        text: 'Jot things down in Markdown, then let AI summarize a meeting and pull out the actions.',
+        html: chip(.2, `<strong>Team sync</strong><br>${type(.4, 'Ship Friday. Sam owns the video.')}`)
+          + chip(1.8, '<strong>Summary</strong><br>The team ships on Friday. Sam is making the video.')
+          + chip(2.5, '<div class="row"><span>Sam: finish video</span><strong>Add Reminder</strong></div>', 'hi') },
+      { id: 'controls', tab: 'Mac Controls', title: 'Your Mac\'s controls, one click away',
+        text: 'Watch performance, switch audio, snap windows and keep your Mac awake.',
+        html: chip(.2, '<div class="row"><span>CPU</span><strong>12%</strong></div><div class="bar"><i style="--w:12%;--d:.4"></i></div>')
+          + chip(.5, '<div class="row"><span>System Volume</span><strong>60%</strong></div><div class="bar"><i style="--w:60%;--d:.7"></i></div>')
+          + chip(1, '<div class="row"><span>Window Snapper</span><strong>Left half</strong></div><div class="snap"><i></i></div>', 'hi') },
+      { id: 'calc', tab: 'Command Bar', name: 'Command Bar · ⇧⌘K', title: 'Press ⇧⌘K and just type',
+        text: 'Do math, convert units and timezones, open apps or run Apple Shortcuts from the keyboard.',
+        html: chip(.2, `${type(.3, '185 lb to kg')}<div class="in" style="--d:1.3"><strong>83.91 kg</strong></div>`)
+          + chip(1.5, `${type(1.7, '480 * 1.08')}<div class="in" style="--d:2.7"><strong>518.4</strong></div>`)
+          + chip(3, '<span class="dim">Press Return to copy</span>', 'hi') },
+      { id: 'headless', tab: 'AI Hotkey', name: 'AI Hotkey · ⇧⌘H', title: 'Fix text without leaving your app',
+        text: 'Select text anywhere and press ⇧⌘H to rewrite, fix grammar, summarize, explain or translate it.',
+        html: chip(.2, '<span class="dim">Selected in Mail</span><br>hey can u send that file asap')
+          + chip(1, '<strong>Rewrite</strong> running')
+          + chip(2, `<span class="dim">Pasted back</span><br>${type(2.2, 'Could you send the file today?')}`, 'hi') }
+    ];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const PAGE_MS = 5500;
+    let index = 0, playing = !reduced.matches, visible = true, timer;
+
+    $('tourTabs').innerHTML = tour.map((t, i) => `<button class="demo-tab" type="button" data-i="${i}">${t.tab}</button>`).join('');
+    $('paneDock').innerHTML = tour.filter(t => icons[t.id]).map(t => `<button class="dock-btn" type="button" data-i="${tour.indexOf(t)}" title="${t.tab}" aria-label="${t.tab}">${icons[t.id]}</button>`).join('');
+    $('paneRail').innerHTML = ['ai', 'shelf', 'agenda', 'timer', 'controls'].map(k => `<div class="rail-dot">${icons[k]}</div>`).join('');
+
+    function setCollapsed(collapsed) {
+      mock.classList.toggle('collapsed', collapsed);
       toggleBtn.textContent = collapsed ? '‹' : '›';
-    });
-    document.querySelectorAll('.demo-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.demo-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (mock.classList.contains('collapsed')) {
-          mock.classList.remove('collapsed');
-          toggleBtn.textContent = '›';
-        }
-        body.innerHTML = modes[btn.dataset.mode];
+    }
+    function show(i) {
+      const t = tour[i], dir = i < index ? 'back' : 'fwd';
+      index = i;
+      $('tourTitle').textContent = t.title;
+      $('tourText').textContent = t.text;
+      $('paneTitle').textContent = t.name || t.tab;
+      body.classList.remove('fwd', 'back');
+      void body.offsetWidth;
+      body.innerHTML = t.html;
+      body.classList.add(dir);
+      document.querySelectorAll('#tourTabs button, #paneDock button').forEach(b => {
+        const on = +b.dataset.i === i;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on);
+        if (on && b.parentElement === $('tourTabs')) b.parentElement.scrollTo({ left: b.offsetLeft - b.parentElement.offsetLeft - 16, behavior: reduced.matches ? 'auto' : 'smooth' });
       });
+    }
+    function schedule() {
+      clearTimeout(timer);
+      const run = playing && visible && !document.hidden;
+      mock.classList.toggle('paused', !visible);
+      if (run) timer = setTimeout(() => { show((index + 1) % tour.length); schedule(); }, PAGE_MS);
+      playBtn.innerHTML = playing ? svg('<path d="M9 6v12M15 6v12"/>') + 'Pause tour' : svg('<path d="M8 5l11 7-11 7z"/>') + 'Play tour';
+    }
+    document.querySelectorAll('#tourTabs button, #paneDock button').forEach(b => b.addEventListener('click', () => {
+      playing = false; setCollapsed(false); show(+b.dataset.i); schedule();
+    }));
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      if (playing) { setCollapsed(false); show((index + 1) % tour.length); }
+      schedule();
     });
+    toggleBtn.addEventListener('click', () => {
+      const collapsed = !mock.classList.contains('collapsed');
+      setCollapsed(collapsed);
+      if (collapsed) playing = false;
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.2 }).observe(mock);
+    show(0); schedule();
   </script>
 </body>
 </html>
