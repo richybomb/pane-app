@@ -12,10 +12,10 @@
       --surface: rgba(255, 255, 255, 0.055);
       --surface-strong: rgba(255, 255, 255, 0.09);
       --border: rgba(255, 255, 255, 0.13);
-      --border-hi: rgba(164, 214, 67, 0.45);
+      --border-hi: rgba(56, 189, 248, 0.45);
       --text: #f4f6fa;
       --muted: #9aa4b2;
-      --accent: #a4d643;
+      --accent: #38bdf8;
       --cyan: #38bdf8;
       --violet: #8b74e8;
       --radius: 22px;
@@ -29,7 +29,7 @@
       line-height: 1.55;
       overflow-x: hidden;
       background-image:
-        radial-gradient(60rem 40rem at 15% -5%, rgba(164, 214, 67, 0.14), transparent 60%),
+        radial-gradient(60rem 40rem at 15% -5%, rgba(56, 189, 248, 0.14), transparent 60%),
         radial-gradient(50rem 36rem at 88% 8%, rgba(56, 189, 248, 0.13), transparent 60%),
         radial-gradient(45rem 35rem at 50% 95%, rgba(139, 116, 232, 0.12), transparent 60%);
     }
@@ -61,9 +61,9 @@
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
       background: var(--accent); color: #0b0f06;
-      box-shadow: 0 8px 26px rgba(164, 214, 67, 0.28);
+      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.28);
     }
-    .btn-primary:hover { box-shadow: 0 12px 32px rgba(164, 214, 67, 0.42); }
+    .btn-primary:hover { box-shadow: 0 12px 32px rgba(56, 189, 248, 0.42); }
     .btn-glass {
       background: var(--surface-strong); color: var(--text);
       border-color: var(--border);
@@ -77,8 +77,8 @@
     .pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      background: rgba(164, 214, 67, 0.12); color: var(--accent);
-      border: 1px solid rgba(164, 214, 67, 0.3);
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       margin-bottom: 22px;
     }
     h1 {
@@ -100,7 +100,7 @@
       margin: 42px auto 0; max-width: 880px;
       border-radius: 26px; padding: 18px;
       background:
-        radial-gradient(28rem 20rem at 85% 20%, rgba(164, 214, 67, 0.16), transparent 65%),
+        radial-gradient(28rem 20rem at 85% 20%, rgba(56, 189, 248, 0.16), transparent 65%),
         radial-gradient(26rem 18rem at 15% 85%, rgba(56, 189, 248, 0.16), transparent 65%),
         radial-gradient(24rem 18rem at 55% 60%, rgba(139, 116, 232, 0.14), transparent 65%),
         #090c13;
@@ -134,7 +134,7 @@
       background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
       color: var(--muted); cursor: pointer; transition: all 0.18s ease;
     }
-    .demo-tab.active, .demo-tab:hover { background: rgba(164,214,67,0.18); border-color: rgba(164,214,67,0.5); color: var(--text); }
+    .demo-tab.active, .demo-tab:hover { background: rgba(56, 189, 248,0.18); border-color: rgba(56, 189, 248,0.5); color: var(--text); }
     .pane-mock {
       position: relative; z-index: 2; height: 100%; width: 320px;
       border-radius: 22px; padding: 14px;
@@ -209,7 +209,7 @@
       border-radius: 26px; padding: 30px; display: flex; flex-direction: column;
     }
     .price-card.pro {
-      background: linear-gradient(160deg, rgba(164, 214, 67, 0.12), rgba(56, 189, 248, 0.06) 60%, rgba(255,255,255,0.04));
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.12), rgba(56, 189, 248, 0.06) 60%, rgba(255,255,255,0.04));
       border-color: var(--border-hi);
       box-shadow: 0 20px 50px rgba(0,0,0,0.4);
     }
@@ -302,7 +302,7 @@
             <div class="pane-mock-body" id="paneMockBody">
               <div class="pane-chip"><strong>@window</strong> · Xcode — <code>FloatingPanelController.swift</code></div>
               <div class="pane-chip"><strong>Gemini 2.5</strong>: Snapped transparent NSWindow before SwiftUI spring — 0px shift, 120Hz smooth.</div>
-              <div class="pane-chip" style="border-color:rgba(164,214,67,0.4);">✦ 1-Tap Action: <strong>Add Reminder</strong> · <strong>Copy Diff</strong></div>
+              <div class="pane-chip" style="border-color:rgba(56, 189, 248,0.4);">✦ 1-Tap Action: <strong>Add Reminder</strong> · <strong>Copy Diff</strong></div>
             </div>
             <div class="rail-dots">
               <div class="rail-dot">💬</div>
@@ -444,13 +444,13 @@
     const modes = {
       ai: `<div class="pane-chip"><strong>@window</strong> · Xcode — <code>FloatingPanelController.swift</code></div>
            <div class="pane-chip"><strong>Gemini 2.5</strong>: Transparent NSWindow snaps before SwiftUI spring — 0px shift, 120Hz smooth.</div>
-           <div class="pane-chip" style="border-color:rgba(164,214,67,0.4);">✦ 1-Tap Action: <strong>Add Reminder</strong> · <strong>Copy Diff</strong></div>`,
+           <div class="pane-chip" style="border-color:rgba(56, 189, 248,0.4);">✦ 1-Tap Action: <strong>Add Reminder</strong> · <strong>Copy Diff</strong></div>`,
       calc: `<div class="pane-chip"><strong>⇧⌘K</strong> · <code>3pm EST to PST</code> → <strong>12:00 PM PST</strong></div>
              <div class="pane-chip"><code>185 lb to kg</code> → <strong>83.91 kg</strong> · <code>32 px to rem</code> → <strong>2 rem</strong></div>
              <div class="pane-chip" style="border-color:rgba(56,189,248,0.4);">⚡ Zero-latency local engine · Press Return to copy</div>`,
       headless: `<div class="pane-chip"><strong>⇧⌘H Headless AI</strong> · Selected text in Mail / Slack / Xcode</div>
                  <div class="pane-chip">Runs <strong>Rewrite / Active Persona</strong> in the background without opening Pane.</div>
-                 <div class="pane-chip" style="border-color:rgba(164,214,67,0.4);">✓ <strong>Pane AI · Rewrite pasted</strong></div>`,
+                 <div class="pane-chip" style="border-color:rgba(56, 189, 248,0.4);">✓ <strong>Pane AI · Rewrite pasted</strong></div>`,
       shelf: `<div class="pane-chip"><strong>Dropzone Mode</strong> · Drag files to screen edge to auto-peek</div>
               <div class="pane-chip"><strong>2 files staged</strong> · <code>Pane_3.5.1.dmg</code>, <code>demo.mov</code></div>
               <div class="pane-chip" style="border-color:rgba(139,116,232,0.4);">↗ 1-Tap <strong>AirDrop</strong> · <strong>Merge PDF</strong> · <strong>QR Share</strong></div>`
